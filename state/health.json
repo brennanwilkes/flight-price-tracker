@@ -1,7 +1,33 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-28T21:06:29Z",
+ "lastSuccess": "2026-11-28T22:06:08Z",
  "runs": [
+  {
+   "at": "2026-11-28T22:06:08Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 201,
+   "failed": 2,
+   "cells": 8015,
+   "priced": 7883,
+   "changes": 2464,
+   "errors": [
+    "YYJ-SIN-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Singapore SIN Filters All",
+    "YYJ-HAN-Y 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Hanoi HAN Filters All filt"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 244,
+   "pages": 3,
+   "skipped": 41,
+   "secondOk": 8,
+   "seconds": 1560,
+   "success": true
+  },
   {
    "at": "2026-11-28T21:06:29Z",
    "egress": "vpn",
@@ -726,35 +752,6 @@
    "skipped": 708,
    "secondOk": 22,
    "seconds": 1475,
-   "success": true
-  },
-  {
-   "at": "2026-11-27T22:05:45Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 164,
-   "failed": 5,
-   "cells": 6455,
-   "priced": 5068,
-   "changes": 1409,
-   "errors": [
-    "YYJ-HAN-J 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-SGN-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Ho Chi Minh City SGN Filt",
-    "YYJ-SHA-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Shanghai PVG SHA Filters ",
-    "YYJ-SHA-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Shanghai PVG SHA Filters ",
-    "YYJ-BJS-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Beijing PEK PKX Filters A"
-   ],
-   "network": {
-    "checked": 100,
-    "kept": 35,
-    "failed": 0,
-    "routes": 1273
-   },
-   "due": 959,
-   "pages": 6,
-   "skipped": 790,
-   "secondOk": 7,
-   "seconds": 1453,
    "success": true
   }
  ]
