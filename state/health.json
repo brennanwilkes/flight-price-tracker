@@ -1,7 +1,32 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-28T19:06:33Z",
+ "lastSuccess": "2026-11-28T20:05:56Z",
  "runs": [
+  {
+   "at": "2026-11-28T20:05:56Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 316,
+   "failed": 1,
+   "cells": 13368,
+   "priced": 11982,
+   "changes": 7771,
+   "errors": [
+    "DAD-FUK-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Da Nang DAD Fukuoka FUK Filters All fil"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 541,
+   "pages": 6,
+   "skipped": 224,
+   "secondOk": 1,
+   "seconds": 1355,
+   "success": true
+  },
   {
    "at": "2026-11-28T19:06:33Z",
    "egress": "vpn",
@@ -732,29 +757,6 @@
    "pauses": 2,
    "secondOk": 4,
    "seconds": 1618,
-   "success": true
-  },
-  {
-   "at": "2026-11-27T20:05:58Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 123,
-   "failed": 0,
-   "cells": 5793,
-   "priced": 5263,
-   "changes": 1374,
-   "errors": [],
-   "network": {
-    "checked": 100,
-    "kept": 61,
-    "failed": 13,
-    "routes": 1270
-   },
-   "due": 354,
-   "pages": 3,
-   "skipped": 231,
-   "secondOk": 11,
-   "seconds": 1403,
    "success": true
   }
  ]
