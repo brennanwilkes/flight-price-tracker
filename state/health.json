@@ -1,7 +1,42 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-29T10:06:18Z",
+ "lastSuccess": "2026-11-29T11:05:51Z",
  "runs": [
+  {
+   "at": "2026-11-29T11:05:51Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 154,
+   "failed": 10,
+   "cells": 6420,
+   "priced": 6259,
+   "changes": 248,
+   "errors": [
+    "MNL-YVR-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-SGN-J 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-BKK-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Victoria YYJ Bangkok BKK DMK Filters All f",
+    "YYJ-HKG-Y 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Hong Kong HKG Filters All ",
+    "YYJ-BKK-Y 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Bangkok BKK DMK Filters Al",
+    "YYJ-KUL-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Federal Territory of Kuala",
+    "YYJ-KUL-Y 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Federal Territory of Kuala",
+    "SIN-YYJ-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Singapore SIN Victoria YYJ Filters All fil",
+    "YYJ-JKT-Y 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Jakarta CGK Filters All fi",
+    "YYJ-DPS-Y 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Denpasar DPS Filters All f"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 1101,
+   "pages": 6,
+   "pauses": 7,
+   "skipped": 937,
+   "secondOk": 3,
+   "seconds": 1582,
+   "success": true
+  },
   {
    "at": "2026-11-29T10:06:18Z",
    "egress": "vpn",
@@ -741,37 +776,6 @@
    "skipped": 1015,
    "secondOk": 2,
    "seconds": 1545,
-   "success": true
-  },
-  {
-   "at": "2026-11-28T11:06:10Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 143,
-   "failed": 6,
-   "cells": 5851,
-   "priced": 4471,
-   "changes": 1080,
-   "errors": [
-    "YVR-SHA-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-BKK-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-OSA-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Osaka KIX ITM Filters Al",
-    "YVR-SHA-Y 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Shanghai PVG SHA Filters ",
-    "YYJ-BKK-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Bangkok BKK DMK Filters A",
-    "HUI-SYX-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Sanya SYX · Haikou HAK Filters All"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 1220,
-   "pages": 6,
-   "pauses": 6,
-   "skipped": 1071,
-   "secondOk": 21,
-   "seconds": 1616,
    "success": true
   }
  ]
