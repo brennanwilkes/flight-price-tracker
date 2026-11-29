@@ -1,7 +1,38 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-29T20:06:05Z",
+ "lastSuccess": "2026-11-29T21:06:25Z",
  "runs": [
+  {
+   "at": "2026-11-29T21:06:25Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 287,
+   "failed": 6,
+   "cells": 12197,
+   "priced": 12170,
+   "changes": 6298,
+   "errors": [
+    "YVR-CEB-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "HAN-SYX-Y 3d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hanoi HAN Sanya SYX · Haikou HAK Filter",
+    "HAN-SYX-Y 6d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hanoi HAN Sanya SYX · Haikou HAK Filter",
+    "HAN-SYX-Y 10d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hanoi HAN Sanya SYX · Haikou HAK Filter",
+    "HAN-SYX-Y 12d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hanoi HAN Sanya SYX · Haikou HAK Filter",
+    "HAN-SYX-Y 13d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hanoi HAN Sanya SYX · Haikou HAK Filter"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 1113,
+   "pages": 6,
+   "pauses": 3,
+   "skipped": 820,
+   "secondOk": 4,
+   "seconds": 1621,
+   "success": true
+  },
   {
    "at": "2026-11-29T20:06:05Z",
    "egress": "vpn",
@@ -738,35 +769,6 @@
    "skipped": 41,
    "secondOk": 8,
    "seconds": 1560,
-   "success": true
-  },
-  {
-   "at": "2026-11-28T21:06:29Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 354,
-   "failed": 4,
-   "cells": 16043,
-   "priced": 14208,
-   "changes": 3835,
-   "errors": [
-    "OSA-TPE-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-HAN-J 20d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "PEN-BKK-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "OSA-CAN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 511,
-   "pages": 6,
-   "skipped": 153,
-   "secondOk": 20,
-   "pauses": 1,
-   "seconds": 1293,
    "success": true
   }
  ]
