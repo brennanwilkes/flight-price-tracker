@@ -1,7 +1,40 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-29T15:06:06Z",
+ "lastSuccess": "2026-11-29T16:06:01Z",
  "runs": [
+  {
+   "at": "2026-11-29T16:06:01Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 181,
+   "failed": 8,
+   "cells": 7703,
+   "priced": 7564,
+   "changes": 3697,
+   "errors": [
+    "DAD-JKT-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "CAN-YYJ-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-TYO-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-MNL-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Manila MNL Filters All fi",
+    "YYJ-SGN-J 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Ho Chi Minh City SGN Filt",
+    "YYJ-SHA-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Shanghai PVG SHA Filters ",
+    "YYJ-SHA-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Shanghai PVG SHA Filters ",
+    "YYJ-SIN-J 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 1775,
+   "pages": 6,
+   "pauses": 4,
+   "skipped": 1586,
+   "secondOk": 21,
+   "seconds": 1622,
+   "success": true
+  },
   {
    "at": "2026-11-29T15:06:06Z",
    "egress": "vpn",
@@ -753,40 +786,6 @@
    "pauses": 2,
    "secondOk": 15,
    "seconds": 1618,
-   "success": true
-  },
-  {
-   "at": "2026-11-28T16:05:49Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 231,
-   "failed": 9,
-   "cells": 9594,
-   "priced": 9242,
-   "changes": 4353,
-   "errors": [
-    "HAN-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "TYO-YVR-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "CAN-DAD-Y 6d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SYX-DAD-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Da Nang DAD Filt",
-    "HUI-PQC-Y 6d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Phú Quốc PQC Filters All filter",
-    "HUI-PQC-Y 9d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Phú Quốc PQC Filters All filter",
-    "HUI-PQC-Y 12d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Phú Quốc PQC Filters All filter",
-    "HUI-PQC-Y 13d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Phú Quốc PQC Filters All filter",
-    "CAN-DAD-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Guangzhou CAN Da Nang DAD Filters All f"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 920,
-   "pages": 6,
-   "pauses": 1,
-   "skipped": 680,
-   "secondOk": 27,
-   "seconds": 1570,
    "success": true
   }
  ]

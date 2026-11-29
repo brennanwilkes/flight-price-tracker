@@ -1,418 +1,434 @@
 {
  "2027-09-01|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-09-02|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-09-03|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-09-04|0": {
   "ret": null,
-  "price": 441,
-  "seen": "2026-11-27T08:06:28Z",
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
   "first": "2026-11-21T05:06:38Z",
   "changed": "2026-11-21T05:06:38Z",
   "base": 445
  },
  "2027-09-05|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 516,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 516
  },
  "2027-09-06|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 488,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 488
  },
  "2027-09-07|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-09-08|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-09-09|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-09-10|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-09-11|0": {
   "ret": null,
-  "price": 441,
-  "seen": "2026-11-27T08:06:28Z",
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
   "first": "2026-11-21T05:06:38Z",
   "changed": "2026-11-21T05:06:38Z",
   "base": 445
  },
  "2027-09-12|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 516,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 516
  },
  "2027-09-13|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 488,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 488
  },
  "2027-09-14|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-09-15|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-09-16|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-09-17|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-09-18|0": {
   "ret": null,
-  "price": 441,
-  "seen": "2026-11-27T08:06:28Z",
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
   "first": "2026-11-21T05:06:38Z",
   "changed": "2026-11-21T05:06:38Z",
   "base": 445
  },
  "2027-09-19|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 621,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 621
  },
  "2027-09-20|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 488,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 488
  },
  "2027-09-21|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-09-22|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-09-23|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-09-24|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-09-25|0": {
   "ret": null,
-  "price": 619,
-  "seen": "2026-11-27T08:06:28Z",
+  "price": 516,
+  "seen": "2026-11-29T16:06:01Z",
   "first": "2026-11-21T05:06:38Z",
-  "changed": "2026-11-25T08:06:29Z",
-  "base": 622
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 516
  },
  "2027-09-26|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 516,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 516
  },
  "2027-09-27|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 488,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 488
  },
  "2027-09-28|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 516,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 516
  },
  "2027-09-29|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-09-30|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-10-01|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-10-02|0": {
   "ret": null,
-  "price": 441,
-  "seen": "2026-11-27T08:06:28Z",
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
   "first": "2026-11-21T05:06:38Z",
   "changed": "2026-11-21T05:06:38Z",
   "base": 445
  },
  "2027-10-03|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 516,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 516
  },
  "2027-10-04|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 488,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 488
  },
  "2027-10-05|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-10-06|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-10-07|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-10-08|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 488,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 488
  },
  "2027-10-09|0": {
   "ret": null,
-  "price": 487,
-  "seen": "2026-11-27T08:06:28Z",
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
   "first": "2026-11-21T05:06:38Z",
-  "changed": "2026-11-21T05:06:38Z",
-  "base": 492
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-10-10|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 516,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 516
  },
  "2027-10-11|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 677,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 677
  },
  "2027-10-12|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 516,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 516
  },
  "2027-10-13|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-10-14|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-10-15|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-21T05:06:38Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-10-16|0": {
   "ret": null,
-  "price": 441,
-  "seen": "2026-11-27T08:06:28Z",
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
   "first": "2026-11-23T06:06:49Z",
   "changed": "2026-11-23T06:06:49Z",
   "base": 445
  },
  "2027-10-17|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-23T06:06:49Z",
-  "base": null
+  "price": 516,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 516
  },
  "2027-10-18|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-25T08:06:29Z",
-  "base": null
+  "price": 488,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 488
  },
  "2027-10-19|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-25T08:06:29Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-10-20|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-25T08:06:29Z",
-  "base": null
+  "price": 442,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 442
  },
  "2027-10-21|0": {
   "ret": null,
-  "price": null,
-  "seen": "2026-11-27T08:06:28Z",
-  "first": null,
-  "changed": "2026-11-27T08:06:28Z",
-  "base": null
+  "price": 488,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 488
  },
  "2027-10-22|0": {
   "ret": null,
+  "price": 488,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 488
+ },
+ "2027-10-23|0": {
+  "ret": null,
+  "price": 488,
+  "seen": "2026-11-29T16:06:01Z",
+  "first": "2026-11-29T16:06:01Z",
+  "changed": "2026-11-29T16:06:01Z",
+  "base": 488
+ },
+ "2027-10-24|0": {
+  "ret": null,
   "price": null,
-  "seen": "2026-11-27T08:06:28Z",
+  "seen": "2026-11-29T16:06:01Z",
   "first": null,
-  "changed": "2026-11-27T08:06:28Z",
+  "changed": "2026-11-29T16:06:01Z",
   "base": null
  }
 }
