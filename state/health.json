@@ -1,7 +1,38 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-28T23:06:15Z",
+ "lastSuccess": "2026-11-29T00:06:22Z",
  "runs": [
+  {
+   "at": "2026-11-29T00:06:22Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 40,
+   "failed": 5,
+   "cells": 1568,
+   "priced": 1567,
+   "changes": 59,
+   "errors": [
+    "YVR-DAD-J 17d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
+    "YVR-DAD-J 21d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
+    "YVR-DAD-Y 17d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
+    "YVR-HKG-Y 21d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
+    "YVR-HKG-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "controlTries": 2,
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 343,
+   "pages": 3,
+   "pauses": 3,
+   "skipped": 298,
+   "secondOk": 1,
+   "seconds": 1527,
+   "success": true
+  },
   {
    "at": "2026-11-28T23:06:15Z",
    "egress": "vpn",
@@ -719,33 +750,6 @@
    "skipped": 998,
    "secondOk": 1,
    "seconds": 1516,
-   "success": true
-  },
-  {
-   "at": "2026-11-28T00:06:12Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 248,
-   "failed": 2,
-   "cells": 12583,
-   "priced": 11205,
-   "changes": 9629,
-   "errors": [
-    "TPE-HUI-Y 8d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Taipei City TPE Hue HUI Filters All fil",
-    "YYJ-CAN-Y 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Guangzhou CAN Filters All "
-   ],
-   "network": {
-    "checked": 100,
-    "kept": 56,
-    "failed": 0,
-    "routes": 1277
-   },
-   "due": 1158,
-   "pages": 6,
-   "pauses": 1,
-   "skipped": 908,
-   "secondOk": 9,
-   "seconds": 1376,
    "success": true
   }
  ]
