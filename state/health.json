@@ -1,7 +1,49 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-29T06:06:08Z",
+ "lastSuccess": "2026-11-29T07:05:51Z",
  "runs": [
+  {
+   "at": "2026-11-29T07:05:51Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 145,
+   "failed": 17,
+   "cells": 6719,
+   "priced": 5737,
+   "changes": 2075,
+   "errors": [
+    "DAD-OSA-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "DAD-TYO-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "DAD-SIN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "DAD-PNH-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "HAN-BKI-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "DPS-HAN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "KBV-DAD-Y 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "DPS-DAD-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "HAN-DLI-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "HAN-CAN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "HUI-HKT-Y 5d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Phuket HKT Filters All filters ",
+    "HUI-HKT-Y 12d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Phuket HKT Filters All filters ",
+    "HKT-HUI-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Phuket HKT Hue HUI Filters All filters ",
+    "HUI-HKT-Y 8d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Phuket HKT Filters All filters ",
+    "HKT-HUI-Y 8d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Phuket HKT Hue HUI Filters All filters ",
+    "HKT-HUI-Y 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Phuket HKT Hue HUI Filters All filters ",
+    "HKT-HUI-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Phuket HKT Hue HUI Filters All filters "
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 927,
+   "pages": 6,
+   "pauses": 5,
+   "skipped": 765,
+   "secondOk": 9,
+   "seconds": 1662,
+   "success": true
+  },
   {
    "at": "2026-11-29T06:06:08Z",
    "egress": "vpn",
@@ -718,36 +760,6 @@
    "skipped": 1321,
    "secondOk": 17,
    "seconds": 1563,
-   "success": true
-  },
-  {
-   "at": "2026-11-28T07:06:03Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 129,
-   "failed": 4,
-   "cells": 5280,
-   "priced": 5280,
-   "changes": 462,
-   "errors": [
-    "YVR-TYO-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Tokyo NRT HND Filters Al",
-    "YVR-TYO-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Tokyo NRT HND Filters All",
-    "YVR-SIN-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Singapore SIN Filters Al",
-    "YVR-TYO-J 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Tokyo NRT HND Filters Al"
-   ],
-   "controlTries": 3,
-   "network": {
-    "checked": 19,
-    "kept": 3,
-    "failed": 2,
-    "routes": 1287
-   },
-   "due": 1586,
-   "pages": 6,
-   "pauses": 4,
-   "skipped": 1453,
-   "secondOk": 24,
-   "seconds": 1558,
    "success": true
   }
  ]
