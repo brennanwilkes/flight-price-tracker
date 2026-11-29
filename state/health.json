@@ -1,7 +1,46 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-29T07:05:51Z",
+ "lastSuccess": "2026-11-29T08:06:12Z",
  "runs": [
+  {
+   "at": "2026-11-29T08:06:12Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 193,
+   "failed": 14,
+   "cells": 8980,
+   "priced": 8785,
+   "changes": 1911,
+   "errors": [
+    "SYX-TPE-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "SYX-PNH-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "TPE-CNX-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "SHA-TPE-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Shanghai PVG SHA Taipei City TPE Filters A",
+    "SYX-TYO-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Sanya SYX · Haikou HAK Tokyo NRT HND Filte",
+    "SYX-HKT-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Sanya SYX · Haikou HAK Phuket HKT Filters ",
+    "TPE-HKT-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "TPE-MFM-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "TPE-MPH-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "TPE-TYO-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Taipei City TPE Tokyo NRT HND Filters All ",
+    "TYO-BKK-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "TPE-SHA-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Taipei City TPE Shanghai PVG SHA Filters A",
+    "TPE-SYX-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Taipei City TPE Sanya SYX · Haikou HAK Fil",
+    "TPE-SIN-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Taipei City TPE Singapore SIN Filters All "
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 914,
+   "pages": 6,
+   "pauses": 8,
+   "skipped": 707,
+   "secondOk": 4,
+   "seconds": 1587,
+   "success": true
+  },
   {
    "at": "2026-11-29T07:05:51Z",
    "egress": "vpn",
@@ -723,43 +762,6 @@
    "skipped": 1264,
    "secondOk": 16,
    "seconds": 1602,
-   "success": true
-  },
-  {
-   "at": "2026-11-28T08:06:08Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 164,
-   "failed": 11,
-   "cells": 6649,
-   "priced": 6550,
-   "changes": 2088,
-   "errors": [
-    "OSA-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-CEB-J 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-SHA-J 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-BJS-J 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-OSA-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Osaka KIX ITM Filters Al",
-    "YYJ-CAN-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Guangzhou CAN Filters All",
-    "YYJ-BJS-J 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Beijing PEK PKX Filters A",
-    "YYJ-CAN-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Guangzhou CAN Filters All",
-    "YYJ-BKK-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Bangkok BKK DMK Filters A",
-    "YYJ-KUL-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Federal Territory of Kual",
-    "YYJ-JKT-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Jakarta CGK Filters All f"
-   ],
-   "controlTries": 3,
-   "network": {
-    "checked": 2,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 1496,
-   "pages": 6,
-   "pauses": 4,
-   "skipped": 1321,
-   "secondOk": 17,
-   "seconds": 1563,
    "success": true
   }
  ]
