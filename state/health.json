@@ -1,7 +1,30 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-29T16:06:01Z",
+ "lastSuccess": "2026-11-29T17:06:03Z",
  "runs": [
+  {
+   "at": "2026-11-29T17:06:03Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 340,
+   "failed": 0,
+   "cells": 14721,
+   "priced": 14661,
+   "changes": 6016,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 1686,
+   "pages": 6,
+   "skipped": 1346,
+   "secondOk": 2,
+   "seconds": 1250,
+   "success": true
+  },
   {
    "at": "2026-11-29T16:06:01Z",
    "egress": "vpn",
@@ -755,37 +778,6 @@
    "skipped": 541,
    "secondOk": 11,
    "seconds": 1594,
-   "success": true
-  },
-  {
-   "at": "2026-11-28T17:05:58Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 220,
-   "failed": 6,
-   "cells": 8787,
-   "priced": 8402,
-   "changes": 3711,
-   "errors": [
-    "YVR-BKK-J 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-DAD-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Da Nang DAD Filters All f",
-    "YYJ-HKG-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Hong Kong HKG Filters All",
-    "HUI-CXR-Y 3d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Nha Trang CXR Filters All filte",
-    "HUI-CXR-Y 5d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Nha Trang CXR Filters All filte",
-    "HUI-CXR-Y 6d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Nha Trang CXR Filters All filte"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 857,
-   "pages": 6,
-   "skipped": 631,
-   "pauses": 2,
-   "secondOk": 15,
-   "seconds": 1618,
    "success": true
   }
  ]
