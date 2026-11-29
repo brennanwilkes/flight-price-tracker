@@ -1,7 +1,36 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-29T22:05:58Z",
+ "lastSuccess": "2026-11-29T23:06:11Z",
  "runs": [
+  {
+   "at": "2026-11-29T23:06:11Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 288,
+   "failed": 4,
+   "cells": 13218,
+   "priced": 12791,
+   "changes": 5330,
+   "errors": [
+    "JOG-DAD-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-DPS-Y 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "HUI-CXR-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Nha Trang CXR Filters All filters ",
+    "HUI-DLI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Da Lat DLI Filters All filters Sto"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 995,
+   "pages": 6,
+   "pauses": 1,
+   "skipped": 703,
+   "secondOk": 16,
+   "seconds": 1442,
+   "success": true
+  },
   {
    "at": "2026-11-29T22:05:58Z",
    "egress": "vpn",
@@ -747,28 +776,6 @@
    "skipped": 298,
    "secondOk": 1,
    "seconds": 1527,
-   "success": true
-  },
-  {
-   "at": "2026-11-28T23:06:15Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 206,
-   "failed": 0,
-   "cells": 8739,
-   "priced": 7372,
-   "changes": 1049,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 206,
-   "pages": 3,
-   "secondOk": 1,
-   "seconds": 633,
    "success": true
   }
  ]
