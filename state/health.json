@@ -1,7 +1,23 @@
 {
- "consecutiveFailures": 0,
+ "consecutiveFailures": 1,
  "lastSuccess": "2026-11-29T00:06:22Z",
  "runs": [
+  {
+   "at": "2026-11-29T01:05:53Z",
+   "egress": "vpn",
+   "control": 0,
+   "ok": 0,
+   "failed": 0,
+   "cells": 0,
+   "priced": 0,
+   "changes": 0,
+   "errors": [
+    "control: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "controlTries": 5,
+   "seconds": 860,
+   "success": false
+  },
   {
    "at": "2026-11-29T00:06:22Z",
    "egress": "vpn",
@@ -718,39 +734,6 @@
    "secondOk": 2,
    "seconds": 1616,
    "success": false
-  },
-  {
-   "at": "2026-11-28T01:06:30Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 257,
-   "failed": 8,
-   "cells": 10338,
-   "priced": 10125,
-   "changes": 6134,
-   "errors": [
-    "YVR-HAN-Y 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Hanoi HAN Filters All fil",
-    "YVR-DAD-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All ",
-    "YVR-DAD-Y 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Da Nang DAD Filters All f",
-    "SGN-MPH-Y 4d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Ho Chi Minh City SGN Caticlan MPH · Kal",
-    "YVR-DAD-Y 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Da Nang DAD Filters All f",
-    "MPH-SGN-Y 9d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Caticlan MPH · Kalibo KLO Ho Chi Minh C",
-    "MPH-SGN-Y 10d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Caticlan MPH · Kalibo KLO Ho Chi Minh C",
-    "MPH-SGN-Y 12d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Caticlan MPH · Kalibo KLO Ho Chi Minh C"
-   ],
-   "network": {
-    "checked": 100,
-    "kept": 41,
-    "failed": 3,
-    "routes": 1280
-   },
-   "due": 1263,
-   "pages": 6,
-   "pauses": 3,
-   "skipped": 998,
-   "secondOk": 1,
-   "seconds": 1516,
-   "success": true
   }
  ]
 }
