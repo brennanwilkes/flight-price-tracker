@@ -1,7 +1,30 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-29T18:06:00Z",
+ "lastSuccess": "2026-11-29T19:06:12Z",
  "runs": [
+  {
+   "at": "2026-11-29T19:06:12Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 351,
+   "failed": 0,
+   "cells": 15315,
+   "priced": 15305,
+   "changes": 12651,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 1299,
+   "pages": 6,
+   "skipped": 948,
+   "secondOk": 4,
+   "seconds": 1245,
+   "success": true
+  },
   {
    "at": "2026-11-29T18:06:00Z",
    "egress": "vpn",
@@ -746,39 +769,6 @@
    "skipped": 224,
    "secondOk": 1,
    "seconds": 1355,
-   "success": true
-  },
-  {
-   "at": "2026-11-28T19:06:33Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 277,
-   "failed": 8,
-   "cells": 12077,
-   "priced": 10766,
-   "changes": 4070,
-   "errors": [
-    "HUI-PQC-Y 8d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Phú Quốc PQC Filters All filter",
-    "PQC-HUI-Y 8d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Phú Quốc PQC Hue HUI Filters All filter",
-    "PQC-HUI-Y 9d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Phú Quốc PQC Hue HUI Filters All filter",
-    "HUI-PQC-Y 2d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Phú Quốc PQC Filters All filter",
-    "BKK-HUI-Y 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Bangkok BKK DMK Hue HUI Filters All fil",
-    "PQC-HUI-Y 12d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Phú Quốc PQC Hue HUI Filters All filter",
-    "PQC-HUI-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Phú Quốc PQC Hue HUI Filters All filter",
-    "PQC-HUI-Y 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Phú Quốc PQC Hue HUI Filters All filter"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 707,
-   "pages": 6,
-   "pauses": 6,
-   "skipped": 422,
-   "secondOk": 1,
-   "seconds": 1577,
    "success": true
   }
  ]
