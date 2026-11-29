@@ -1,7 +1,39 @@
 {
- "consecutiveFailures": 1,
- "lastSuccess": "2026-11-29T00:06:22Z",
+ "consecutiveFailures": 0,
+ "lastSuccess": "2026-11-29T02:05:54Z",
  "runs": [
+  {
+   "at": "2026-11-29T02:05:54Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 115,
+   "failed": 8,
+   "cells": 4727,
+   "priced": 4725,
+   "changes": 117,
+   "errors": [
+    "SHA-YVR-J-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Business Shanghai PVG SHA Vancouver YVR Filters Al",
+    "YVR-SIN-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Singapore SIN Filters Al",
+    "YVR-BKK-J 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-DAD-J 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-HKG-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Hong Kong HKG Filters Al",
+    "YVR-TYO-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Tokyo NRT HND Filters Al",
+    "YVR-BJS-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Beijing PEK PKX Filters ",
+    "YVR-BJS-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Beijing PEK PKX Filters "
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 545,
+   "pages": 6,
+   "pauses": 7,
+   "skipped": 422,
+   "seconds": 1578,
+   "success": true
+  },
   {
    "at": "2026-11-29T01:05:53Z",
    "egress": "vpn",
@@ -702,38 +734,6 @@
    "secondOk": 4,
    "seconds": 1428,
    "success": true
-  },
-  {
-   "at": "2026-11-28T02:06:25Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 2,
-   "failed": 6,
-   "cells": 83,
-   "priced": 83,
-   "changes": 16,
-   "errors": [
-    "YVR-HKG-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-HKG-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Hong Kong HKG Filters Al",
-    "YVR-HKG-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Hong Kong HKG Filters All",
-    "YVR-HKG-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Hong Kong HKG Filters Al",
-    "YVR-HKG-J 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Hong Kong HKG Filters Al",
-    "YVR-HKG-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Hong Kong HKG Filters All"
-   ],
-   "controlTries": 2,
-   "network": {
-    "checked": 100,
-    "kept": 32,
-    "failed": 4,
-    "routes": 1281
-   },
-   "due": 1218,
-   "pages": 6,
-   "pauses": 6,
-   "skipped": 1210,
-   "secondOk": 2,
-   "seconds": 1616,
-   "success": false
   }
  ]
 }
