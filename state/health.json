@@ -1,7 +1,33 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-29T21:06:25Z",
+ "lastSuccess": "2026-11-29T22:05:58Z",
  "runs": [
+  {
+   "at": "2026-11-29T22:05:58Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 244,
+   "failed": 1,
+   "cells": 10962,
+   "priced": 10855,
+   "changes": 5981,
+   "errors": [
+    "SYX-HAN-Y 11d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Hanoi HAN Filter"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 822,
+   "pages": 6,
+   "pauses": 2,
+   "skipped": 577,
+   "secondOk": 16,
+   "seconds": 1380,
+   "success": true
+  },
   {
    "at": "2026-11-29T21:06:25Z",
    "egress": "vpn",
@@ -743,32 +769,6 @@
    "pages": 3,
    "secondOk": 1,
    "seconds": 633,
-   "success": true
-  },
-  {
-   "at": "2026-11-28T22:06:08Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 201,
-   "failed": 2,
-   "cells": 8015,
-   "priced": 7883,
-   "changes": 2464,
-   "errors": [
-    "YYJ-SIN-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Singapore SIN Filters All",
-    "YYJ-HAN-Y 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Hanoi HAN Filters All filt"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 244,
-   "pages": 3,
-   "skipped": 41,
-   "secondOk": 8,
-   "seconds": 1560,
    "success": true
   }
  ]
