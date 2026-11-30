@@ -1,7 +1,38 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-30T16:05:54Z",
+ "lastSuccess": "2026-11-30T17:05:45Z",
  "runs": [
+  {
+   "at": "2026-11-30T17:05:45Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 105,
+   "failed": 6,
+   "cells": 4734,
+   "priced": 4660,
+   "changes": 1518,
+   "errors": [
+    "YVR-TPE-Y 14d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "SIN-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-BKK-J 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-KUL-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-DAD-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All ",
+    "YVR-DAD-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All "
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 544,
+   "pages": 6,
+   "pauses": 7,
+   "skipped": 433,
+   "secondOk": 14,
+   "seconds": 1520,
+   "success": true
+  },
   {
    "at": "2026-11-30T16:05:54Z",
    "egress": "vpn",
@@ -696,29 +727,6 @@
    "skipped": 1129,
    "secondOk": 18,
    "seconds": 1592,
-   "success": true
-  },
-  {
-   "at": "2026-11-29T17:06:03Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 340,
-   "failed": 0,
-   "cells": 14721,
-   "priced": 14661,
-   "changes": 6016,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 1686,
-   "pages": 6,
-   "skipped": 1346,
-   "secondOk": 2,
-   "seconds": 1250,
    "success": true
   }
  ]
