@@ -1,7 +1,37 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-29T23:06:11Z",
+ "lastSuccess": "2026-11-30T00:06:10Z",
  "runs": [
+  {
+   "at": "2026-11-30T00:06:10Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 289,
+   "failed": 5,
+   "cells": 13026,
+   "priced": 12658,
+   "changes": 5923,
+   "errors": [
+    "SGN-SYX-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "CXR-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Nha Trang CXR Hue HUI Filters All filters ",
+    "CNX-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Chiang Mai CNX Hue HUI Filters All filters",
+    "DLI-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Lat DLI Hue HUI Filters All filters Sto",
+    "GUM-YYJ-J-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Business Guam GUM Victoria YYJ Filters All filters"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 979,
+   "pages": 6,
+   "pauses": 1,
+   "skipped": 685,
+   "secondOk": 12,
+   "seconds": 1392,
+   "success": true
+  },
   {
    "at": "2026-11-29T23:06:11Z",
    "egress": "vpn",
@@ -746,37 +776,6 @@
    "controlTries": 5,
    "seconds": 860,
    "success": false
-  },
-  {
-   "at": "2026-11-29T00:06:22Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 40,
-   "failed": 5,
-   "cells": 1568,
-   "priced": 1567,
-   "changes": 59,
-   "errors": [
-    "YVR-DAD-J 17d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "YVR-DAD-J 21d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "YVR-DAD-Y 17d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "YVR-HKG-Y 21d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "YVR-HKG-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "controlTries": 2,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 343,
-   "pages": 3,
-   "pauses": 3,
-   "skipped": 298,
-   "secondOk": 1,
-   "seconds": 1527,
-   "success": true
   }
  ]
 }
