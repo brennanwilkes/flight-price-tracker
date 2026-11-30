@@ -1,7 +1,29 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-30T00:06:10Z",
+ "lastSuccess": "2026-11-30T01:06:00Z",
  "runs": [
+  {
+   "at": "2026-11-30T01:06:00Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 299,
+   "failed": 0,
+   "cells": 12815,
+   "priced": 12815,
+   "changes": 10594,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 774,
+   "pages": 6,
+   "skipped": 475,
+   "seconds": 1224,
+   "success": true
+  },
   {
    "at": "2026-11-30T00:06:10Z",
    "egress": "vpn",
@@ -760,22 +782,6 @@
    "skipped": 422,
    "seconds": 1578,
    "success": true
-  },
-  {
-   "at": "2026-11-29T01:05:53Z",
-   "egress": "vpn",
-   "control": 0,
-   "ok": 0,
-   "failed": 0,
-   "cells": 0,
-   "priced": 0,
-   "changes": 0,
-   "errors": [
-    "control: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "controlTries": 5,
-   "seconds": 860,
-   "success": false
   }
  ]
 }
