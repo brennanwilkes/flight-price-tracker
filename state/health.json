@@ -1,7 +1,45 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-30T17:05:45Z",
+ "lastSuccess": "2026-11-30T18:06:06Z",
  "runs": [
+  {
+   "at": "2026-11-30T18:06:06Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 138,
+   "failed": 12,
+   "cells": 5906,
+   "priced": 5904,
+   "changes": 1247,
+   "errors": [
+    "YVR-ICN-J 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-BJS-J 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-JKT-J 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-TYO-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Tokyo NRT HND Filters Al",
+    "YVR-DPS-J 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-JKT-J 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-DPS-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "OSA-YVR-J-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Business Osaka KIX ITM Vancouver YVR Filters All f",
+    "YVR-JKT-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "DPS-YVR-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-JKT-J-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Business Vancouver YVR Jakarta CGK Filters All fil",
+    "YYJ-SIN-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Singapore SIN Filters All"
+   ],
+   "controlTries": 2,
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 523,
+   "pages": 6,
+   "pauses": 6,
+   "skipped": 373,
+   "secondOk": 17,
+   "seconds": 1615,
+   "success": true
+  },
   {
    "at": "2026-11-30T17:05:45Z",
    "egress": "vpn",
@@ -692,41 +730,6 @@
    "skipped": 948,
    "secondOk": 4,
    "seconds": 1245,
-   "success": true
-  },
-  {
-   "at": "2026-11-29T18:06:00Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 224,
-   "failed": 10,
-   "cells": 9859,
-   "priced": 9768,
-   "changes": 4371,
-   "errors": [
-    "YVR-MNL-J 20d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-TPE-Y 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-TPE-Y 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "HAN-BJS-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hanoi HAN Beijing PEK PKX Filters All f",
-    "BJS-HAN-Y 5d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Beijing PEK PKX Hanoi HAN Filters All f",
-    "BJS-HAN-Y 11d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Beijing PEK PKX Hanoi HAN Filters All f",
-    "BJS-HAN-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Beijing PEK PKX Hanoi HAN Filters All f",
-    "BJS-HAN-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Beijing PEK PKX Hanoi HAN Filters All f",
-    "BJS-HAN-Y 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Beijing PEK PKX Hanoi HAN Filters All f",
-    "BJS-HAN-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Beijing PEK PKX Hanoi HAN Filters All f"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 1363,
-   "pages": 6,
-   "pauses": 4,
-   "skipped": 1129,
-   "secondOk": 18,
-   "seconds": 1592,
    "success": true
   }
  ]
