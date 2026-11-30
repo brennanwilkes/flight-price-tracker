@@ -1,7 +1,36 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-30T07:06:11Z",
+ "lastSuccess": "2026-11-30T08:05:53Z",
  "runs": [
+  {
+   "at": "2026-11-30T08:05:53Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 205,
+   "failed": 4,
+   "cells": 8446,
+   "priced": 8443,
+   "changes": 1960,
+   "errors": [
+    "YVR-KUL-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-BJS-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Beijing PEK PKX Filters ",
+    "YYJ-DAD-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Da Nang DAD Filters All f",
+    "YYJ-HAN-J 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Hanoi HAN Filters All fil"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 324,
+   "pages": 3,
+   "pauses": 3,
+   "skipped": 115,
+   "secondOk": 7,
+   "seconds": 1587,
+   "success": true
+  },
   {
    "at": "2026-11-30T07:06:11Z",
    "egress": "vpn",
@@ -706,45 +735,6 @@
    "skipped": 1084,
    "secondOk": 2,
    "seconds": 1574,
-   "success": true
-  },
-  {
-   "at": "2026-11-29T08:06:12Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 193,
-   "failed": 14,
-   "cells": 8980,
-   "priced": 8785,
-   "changes": 1911,
-   "errors": [
-    "SYX-TPE-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SYX-PNH-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "TPE-CNX-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SHA-TPE-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Shanghai PVG SHA Taipei City TPE Filters A",
-    "SYX-TYO-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Sanya SYX · Haikou HAK Tokyo NRT HND Filte",
-    "SYX-HKT-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Sanya SYX · Haikou HAK Phuket HKT Filters ",
-    "TPE-HKT-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "TPE-MFM-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "TPE-MPH-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "TPE-TYO-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Taipei City TPE Tokyo NRT HND Filters All ",
-    "TYO-BKK-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "TPE-SHA-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Taipei City TPE Shanghai PVG SHA Filters A",
-    "TPE-SYX-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Taipei City TPE Sanya SYX · Haikou HAK Fil",
-    "TPE-SIN-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Taipei City TPE Singapore SIN Filters All "
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 914,
-   "pages": 6,
-   "pauses": 8,
-   "skipped": 707,
-   "secondOk": 4,
-   "seconds": 1587,
    "success": true
   }
  ]
