@@ -1,7 +1,40 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-30T08:05:53Z",
+ "lastSuccess": "2026-11-30T09:06:05Z",
  "runs": [
+  {
+   "at": "2026-11-30T09:06:05Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 64,
+   "failed": 8,
+   "cells": 2625,
+   "priced": 2608,
+   "changes": 802,
+   "errors": [
+    "YVR-CAN-Y 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-TYO-Y 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "BJS-YVR-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-DPS-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-DAD-J 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-DAD-J 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-DAD-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-HAN-J 14d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 377,
+   "pages": 3,
+   "pauses": 7,
+   "skipped": 305,
+   "secondOk": 2,
+   "seconds": 1556,
+   "success": true
+  },
   {
    "at": "2026-11-30T08:05:53Z",
    "egress": "vpn",
@@ -703,38 +736,6 @@
    "skipped": 1071,
    "secondOk": 1,
    "seconds": 1653,
-   "success": true
-  },
-  {
-   "at": "2026-11-29T09:06:18Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 107,
-   "failed": 7,
-   "cells": 4401,
-   "priced": 4334,
-   "changes": 958,
-   "errors": [
-    "YVR-DAD-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-MNL-J 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Manila MNL Filters All f",
-    "YVR-HAN-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Hanoi HAN Filters All fi",
-    "YVR-DAD-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All ",
-    "YVR-MNL-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Manila MNL Filters All fi",
-    "YVR-SGN-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Ho Chi Minh City SGN Fil",
-    "YVR-TPE-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Taipei City TPE Filters "
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 1198,
-   "pages": 6,
-   "pauses": 8,
-   "skipped": 1084,
-   "secondOk": 2,
-   "seconds": 1574,
    "success": true
   }
  ]
