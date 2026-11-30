@@ -1,7 +1,31 @@
 {
- "consecutiveFailures": 1,
- "lastSuccess": "2026-11-30T03:05:58Z",
+ "consecutiveFailures": 0,
+ "lastSuccess": "2026-11-30T05:06:21Z",
  "runs": [
+  {
+   "at": "2026-11-30T05:06:21Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 344,
+   "failed": 0,
+   "cells": 14973,
+   "priced": 14854,
+   "changes": 6618,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 632,
+   "pages": 6,
+   "pauses": 1,
+   "skipped": 288,
+   "secondOk": 17,
+   "seconds": 1294,
+   "success": true
+  },
   {
    "at": "2026-11-30T04:05:56Z",
    "egress": "vpn",
@@ -744,35 +768,6 @@
    "skipped": 812,
    "secondOk": 2,
    "seconds": 1598,
-   "success": true
-  },
-  {
-   "at": "2026-11-29T05:05:48Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 158,
-   "failed": 4,
-   "cells": 6348,
-   "priced": 6341,
-   "changes": 324,
-   "errors": [
-    "YVR-CEB-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Cebu City CEB Filters All",
-    "YVR-CAN-J-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Business Vancouver YVR Guangzhou CAN Filters All f",
-    "YYJ-ICN-Y 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Seoul ICN Filters All filt",
-    "YYJ-BJS-Y 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Beijing PEK PKX Filters Al"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 355,
-   "pages": 3,
-   "pauses": 3,
-   "skipped": 193,
-   "secondOk": 5,
-   "seconds": 1553,
    "success": true
   }
  ]
