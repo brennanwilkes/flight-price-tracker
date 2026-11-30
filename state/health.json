@@ -1,7 +1,32 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-30T05:06:21Z",
+ "lastSuccess": "2026-11-30T06:06:22Z",
  "runs": [
+  {
+   "at": "2026-11-30T06:06:22Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 178,
+   "failed": 1,
+   "cells": 8792,
+   "priced": 8474,
+   "changes": 5128,
+   "errors": [
+    "YYJ-CAN-Y 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Guangzhou CAN Filters All "
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 379,
+   "pages": 3,
+   "skipped": 200,
+   "secondOk": 6,
+   "seconds": 1439,
+   "success": true
+  },
   {
    "at": "2026-11-30T05:06:21Z",
    "egress": "vpn",
@@ -730,44 +755,6 @@
    "skipped": 765,
    "secondOk": 9,
    "seconds": 1662,
-   "success": true
-  },
-  {
-   "at": "2026-11-29T06:06:08Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 194,
-   "failed": 13,
-   "cells": 7876,
-   "priced": 7859,
-   "changes": 2107,
-   "errors": [
-    "YVR-BKK-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Bangkok BKK DMK Filters ",
-    "YYJ-BJS-Y 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Beijing PEK PKX Filters Al",
-    "YVR-MNL-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Manila MNL Filters All fi",
-    "YVR-BKK-Y 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Bangkok BKK DMK Filters A",
-    "YYJ-SIN-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Singapore SIN Filters All ",
-    "YYJ-SIN-Y 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Singapore SIN Filters All ",
-    "YYJ-SIN-Y 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Singapore SIN Filters All ",
-    "YYJ-SIN-Y 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Singapore SIN Filters All ",
-    "YYJ-OSA-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-TYO-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Tokyo NRT HND Filters All",
-    "YYJ-TYO-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Tokyo NRT HND Filters All",
-    "YYJ-OSA-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Osaka KIX ITM Filters All",
-    "YYJ-TYO-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Tokyo NRT HND Filters All"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 1019,
-   "pages": 6,
-   "pauses": 4,
-   "skipped": 812,
-   "secondOk": 2,
-   "seconds": 1598,
    "success": true
   }
  ]
