@@ -1,7 +1,37 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-11-30T14:06:04Z",
+ "lastSuccess": "2026-11-30T15:05:49Z",
  "runs": [
+  {
+   "at": "2026-11-30T15:05:49Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 106,
+   "failed": 4,
+   "cells": 4217,
+   "priced": 4214,
+   "changes": 348,
+   "errors": [
+    "YVR-TYO-J 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-OSA-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-SHA-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-BJS-J 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "controlTries": 3,
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 511,
+   "pages": 6,
+   "pauses": 6,
+   "skipped": 401,
+   "secondOk": 37,
+   "seconds": 1299,
+   "success": true
+  },
   {
    "at": "2026-11-30T14:06:04Z",
    "egress": "vpn",
@@ -681,39 +711,6 @@
    "skipped": 1586,
    "secondOk": 21,
    "seconds": 1622,
-   "success": true
-  },
-  {
-   "at": "2026-11-29T15:06:06Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 131,
-   "failed": 8,
-   "cells": 5344,
-   "priced": 4892,
-   "changes": 373,
-   "errors": [
-    "YVR-OSA-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Osaka KIX ITM Filters Al",
-    "YVR-BJS-J 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Beijing PEK PKX Filters ",
-    "YVR-BJS-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Beijing PEK PKX Filters A",
-    "YYJ-HAN-J 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Hanoi HAN Filters All fil",
-    "YYJ-HAN-J 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Hanoi HAN Filters All fil",
-    "YYJ-ICN-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Seoul ICN Filters All fil",
-    "YYJ-ICN-J 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Seoul ICN Filters All fil",
-    "YYJ-ICN-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Seoul ICN Filters All fil"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 1694,
-   "pages": 6,
-   "pauses": 7,
-   "skipped": 1555,
-   "secondOk": 19,
-   "seconds": 1592,
    "success": true
   }
  ]
