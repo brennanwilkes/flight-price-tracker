@@ -1,7 +1,37 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-01T13:05:54Z",
+ "lastSuccess": "2026-12-01T14:06:26Z",
  "runs": [
+  {
+   "at": "2026-12-01T14:06:26Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 170,
+   "failed": 5,
+   "cells": 7280,
+   "priced": 7203,
+   "changes": 1437,
+   "errors": [
+    "YYJ-SGN-Y 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-MNL-Y 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "DAD-HKT-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-JKT-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Jakarta CGK Filters All fi",
+    "DAD-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Nang DAD Hue HUI Filters All filters St"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 311,
+   "pages": 3,
+   "pauses": 2,
+   "skipped": 136,
+   "secondOk": 2,
+   "seconds": 1521,
+   "success": true
+  },
   {
    "at": "2026-12-01T13:05:54Z",
    "egress": "vpn",
@@ -746,36 +776,6 @@
    "skipped": 401,
    "secondOk": 37,
    "seconds": 1299,
-   "success": true
-  },
-  {
-   "at": "2026-11-30T14:06:04Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 124,
-   "failed": 5,
-   "cells": 5506,
-   "priced": 5505,
-   "changes": 933,
-   "errors": [
-    "YVR-OSA-Y 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Osaka KIX ITM Filters All",
-    "YVR-BKK-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Bangkok BKK DMK Filters A",
-    "YVR-DAD-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All ",
-    "YVR-TPE-Y 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Taipei City TPE Filters A",
-    "YVR-TYO-Y 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Tokyo NRT HND Filters All"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 574,
-   "pages": 6,
-   "pauses": 6,
-   "skipped": 445,
-   "secondOk": 29,
-   "seconds": 1531,
    "success": true
   }
  ]
