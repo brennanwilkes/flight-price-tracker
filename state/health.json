@@ -1,7 +1,46 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-01T22:07:13Z",
+ "lastSuccess": "2026-12-01T23:06:48Z",
  "runs": [
+  {
+   "at": "2026-12-01T23:06:48Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 272,
+   "failed": 14,
+   "cells": 11805,
+   "priced": 9834,
+   "changes": 2327,
+   "errors": [
+    "BJS-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-KUL-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "HAN-YVR-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "HAN-YVR-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-TYO-Y 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-HKG-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Hong Kong HKG Filters Al",
+    "MNL-YYJ-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "DAD-BWN-Y 5d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Da Nang DAD Bandar Seri Begawan BWN Fil",
+    "BWN-DAD-Y 8d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Bandar Seri Begawan BWN Da Nang DAD Fil",
+    "HUI-REP-Y 12d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "HUI-REP-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Krong Siem Reap SAI Filters All",
+    "REP-HUI-Y 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "REP-HUI-Y 13d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Krong Siem Reap SAI Hue HUI Filters All",
+    "REP-HUI-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Krong Siem Reap SAI Hue HUI Filters All"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 425,
+   "pages": 6,
+   "skipped": 139,
+   "secondOk": 9,
+   "pauses": 1,
+   "seconds": 1620,
+   "success": true
+  },
   {
    "at": "2026-12-01T22:07:13Z",
    "egress": "vpn",
@@ -721,42 +760,6 @@
    "skipped": 338,
    "secondOk": 47,
    "seconds": 1533,
-   "success": true
-  },
-  {
-   "at": "2026-11-30T23:06:34Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 79,
-   "failed": 11,
-   "cells": 3661,
-   "priced": 3623,
-   "changes": 1523,
-   "errors": [
-    "YVR-ICN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SGN-YVR-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "MNL-YVR-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-BKK-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "BKK-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "BKK-YVR-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-KUL-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SHA-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-BJS-J 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "DPS-YVR-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "JKT-YVR-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 368,
-   "pages": 3,
-   "pauses": 6,
-   "skipped": 278,
-   "secondOk": 4,
-   "seconds": 1536,
    "success": true
   }
  ]
