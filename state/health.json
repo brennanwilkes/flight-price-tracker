@@ -1,7 +1,34 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-01T19:05:56Z",
+ "lastSuccess": "2026-12-01T20:07:07Z",
  "runs": [
+  {
+   "at": "2026-12-01T20:07:07Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 139,
+   "failed": 2,
+   "cells": 6154,
+   "priced": 6026,
+   "changes": 1763,
+   "errors": [
+    "BKK-YVR-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Bangkok BKK DMK Vancouver YVR Filters All ",
+    "YVR-BKK-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Bangkok BKK DMK Filters "
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 370,
+   "pages": 3,
+   "pauses": 3,
+   "skipped": 229,
+   "secondOk": 13,
+   "seconds": 1565,
+   "success": true
+  },
   {
    "at": "2026-12-01T19:05:56Z",
    "egress": "vpn",
@@ -725,30 +752,6 @@
    "skipped": 62,
    "secondOk": 3,
    "seconds": 1562,
-   "success": true
-  },
-  {
-   "at": "2026-11-30T20:05:47Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 146,
-   "failed": 0,
-   "cells": 6394,
-   "priced": 6218,
-   "changes": 2920,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 232,
-   "pages": 3,
-   "pauses": 1,
-   "skipped": 86,
-   "secondOk": 13,
-   "seconds": 1351,
    "success": true
   }
  ]
