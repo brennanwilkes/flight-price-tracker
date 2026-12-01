@@ -1,7 +1,33 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-01T09:06:17Z",
+ "lastSuccess": "2026-12-01T10:06:28Z",
  "runs": [
+  {
+   "at": "2026-12-01T10:06:28Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 219,
+   "failed": 1,
+   "cells": 9345,
+   "priced": 9338,
+   "changes": 1659,
+   "errors": [
+    "YVR-TYO-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Tokyo NRT HND Filters Al"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 350,
+   "pages": 3,
+   "pauses": 1,
+   "skipped": 130,
+   "secondOk": 22,
+   "seconds": 1543,
+   "success": true
+  },
   {
    "at": "2026-12-01T09:06:17Z",
    "egress": "vpn",
@@ -751,45 +777,6 @@
    "skipped": 453,
    "secondOk": 9,
    "seconds": 1526,
-   "success": true
-  },
-  {
-   "at": "2026-11-30T10:06:24Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 58,
-   "failed": 14,
-   "cells": 2628,
-   "priced": 2520,
-   "changes": 686,
-   "errors": [
-    "YVR-HAN-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SGN-YVR-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-DAD-Y 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-DAD-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-TPE-J 14d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-TYO-Y 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-ICN-Y 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-TYO-Y 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "OSA-YVR-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-SHA-Y 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-OSA-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-OSA-Y 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Osaka KIX ITM Filters All",
-    "HAN-YYJ-J-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Business Hanoi HAN Victoria YYJ Filters All filter",
-    "YYJ-ICN-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Seoul ICN Filters All fil"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 543,
-   "pages": 6,
-   "pauses": 9,
-   "skipped": 471,
-   "secondOk": 3,
-   "seconds": 1533,
    "success": true
   }
  ]
