@@ -1,7 +1,38 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-01T04:05:51Z",
+ "lastSuccess": "2026-12-01T05:06:07Z",
  "runs": [
+  {
+   "at": "2026-12-01T05:06:07Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 153,
+   "failed": 6,
+   "cells": 7200,
+   "priced": 6913,
+   "changes": 3804,
+   "errors": [
+    "YYJ-CAN-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Guangzhou CAN Filters All",
+    "DLI-CNX-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Lat DLI Chiang Mai CNX Filters All filt",
+    "YYJ-JKT-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Jakarta CGK Filters All f",
+    "DLI-BKI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Lat DLI Kota Kinabalu BKI Filters All f",
+    "DLI-PQC-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Lat DLI Phú Quốc PQC Filters All filter",
+    "YYJ-KUL-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Federal Territory of Kual"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 343,
+   "pages": 3,
+   "pauses": 2,
+   "skipped": 184,
+   "secondOk": 3,
+   "seconds": 1585,
+   "success": true
+  },
   {
    "at": "2026-12-01T04:05:51Z",
    "egress": "vpn",
@@ -760,30 +791,6 @@
    "skipped": 200,
    "secondOk": 6,
    "seconds": 1439,
-   "success": true
-  },
-  {
-   "at": "2026-11-30T05:06:21Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 344,
-   "failed": 0,
-   "cells": 14973,
-   "priced": 14854,
-   "changes": 6618,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 632,
-   "pages": 6,
-   "pauses": 1,
-   "skipped": 288,
-   "secondOk": 17,
-   "seconds": 1294,
    "success": true
   }
  ]
