@@ -1,7 +1,42 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-01T20:07:07Z",
+ "lastSuccess": "2026-12-01T21:05:53Z",
  "runs": [
+  {
+   "at": "2026-12-01T21:05:53Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 179,
+   "failed": 10,
+   "cells": 8001,
+   "priced": 7798,
+   "changes": 2428,
+   "errors": [
+    "YVR-TYO-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-TPE-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "HUI-MNL-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "BKK-SHA-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-SIN-J 20d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "BWN-TYO-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "CAN-CJU-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "BWN-MNL-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Bandar Seri Begawan BWN Manila MNL Filters",
+    "CAN-CTS-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "CAN-FUK-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 316,
+   "pages": 3,
+   "pauses": 2,
+   "skipped": 127,
+   "secondOk": 12,
+   "seconds": 1511,
+   "success": true
+  },
   {
    "at": "2026-12-01T20:07:07Z",
    "egress": "vpn",
@@ -719,39 +754,6 @@
    "skipped": 217,
    "secondOk": 25,
    "seconds": 1637,
-   "success": true
-  },
-  {
-   "at": "2026-11-30T21:05:59Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 139,
-   "failed": 8,
-   "cells": 5626,
-   "priced": 5451,
-   "changes": 821,
-   "errors": [
-    "YVR-BKK-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-CAN-J 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "CAN-YVR-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "KUL-YVR-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Federal Territory of Kuala Lumpur KUL Vanc",
-    "YVR-DAD-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All ",
-    "JKT-YYJ-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-BKK-Y 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Bangkok BKK DMK Filters Al",
-    "YYJ-DPS-Y 20d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 209,
-   "pages": 3,
-   "pauses": 4,
-   "skipped": 62,
-   "secondOk": 3,
-   "seconds": 1562,
    "success": true
   }
  ]
