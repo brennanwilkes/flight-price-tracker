@@ -1,7 +1,44 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-01T21:05:53Z",
+ "lastSuccess": "2026-12-01T22:07:13Z",
  "runs": [
+  {
+   "at": "2026-12-01T22:07:13Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 107,
+   "failed": 12,
+   "cells": 4656,
+   "priced": 4508,
+   "changes": 1782,
+   "errors": [
+    "YVR-HAN-Y 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-HAN-Y 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-OSA-Y 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "BJS-YVR-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-CAN-Y 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-SHA-J 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "DAD-OSA-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "CAN-LGK-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "CAN-KHH-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "CAN-OKA-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Guangzhou CAN Okinawa OKA Filters All filt",
+    "CAN-SHA-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "CAN-TPE-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Guangzhou CAN Taipei City TPE Filters All "
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 325,
+   "pages": 3,
+   "pauses": 2,
+   "skipped": 206,
+   "secondOk": 14,
+   "seconds": 1565,
+   "success": true
+  },
   {
    "at": "2026-12-01T21:05:53Z",
    "egress": "vpn",
@@ -720,40 +757,6 @@
    "skipped": 278,
    "secondOk": 4,
    "seconds": 1536,
-   "success": true
-  },
-  {
-   "at": "2026-11-30T22:06:36Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 130,
-   "failed": 9,
-   "cells": 5867,
-   "priced": 5865,
-   "changes": 1408,
-   "errors": [
-    "YVR-DAD-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-HAN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-DAD-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All ",
-    "YVR-HKG-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-MNL-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-TYO-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "OKA-HKG-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "OKA-HKT-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-DPS-J 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 356,
-   "pages": 3,
-   "pauses": 4,
-   "skipped": 217,
-   "secondOk": 25,
-   "seconds": 1637,
    "success": true
   }
  ]
