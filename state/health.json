@@ -1,7 +1,43 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-01T02:05:50Z",
+ "lastSuccess": "2026-12-01T03:05:58Z",
  "runs": [
+  {
+   "at": "2026-12-01T03:05:58Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 52,
+   "failed": 10,
+   "cells": 2093,
+   "priced": 2083,
+   "changes": 363,
+   "errors": [
+    "YVR-SGN-J 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-SGN-J 20d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-HAN-J 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-HAN-J 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-SGN-J 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "SGN-YVR-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-HAN-J-OW: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
+    "YVR-SGN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-DAD-Y 14d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-DAD-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "controlTries": 3,
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 484,
+   "pages": 6,
+   "pauses": 5,
+   "skipped": 422,
+   "secondOk": 10,
+   "seconds": 1502,
+   "success": true
+  },
   {
    "at": "2026-12-01T02:05:50Z",
    "egress": "vpn",
@@ -751,35 +787,6 @@
    "skipped": 387,
    "seconds": 1522,
    "success": false
-  },
-  {
-   "at": "2026-11-30T03:05:58Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 247,
-   "failed": 5,
-   "cells": 10571,
-   "priced": 10337,
-   "changes": 5609,
-   "errors": [
-    "YVR-BKK-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-MNL-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-HKG-J 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "BKI-CNX-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SGN-FUK-Y 9d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Ho Chi Minh City SGN Fukuoka FUK Filter"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 422,
-   "pages": 6,
-   "skipped": 170,
-   "secondOk": 9,
-   "seconds": 1399,
-   "success": true
   }
  ]
 }
