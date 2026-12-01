@@ -1,7 +1,30 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-01T06:05:56Z",
+ "lastSuccess": "2026-12-01T07:06:06Z",
  "runs": [
+  {
+   "at": "2026-12-01T07:06:06Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 119,
+   "failed": 0,
+   "cells": 5775,
+   "priced": 5719,
+   "changes": 2927,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 220,
+   "pages": 3,
+   "skipped": 101,
+   "secondOk": 18,
+   "seconds": 1378,
+   "success": true
+  },
   {
    "at": "2026-12-01T06:05:56Z",
    "egress": "vpn",
@@ -768,38 +791,6 @@
    "skipped": 115,
    "secondOk": 7,
    "seconds": 1587,
-   "success": true
-  },
-  {
-   "at": "2026-11-30T07:06:11Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 134,
-   "failed": 7,
-   "cells": 6132,
-   "priced": 6045,
-   "changes": 2364,
-   "errors": [
-    "YYJ-DAD-Y 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Da Nang DAD Filters All fi",
-    "YYJ-HAN-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Hanoi HAN Filters All filt",
-    "YYJ-SGN-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Ho Chi Minh City SGN Filte",
-    "YYJ-SGN-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Ho Chi Minh City SGN Filte",
-    "HAN-BKK-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-ICN-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-SGN-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Ho Chi Minh City SGN Filt"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 465,
-   "pages": 6,
-   "pauses": 5,
-   "skipped": 324,
-   "secondOk": 29,
-   "seconds": 1614,
    "success": true
   }
  ]
