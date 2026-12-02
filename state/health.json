@@ -1,7 +1,36 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-02T06:08:24Z",
+ "lastSuccess": "2026-12-02T07:06:12Z",
  "runs": [
+  {
+   "at": "2026-12-02T07:06:12Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 175,
+   "failed": 4,
+   "cells": 9572,
+   "priced": 9115,
+   "changes": 6201,
+   "errors": [
+    "YYJ-CEB-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-BKK-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Bangkok BKK DMK Filters Al",
+    "YYJ-MNL-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Manila MNL Filters All fil",
+    "YYJ-DPS-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Denpasar DPS Filters All f"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 547,
+   "pages": 6,
+   "pauses": 3,
+   "skipped": 368,
+   "secondOk": 8,
+   "seconds": 1513,
+   "success": true
+  },
   {
    "at": "2026-12-02T06:08:24Z",
    "egress": "vpn",
@@ -721,29 +750,6 @@
    "skipped": 181,
    "secondOk": 18,
    "seconds": 1614,
-   "success": true
-  },
-  {
-   "at": "2026-12-01T07:06:06Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 119,
-   "failed": 0,
-   "cells": 5775,
-   "priced": 5719,
-   "changes": 2927,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 220,
-   "pages": 3,
-   "skipped": 101,
-   "secondOk": 18,
-   "seconds": 1378,
    "success": true
   }
  ]
