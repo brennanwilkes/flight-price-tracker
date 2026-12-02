@@ -296,9 +296,14 @@
    "at": "2026-12-01T05:32:38Z"
   },
   "YVR,hybrid,HKG,TYO": {
-   "total": 3890,
+   "total": 3230,
+   "tier": "great",
+   "at": "2026-12-02T10:32:01Z"
+  },
+  "YVR,hybrid,HKG,JKT": {
+   "total": 3785,
    "tier": "good",
-   "at": "2026-12-02T01:28:42Z"
+   "at": "2026-12-02T10:32:01Z"
   }
  }
 }
