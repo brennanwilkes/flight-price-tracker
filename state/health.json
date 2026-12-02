@@ -1,7 +1,36 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-02T19:06:42Z",
+ "lastSuccess": "2026-12-02T20:06:01Z",
  "runs": [
+  {
+   "at": "2026-12-02T20:06:01Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 265,
+   "failed": 3,
+   "cells": 12947,
+   "priced": 11926,
+   "changes": 10826,
+   "errors": [
+    "DAD-BKK-Y 3d: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "BJS-TYO-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "PQC-HUI-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Phú Quốc PQC Hue HUI Filters All filter"
+   ],
+   "controlTries": 2,
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 916,
+   "pages": 6,
+   "skipped": 648,
+   "secondOk": 2,
+   "pauses": 1,
+   "seconds": 1357,
+   "success": true
+  },
   {
    "at": "2026-12-02T19:06:42Z",
    "egress": "vpn",
@@ -725,33 +754,6 @@
    "skipped": 127,
    "secondOk": 12,
    "seconds": 1511,
-   "success": true
-  },
-  {
-   "at": "2026-12-01T20:07:07Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 139,
-   "failed": 2,
-   "cells": 6154,
-   "priced": 6026,
-   "changes": 1763,
-   "errors": [
-    "BKK-YVR-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Bangkok BKK DMK Vancouver YVR Filters All ",
-    "YVR-BKK-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Bangkok BKK DMK Filters "
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 370,
-   "pages": 3,
-   "pauses": 3,
-   "skipped": 229,
-   "secondOk": 13,
-   "seconds": 1565,
    "success": true
   }
  ]
