@@ -1,7 +1,36 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-02T22:05:58Z",
+ "lastSuccess": "2026-12-02T23:06:04Z",
  "runs": [
+  {
+   "at": "2026-12-02T23:06:04Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 227,
+   "failed": 4,
+   "cells": 10499,
+   "priced": 8515,
+   "changes": 7368,
+   "errors": [
+    "DLI-HUI-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Da Lat DLI Hue HUI Filters All filters ",
+    "CXR-HUI-Y 5d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Nha Trang CXR Hue HUI Filters All filte",
+    "HUI-DLI-Y 6d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Da Lat DLI Filters All filters ",
+    "HUI-DLI-Y 8d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Da Lat DLI Filters All filters "
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 612,
+   "pages": 6,
+   "skipped": 381,
+   "secondOk": 5,
+   "pauses": 1,
+   "seconds": 1405,
+   "success": true
+  },
   {
    "at": "2026-12-02T22:05:58Z",
    "egress": "vpn",
@@ -709,45 +738,6 @@
    "skipped": 82,
    "secondOk": 5,
    "seconds": 1523,
-   "success": true
-  },
-  {
-   "at": "2026-12-01T23:06:48Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 272,
-   "failed": 14,
-   "cells": 11805,
-   "priced": 9834,
-   "changes": 2327,
-   "errors": [
-    "BJS-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-KUL-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "HAN-YVR-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "HAN-YVR-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-TYO-Y 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-HKG-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Hong Kong HKG Filters Al",
-    "MNL-YYJ-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "DAD-BWN-Y 5d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Da Nang DAD Bandar Seri Begawan BWN Fil",
-    "BWN-DAD-Y 8d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Bandar Seri Begawan BWN Da Nang DAD Fil",
-    "HUI-REP-Y 12d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "HUI-REP-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Krong Siem Reap SAI Filters All",
-    "REP-HUI-Y 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "REP-HUI-Y 13d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Krong Siem Reap SAI Hue HUI Filters All",
-    "REP-HUI-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Krong Siem Reap SAI Hue HUI Filters All"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 425,
-   "pages": 6,
-   "skipped": 139,
-   "secondOk": 9,
-   "pauses": 1,
-   "seconds": 1620,
    "success": true
   }
  ]
