@@ -1,7 +1,34 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-02T12:06:22Z",
+ "lastSuccess": "2026-12-02T13:05:56Z",
  "runs": [
+  {
+   "at": "2026-12-02T13:05:56Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 133,
+   "failed": 2,
+   "cells": 6228,
+   "priced": 3833,
+   "changes": 3498,
+   "errors": [
+    "YVR-ICN-Y 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "SGN-MFM-Y 13d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 288,
+   "pages": 3,
+   "pauses": 1,
+   "skipped": 153,
+   "secondOk": 15,
+   "seconds": 1389,
+   "success": true
+  },
   {
    "at": "2026-12-02T12:06:22Z",
    "egress": "vpn",
@@ -714,42 +741,6 @@
    "skipped": 136,
    "secondOk": 2,
    "seconds": 1521,
-   "success": true
-  },
-  {
-   "at": "2026-12-01T13:05:54Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 114,
-   "failed": 11,
-   "cells": 4595,
-   "priced": 4493,
-   "changes": 2562,
-   "errors": [
-    "YVR-JKT-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-ICN-J 14d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-OSA-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SHA-YYJ-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-SIN-J 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-SIN-Y 20d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-OSA-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-CEB-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-GUM-J 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-JKT-Y 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-DPS-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 178,
-   "pages": 3,
-   "pauses": 1,
-   "skipped": 53,
-   "secondOk": 21,
-   "seconds": 1473,
    "success": true
   }
  ]
