@@ -1,7 +1,36 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-01T23:06:48Z",
+ "lastSuccess": "2026-12-02T00:05:56Z",
  "runs": [
+  {
+   "at": "2026-12-02T00:05:56Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 65,
+   "failed": 4,
+   "cells": 3358,
+   "priced": 3285,
+   "changes": 2343,
+   "errors": [
+    "SIN-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-BKK-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-BKK-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-TPE-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 151,
+   "pages": 3,
+   "pauses": 6,
+   "skipped": 82,
+   "secondOk": 5,
+   "seconds": 1523,
+   "success": true
+  },
   {
    "at": "2026-12-01T23:06:48Z",
    "egress": "vpn",
@@ -719,47 +748,6 @@
    "skipped": 221,
    "secondOk": 12,
    "seconds": 1622,
-   "success": true
-  },
-  {
-   "at": "2026-12-01T00:06:36Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 150,
-   "failed": 16,
-   "cells": 6552,
-   "priced": 6271,
-   "changes": 1224,
-   "errors": [
-    "YVR-MNL-J 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-SIN-J 20d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-BKK-J 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-CAN-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-DPS-J 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-CAN-J 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "PEN-SGN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "TPE-YYJ-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "OSA-FUK-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "OSA-SIN-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "OSA-MFM-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "OSA-SHA-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "PEN-BKI-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "PEN-JKT-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-TPE-J 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Taipei City TPE Filters A",
-    "HUI-SHA-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 504,
-   "pages": 6,
-   "pauses": 7,
-   "skipped": 338,
-   "secondOk": 47,
-   "seconds": 1533,
    "success": true
   }
  ]
