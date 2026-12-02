@@ -1,7 +1,40 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-02T11:06:09Z",
+ "lastSuccess": "2026-12-02T12:06:22Z",
  "runs": [
+  {
+   "at": "2026-12-02T12:06:22Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 229,
+   "failed": 8,
+   "cells": 9952,
+   "priced": 9884,
+   "changes": 3186,
+   "errors": [
+    "YVR-SGN-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-HAN-Y 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-HAN-J-OW: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
+    "YVR-SGN-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Ho Chi Minh City SGN Fil",
+    "YVR-DAD-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-SGN-J 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-MNL-J 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-TYO-J 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 506,
+   "pages": 6,
+   "pauses": 3,
+   "skipped": 269,
+   "secondOk": 23,
+   "seconds": 1558,
+   "success": true
+  },
   {
    "at": "2026-12-02T11:06:09Z",
    "egress": "vpn",
@@ -717,36 +750,6 @@
    "skipped": 53,
    "secondOk": 21,
    "seconds": 1473,
-   "success": true
-  },
-  {
-   "at": "2026-12-01T12:05:57Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 259,
-   "failed": 4,
-   "cells": 11109,
-   "priced": 11073,
-   "changes": 2251,
-   "errors": [
-    "YVR-OSA-J 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-OSA-J 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-DAD-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All ",
-    "YYJ-DAD-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Da Nang DAD Filters All f"
-   ],
-   "controlTries": 2,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 399,
-   "pages": 3,
-   "skipped": 136,
-   "secondOk": 3,
-   "pauses": 1,
-   "seconds": 1335,
    "success": true
   }
  ]
