@@ -1,7 +1,34 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-02T09:06:40Z",
+ "lastSuccess": "2026-12-02T10:06:02Z",
  "runs": [
+  {
+   "at": "2026-12-02T10:06:02Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 227,
+   "failed": 2,
+   "cells": 9878,
+   "priced": 9870,
+   "changes": 2555,
+   "errors": [
+    "YYJ-JKT-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Jakarta CGK Filters All fi",
+    "YYJ-TPE-J 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Taipei City TPE Filters A"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 345,
+   "pages": 3,
+   "skipped": 116,
+   "pauses": 1,
+   "secondOk": 7,
+   "seconds": 1552,
+   "success": true
+  },
   {
    "at": "2026-12-02T09:06:40Z",
    "egress": "vpn",
@@ -725,32 +752,6 @@
    "skipped": 54,
    "secondOk": 15,
    "seconds": 1534,
-   "success": true
-  },
-  {
-   "at": "2026-12-01T10:06:28Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 219,
-   "failed": 1,
-   "cells": 9345,
-   "priced": 9338,
-   "changes": 1659,
-   "errors": [
-    "YVR-TYO-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Tokyo NRT HND Filters Al"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 350,
-   "pages": 3,
-   "pauses": 1,
-   "skipped": 130,
-   "secondOk": 22,
-   "seconds": 1543,
    "success": true
   }
  ]
