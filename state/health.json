@@ -1,7 +1,38 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-02T13:05:56Z",
+ "lastSuccess": "2026-12-02T14:05:54Z",
  "runs": [
+  {
+   "at": "2026-12-02T14:05:54Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 134,
+   "failed": 6,
+   "cells": 6754,
+   "priced": 5650,
+   "changes": 4534,
+   "errors": [
+    "YVR-TPE-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "LPQ-HKT-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "MFM-CEB-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "LPQ-KBV-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "MNL-FUK-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "LPQ-SIN-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 258,
+   "pages": 3,
+   "pauses": 2,
+   "skipped": 118,
+   "secondOk": 9,
+   "seconds": 1602,
+   "success": true
+  },
   {
    "at": "2026-12-02T13:05:56Z",
    "egress": "vpn",
@@ -711,36 +742,6 @@
    "skipped": 24,
    "secondOk": 16,
    "seconds": 1578,
-   "success": true
-  },
-  {
-   "at": "2026-12-01T14:06:26Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 170,
-   "failed": 5,
-   "cells": 7280,
-   "priced": 7203,
-   "changes": 1437,
-   "errors": [
-    "YYJ-SGN-Y 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-MNL-Y 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "DAD-HKT-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-JKT-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Jakarta CGK Filters All fi",
-    "DAD-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Nang DAD Hue HUI Filters All filters St"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 311,
-   "pages": 3,
-   "pauses": 2,
-   "skipped": 136,
-   "secondOk": 2,
-   "seconds": 1521,
    "success": true
   }
  ]
