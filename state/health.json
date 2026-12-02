@@ -1,7 +1,42 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-02T01:05:51Z",
+ "lastSuccess": "2026-12-02T02:06:56Z",
  "runs": [
+  {
+   "at": "2026-12-02T02:06:56Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 221,
+   "failed": 10,
+   "cells": 9141,
+   "priced": 9113,
+   "changes": 1322,
+   "errors": [
+    "TPE-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-HKG-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-DAD-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-SGN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-TYO-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-HKG-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-SIN-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "KUL-YVR-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-BKK-Y 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Bangkok BKK DMK Filters A",
+    "YVR-KUL-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 712,
+   "pages": 6,
+   "pauses": 3,
+   "skipped": 481,
+   "secondOk": 10,
+   "seconds": 1592,
+   "success": true
+  },
   {
    "at": "2026-12-02T01:05:51Z",
    "egress": "vpn",
@@ -711,37 +746,6 @@
    "skipped": 422,
    "secondOk": 10,
    "seconds": 1502,
-   "success": true
-  },
-  {
-   "at": "2026-12-01T02:05:50Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 97,
-   "failed": 6,
-   "cells": 4780,
-   "priced": 4583,
-   "changes": 1836,
-   "errors": [
-    "TYO-YVR-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-SGN-Y 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-BKK-Y 20d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-SIN-Y 18d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "BKI-DAD-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "CEB-SGN-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 273,
-   "pages": 3,
-   "pauses": 6,
-   "skipped": 170,
-   "secondOk": 3,
-   "seconds": 1644,
    "success": true
   }
  ]
