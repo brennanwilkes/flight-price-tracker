@@ -1,7 +1,35 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-02T07:06:12Z",
+ "lastSuccess": "2026-12-02T08:05:53Z",
  "runs": [
+  {
+   "at": "2026-12-02T08:05:53Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 154,
+   "failed": 2,
+   "cells": 6423,
+   "priced": 6416,
+   "changes": 748,
+   "errors": [
+    "YVR-SIN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-BKK-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "controlTries": 5,
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 401,
+   "pages": 6,
+   "pauses": 1,
+   "skipped": 245,
+   "secondOk": 15,
+   "seconds": 1244,
+   "success": true
+  },
   {
    "at": "2026-12-02T07:06:12Z",
    "egress": "vpn",
@@ -714,42 +742,6 @@
    "skipped": 93,
    "secondOk": 5,
    "seconds": 1438,
-   "success": true
-  },
-  {
-   "at": "2026-12-01T08:06:01Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 256,
-   "failed": 11,
-   "cells": 11204,
-   "priced": 11032,
-   "changes": 3509,
-   "errors": [
-    "YVR-DAD-J 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All ",
-    "YVR-DAD-Y 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Da Nang DAD Filters All f",
-    "YYJ-CAN-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Guangzhou CAN Filters All",
-    "YYJ-MNL-J 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Manila MNL Filters All fi",
-    "YYJ-MNL-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Manila MNL Filters All fi",
-    "YYJ-CEB-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Cebu City CEB Filters All",
-    "YYJ-SIN-J 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Singapore SIN Filters All",
-    "YYJ-BKK-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Bangkok BKK DMK Filters A",
-    "YYJ-JKT-J 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Jakarta CGK Filters All f",
-    "SIN-HKG-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-JKT-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Jakarta CGK Filters All f"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 448,
-   "pages": 6,
-   "pauses": 4,
-   "skipped": 181,
-   "secondOk": 18,
-   "seconds": 1614,
    "success": true
   }
  ]
