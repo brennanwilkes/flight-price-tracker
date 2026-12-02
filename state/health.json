@@ -1,7 +1,37 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-02T02:06:56Z",
+ "lastSuccess": "2026-12-02T03:06:04Z",
  "runs": [
+  {
+   "at": "2026-12-02T03:06:04Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 160,
+   "failed": 5,
+   "cells": 8103,
+   "priced": 6841,
+   "changes": 4487,
+   "errors": [
+    "YYJ-ICN-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-DAD-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All ",
+    "YYJ-BKK-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Bangkok BKK DMK Filters A",
+    "YYJ-HAN-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Hanoi HAN Filters All filt",
+    "YYJ-OSA-Y 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Osaka KIX ITM Filters All "
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 520,
+   "pages": 6,
+   "pauses": 5,
+   "skipped": 355,
+   "secondOk": 11,
+   "seconds": 1591,
+   "success": true
+  },
   {
    "at": "2026-12-02T02:06:56Z",
    "egress": "vpn",
@@ -710,42 +740,6 @@
    "pauses": 2,
    "secondOk": 22,
    "seconds": 1623,
-   "success": true
-  },
-  {
-   "at": "2026-12-01T03:05:58Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 52,
-   "failed": 10,
-   "cells": 2093,
-   "priced": 2083,
-   "changes": 363,
-   "errors": [
-    "YVR-SGN-J 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-SGN-J 20d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-HAN-J 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-HAN-J 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-SGN-J 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SGN-YVR-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-HAN-J-OW: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "YVR-SGN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-DAD-Y 14d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-DAD-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "controlTries": 3,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 484,
-   "pages": 6,
-   "pauses": 5,
-   "skipped": 422,
-   "secondOk": 10,
-   "seconds": 1502,
    "success": true
   }
  ]
