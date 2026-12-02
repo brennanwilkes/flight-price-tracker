@@ -1,7 +1,40 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-02T20:06:01Z",
+ "lastSuccess": "2026-12-02T21:06:04Z",
  "runs": [
+  {
+   "at": "2026-12-02T21:06:04Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 205,
+   "failed": 8,
+   "cells": 9418,
+   "priced": 7862,
+   "changes": 6005,
+   "errors": [
+    "DLI-PEN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "BKK-DLI-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "CXR-HUI-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Nha Trang CXR Hue HUI Filters All filte",
+    "CXR-HUI-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Nha Trang CXR Hue HUI Filters All filte",
+    "HUI-CXR-Y 9d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Nha Trang CXR Filters All filte",
+    "KHH-HUI-Y 12d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Kaohsiung City KHH Hue HUI Filters All ",
+    "MPH-TPE-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "MPH-OSA-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 702,
+   "pages": 6,
+   "pauses": 2,
+   "skipped": 489,
+   "secondOk": 3,
+   "seconds": 1511,
+   "success": true
+  },
   {
    "at": "2026-12-02T20:06:01Z",
    "egress": "vpn",
@@ -719,41 +752,6 @@
    "skipped": 206,
    "secondOk": 14,
    "seconds": 1565,
-   "success": true
-  },
-  {
-   "at": "2026-12-01T21:05:53Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 179,
-   "failed": 10,
-   "cells": 8001,
-   "priced": 7798,
-   "changes": 2428,
-   "errors": [
-    "YVR-TYO-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-TPE-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "HUI-MNL-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "BKK-SHA-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-SIN-J 20d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "BWN-TYO-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "CAN-CJU-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "BWN-MNL-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Bandar Seri Begawan BWN Manila MNL Filters",
-    "CAN-CTS-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "CAN-FUK-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 316,
-   "pages": 3,
-   "pauses": 2,
-   "skipped": 127,
-   "secondOk": 12,
-   "seconds": 1511,
    "success": true
   }
  ]
