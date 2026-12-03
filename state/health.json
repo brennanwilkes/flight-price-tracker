@@ -1,7 +1,30 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-03T18:06:35Z",
+ "lastSuccess": "2026-12-03T19:06:23Z",
  "runs": [
+  {
+   "at": "2026-12-03T19:06:23Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 397,
+   "failed": 0,
+   "cells": 18559,
+   "priced": 18450,
+   "changes": 8722,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 812,
+   "pages": 6,
+   "skipped": 415,
+   "secondOk": 2,
+   "seconds": 1291,
+   "success": true
+  },
   {
    "at": "2026-12-03T18:06:35Z",
    "egress": "vpn",
@@ -692,39 +715,6 @@
    "secondOk": 2,
    "pauses": 1,
    "seconds": 1357,
-   "success": true
-  },
-  {
-   "at": "2026-12-02T19:06:42Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 298,
-   "failed": 8,
-   "cells": 13480,
-   "priced": 13356,
-   "changes": 5641,
-   "errors": [
-    "GUM-YYJ-J-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Business Guam GUM Victoria YYJ Filters All filters",
-    "SYX-DAD-Y 13d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Da Nang DAD Filt",
-    "SYX-DAD-Y 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Da Nang DAD Filt",
-    "HUI-PQC-Y 3d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Phú Quốc PQC Filters All filter",
-    "HUI-PQC-Y 4d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Phú Quốc PQC Filters All filter",
-    "HUI-PQC-Y 5d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Phú Quốc PQC Filters All filter",
-    "HUI-PQC-Y 7d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Phú Quốc PQC Filters All filter",
-    "HUI-PQC-Y 10d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Phú Quốc PQC Filters All filter"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 927,
-   "pages": 6,
-   "pauses": 2,
-   "skipped": 621,
-   "secondOk": 17,
-   "seconds": 1602,
    "success": true
   }
  ]
