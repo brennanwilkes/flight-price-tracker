@@ -1,7 +1,34 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-03T20:06:06Z",
+ "lastSuccess": "2026-12-03T23:06:42Z",
  "runs": [
+  {
+   "at": "2026-12-03T23:06:42Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 425,
+   "failed": 3,
+   "cells": 19434,
+   "priced": 19099,
+   "changes": 8024,
+   "errors": [
+    "HKT-HAN-Y 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "HAN-HKT-Y 4d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-DAD-J 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All "
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 1125,
+   "pages": 6,
+   "skipped": 697,
+   "secondOk": 2,
+   "seconds": 1353,
+   "success": true
+  },
   {
    "at": "2026-12-03T20:06:06Z",
    "egress": "vpn",
@@ -614,101 +641,6 @@
    "pauses": 5,
    "skipped": 378,
    "seconds": 1561,
-   "success": true
-  },
-  {
-   "at": "2026-12-02T23:06:04Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 227,
-   "failed": 4,
-   "cells": 10499,
-   "priced": 8515,
-   "changes": 7368,
-   "errors": [
-    "DLI-HUI-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Da Lat DLI Hue HUI Filters All filters ",
-    "CXR-HUI-Y 5d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Nha Trang CXR Hue HUI Filters All filte",
-    "HUI-DLI-Y 6d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Da Lat DLI Filters All filters ",
-    "HUI-DLI-Y 8d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Da Lat DLI Filters All filters "
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 612,
-   "pages": 6,
-   "skipped": 381,
-   "secondOk": 5,
-   "pauses": 1,
-   "seconds": 1405,
-   "success": true
-  },
-  {
-   "at": "2026-12-02T22:05:58Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 252,
-   "failed": 8,
-   "cells": 11083,
-   "priced": 10653,
-   "changes": 3608,
-   "errors": [
-    "HUI-DLI-Y 3d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Da Lat DLI Filters All filters ",
-    "HUI-DLI-Y 2d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Da Lat DLI Filters All filters ",
-    "HUI-DLI-Y 4d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Da Lat DLI Filters All filters ",
-    "HUI-DLI-Y 5d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Da Lat DLI Filters All filters ",
-    "HUI-DLI-Y 9d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Da Lat DLI Filters All filters ",
-    "HUI-DLI-Y 10d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Da Lat DLI Filters All filters ",
-    "HUI-DLI-Y 11d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Da Lat DLI Filters All filters ",
-    "HUI-DLI-Y 12d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Da Lat DLI Filters All filters "
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 726,
-   "pages": 6,
-   "pauses": 5,
-   "skipped": 466,
-   "secondOk": 4,
-   "seconds": 1530,
-   "success": true
-  },
-  {
-   "at": "2026-12-02T21:06:04Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 205,
-   "failed": 8,
-   "cells": 9418,
-   "priced": 7862,
-   "changes": 6005,
-   "errors": [
-    "DLI-PEN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "BKK-DLI-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "CXR-HUI-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Nha Trang CXR Hue HUI Filters All filte",
-    "CXR-HUI-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Nha Trang CXR Hue HUI Filters All filte",
-    "HUI-CXR-Y 9d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Nha Trang CXR Filters All filte",
-    "KHH-HUI-Y 12d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Kaohsiung City KHH Hue HUI Filters All ",
-    "MPH-TPE-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "MPH-OSA-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 702,
-   "pages": 6,
-   "pauses": 2,
-   "skipped": 489,
-   "secondOk": 3,
-   "seconds": 1511,
    "success": true
   }
  ]
