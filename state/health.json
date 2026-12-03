@@ -1,7 +1,31 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-03T04:05:52Z",
+ "lastSuccess": "2026-12-03T05:06:36Z",
  "runs": [
+  {
+   "at": "2026-12-03T05:06:36Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 239,
+   "failed": 0,
+   "cells": 10462,
+   "priced": 10458,
+   "changes": 2038,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 351,
+   "pages": 3,
+   "pauses": 3,
+   "skipped": 112,
+   "secondOk": 39,
+   "seconds": 1312,
+   "success": true
+  },
   {
    "at": "2026-12-03T04:05:52Z",
    "egress": "vpn",
@@ -675,44 +699,6 @@
    "skipped": 263,
    "secondOk": 11,
    "seconds": 1605,
-   "success": true
-  },
-  {
-   "at": "2026-12-02T05:05:53Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 218,
-   "failed": 13,
-   "cells": 9004,
-   "priced": 8988,
-   "changes": 1079,
-   "errors": [
-    "YVR-DPS-J 20d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-JKT-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-DPS-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Denpasar DPS Filters All",
-    "YVR-BKK-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Bangkok BKK DMK Filters ",
-    "YVR-BKK-Y 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Bangkok BKK DMK Filters A",
-    "YYJ-DAD-J 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Da Nang DAD Filters All f",
-    "TYO-YYJ-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-TYO-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-HKG-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Hong Kong HKG Filters All",
-    "YYJ-HKG-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Hong Kong HKG Filters All",
-    "YYJ-HAN-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Hanoi HAN Filters All fil",
-    "YYJ-SGN-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Ho Chi Minh City SGN Filt",
-    "YYJ-HAN-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Hanoi HAN Filters All fil"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 506,
-   "pages": 6,
-   "pauses": 6,
-   "skipped": 275,
-   "secondOk": 7,
-   "seconds": 1594,
    "success": true
   }
  ]
