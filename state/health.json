@@ -1,7 +1,29 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-03T16:05:53Z",
+ "lastSuccess": "2026-12-03T17:05:56Z",
  "runs": [
+  {
+   "at": "2026-12-03T17:05:56Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 319,
+   "failed": 0,
+   "cells": 14793,
+   "priced": 14337,
+   "changes": 9208,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 678,
+   "pages": 6,
+   "skipped": 359,
+   "seconds": 1221,
+   "success": true
+  },
   {
    "at": "2026-12-03T16:05:53Z",
    "egress": "vpn",
@@ -714,36 +736,6 @@
    "skipped": 739,
    "secondOk": 6,
    "seconds": 1594,
-   "success": true
-  },
-  {
-   "at": "2026-12-02T17:06:20Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 29,
-   "failed": 5,
-   "cells": 1304,
-   "priced": 1304,
-   "changes": 1258,
-   "errors": [
-    "BJS-DAD-Y 9d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "BJS-DAD-Y 12d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "BJS-DAD-Y 14d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "BJS-DAD-Y 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "DAD-CAN-Y 2d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 373,
-   "pages": 3,
-   "pauses": 5,
-   "skipped": 339,
-   "secondOk": 5,
-   "seconds": 1567,
    "success": true
   }
  ]
