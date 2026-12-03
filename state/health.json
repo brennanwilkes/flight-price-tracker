@@ -1,7 +1,41 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-03T09:06:30Z",
+ "lastSuccess": "2026-12-03T10:06:45Z",
  "runs": [
+  {
+   "at": "2026-12-03T10:06:45Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 165,
+   "failed": 9,
+   "cells": 7231,
+   "priced": 7227,
+   "changes": 851,
+   "errors": [
+    "YVR-HAN-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "HAN-YVR-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-SGN-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-SGN-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "HAN-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "SGN-YVR-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "DAD-YVR-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "SGN-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "DAD-YVR-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 597,
+   "pages": 6,
+   "pauses": 8,
+   "skipped": 423,
+   "secondOk": 1,
+   "seconds": 1588,
+   "success": true
+  },
   {
    "at": "2026-12-03T09:06:30Z",
    "egress": "direct",
@@ -667,33 +701,6 @@
    "skipped": 86,
    "secondOk": 11,
    "seconds": 1423,
-   "success": true
-  },
-  {
-   "at": "2026-12-02T10:06:02Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 227,
-   "failed": 2,
-   "cells": 9878,
-   "priced": 9870,
-   "changes": 2555,
-   "errors": [
-    "YYJ-JKT-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Jakarta CGK Filters All fi",
-    "YYJ-TPE-J 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Taipei City TPE Filters A"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 345,
-   "pages": 3,
-   "skipped": 116,
-   "pauses": 1,
-   "secondOk": 7,
-   "seconds": 1552,
    "success": true
   }
  ]
