@@ -1,7 +1,38 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-03T07:09:15Z",
+ "lastSuccess": "2026-12-03T08:06:43Z",
  "runs": [
+  {
+   "at": "2026-12-03T08:06:43Z",
+   "egress": "direct",
+   "control": 7,
+   "ok": 228,
+   "failed": 6,
+   "cells": 11337,
+   "priced": 11036,
+   "changes": 6273,
+   "errors": [
+    "SGN-PEN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "REP-HKT-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "PUS-TPE-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-BJS-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Beijing PEK PKX Filters A",
+    "REP-TPE-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "SHA-BJS-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 418,
+   "pages": 6,
+   "pauses": 1,
+   "skipped": 184,
+   "secondOk": 23,
+   "seconds": 1420,
+   "success": true
+  },
   {
    "at": "2026-12-03T07:09:15Z",
    "egress": "direct",
@@ -671,34 +702,6 @@
    "skipped": 181,
    "secondOk": 6,
    "seconds": 1618,
-   "success": true
-  },
-  {
-   "at": "2026-12-02T08:05:53Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 154,
-   "failed": 2,
-   "cells": 6423,
-   "priced": 6416,
-   "changes": 748,
-   "errors": [
-    "YVR-SIN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-BKK-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "controlTries": 5,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 401,
-   "pages": 6,
-   "pauses": 1,
-   "skipped": 245,
-   "secondOk": 15,
-   "seconds": 1244,
    "success": true
   }
  ]
