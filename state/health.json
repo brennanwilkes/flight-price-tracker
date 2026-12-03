@@ -1,7 +1,32 @@
 {
- "consecutiveFailures": 1,
- "lastSuccess": "2026-12-03T01:06:37Z",
+ "consecutiveFailures": 0,
+ "lastSuccess": "2026-12-03T03:06:38Z",
  "runs": [
+  {
+   "at": "2026-12-03T03:06:38Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 302,
+   "failed": 1,
+   "cells": 13650,
+   "priced": 13449,
+   "changes": 3379,
+   "errors": [
+    "YVR-TYO-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 464,
+   "pages": 6,
+   "skipped": 161,
+   "secondOk": 35,
+   "seconds": 1365,
+   "success": true
+  },
   {
    "at": "2026-12-03T02:06:41Z",
    "egress": "vpn",
@@ -693,36 +718,6 @@
    "skipped": 454,
    "secondOk": 35,
    "seconds": 1477,
-   "success": true
-  },
-  {
-   "at": "2026-12-02T03:06:04Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 160,
-   "failed": 5,
-   "cells": 8103,
-   "priced": 6841,
-   "changes": 4487,
-   "errors": [
-    "YYJ-ICN-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-DAD-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All ",
-    "YYJ-BKK-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Bangkok BKK DMK Filters A",
-    "YYJ-HAN-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Hanoi HAN Filters All filt",
-    "YYJ-OSA-Y 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Osaka KIX ITM Filters All "
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 520,
-   "pages": 6,
-   "pauses": 5,
-   "skipped": 355,
-   "secondOk": 11,
-   "seconds": 1591,
    "success": true
   }
  ]
