@@ -1,7 +1,42 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-03T13:05:44Z",
+ "lastSuccess": "2026-12-03T14:06:45Z",
  "runs": [
+  {
+   "at": "2026-12-03T14:06:45Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 48,
+   "failed": 10,
+   "cells": 2089,
+   "priced": 2030,
+   "changes": 299,
+   "errors": [
+    "YVR-HKG-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "MNL-YVR-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "MNL-YVR-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "SIN-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-SIN-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-SIN-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-MNL-J 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "OSA-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-BJS-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "BJS-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 324,
+   "pages": 3,
+   "pauses": 10,
+   "skipped": 266,
+   "secondOk": 5,
+   "seconds": 1615,
+   "success": true
+  },
   {
    "at": "2026-12-03T13:05:44Z",
    "egress": "vpn",
@@ -685,37 +720,6 @@
    "secondOk": 26,
    "pauses": 1,
    "seconds": 1541,
-   "success": true
-  },
-  {
-   "at": "2026-12-02T14:05:54Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 134,
-   "failed": 6,
-   "cells": 6754,
-   "priced": 5650,
-   "changes": 4534,
-   "errors": [
-    "YVR-TPE-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "LPQ-HKT-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "MFM-CEB-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "LPQ-KBV-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "MNL-FUK-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "LPQ-SIN-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 258,
-   "pages": 3,
-   "pauses": 2,
-   "skipped": 118,
-   "secondOk": 9,
-   "seconds": 1602,
    "success": true
   }
  ]
