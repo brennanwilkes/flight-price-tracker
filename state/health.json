@@ -1,7 +1,30 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-03T19:06:23Z",
+ "lastSuccess": "2026-12-03T20:06:06Z",
  "runs": [
+  {
+   "at": "2026-12-03T20:06:06Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 285,
+   "failed": 0,
+   "cells": 13559,
+   "priced": 13463,
+   "changes": 11388,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 584,
+   "pages": 6,
+   "skipped": 299,
+   "secondOk": 1,
+   "seconds": 1278,
+   "success": true
+  },
   {
    "at": "2026-12-03T19:06:23Z",
    "egress": "vpn",
@@ -686,35 +709,6 @@
    "skipped": 489,
    "secondOk": 3,
    "seconds": 1511,
-   "success": true
-  },
-  {
-   "at": "2026-12-02T20:06:01Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 265,
-   "failed": 3,
-   "cells": 12947,
-   "priced": 11926,
-   "changes": 10826,
-   "errors": [
-    "DAD-BKK-Y 3d: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "BJS-TYO-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "PQC-HUI-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Phú Quốc PQC Hue HUI Filters All filter"
-   ],
-   "controlTries": 2,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 916,
-   "pages": 6,
-   "skipped": 648,
-   "secondOk": 2,
-   "pauses": 1,
-   "seconds": 1357,
    "success": true
   }
  ]
