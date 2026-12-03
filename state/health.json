@@ -1,7 +1,31 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-03T03:06:38Z",
+ "lastSuccess": "2026-12-03T04:05:52Z",
  "runs": [
+  {
+   "at": "2026-12-03T04:05:52Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 161,
+   "failed": 0,
+   "cells": 7970,
+   "priced": 7396,
+   "changes": 4530,
+   "errors": [],
+   "controlTries": 3,
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 216,
+   "pages": 3,
+   "skipped": 55,
+   "secondOk": 1,
+   "seconds": 1253,
+   "success": true
+  },
   {
    "at": "2026-12-03T03:06:38Z",
    "egress": "vpn",
@@ -689,35 +713,6 @@
    "skipped": 275,
    "secondOk": 7,
    "seconds": 1594,
-   "success": true
-  },
-  {
-   "at": "2026-12-02T04:06:00Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 148,
-   "failed": 3,
-   "cells": 8171,
-   "priced": 7880,
-   "changes": 5684,
-   "errors": [
-    "CXR-ICN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "DPS-TYO-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "ICN-OSA-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "controlTries": 3,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 605,
-   "pages": 6,
-   "pauses": 4,
-   "skipped": 454,
-   "secondOk": 35,
-   "seconds": 1477,
    "success": true
   }
  ]
