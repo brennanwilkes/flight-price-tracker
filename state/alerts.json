@@ -304,6 +304,11 @@
    "total": 3785,
    "tier": "good",
    "at": "2026-12-02T10:32:01Z"
+  },
+  "YVR,hybrid,JKT,TYO": {
+   "total": 3494,
+   "tier": "great",
+   "at": "2026-12-03T02:29:17Z"
   }
  }
 }
