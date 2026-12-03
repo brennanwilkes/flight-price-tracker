@@ -1,7 +1,36 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-03T00:05:53Z",
+ "lastSuccess": "2026-12-03T01:06:37Z",
  "runs": [
+  {
+   "at": "2026-12-03T01:06:37Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 360,
+   "failed": 4,
+   "cells": 16810,
+   "priced": 16136,
+   "changes": 6879,
+   "errors": [
+    "YYJ-TPE-Y 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "CXR-HUI-Y 6d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Nha Trang CXR Hue HUI Filters All filte",
+    "DAD-HUI-Y 17d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
+    "CXR-HUI-Y 13d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Nha Trang CXR Hue HUI Filters All filte"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 478,
+   "pages": 6,
+   "skipped": 114,
+   "secondOk": 10,
+   "pauses": 1,
+   "seconds": 1379,
+   "success": true
+  },
   {
    "at": "2026-12-03T00:05:53Z",
    "egress": "vpn",
@@ -713,34 +742,6 @@
    "skipped": 481,
    "secondOk": 10,
    "seconds": 1592,
-   "success": true
-  },
-  {
-   "at": "2026-12-02T01:05:51Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 112,
-   "failed": 2,
-   "cells": 5627,
-   "priced": 5333,
-   "changes": 2894,
-   "errors": [
-    "HAN-KBV-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "HAN-TYO-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "controlTries": 2,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 562,
-   "pages": 6,
-   "pauses": 6,
-   "skipped": 448,
-   "secondOk": 55,
-   "seconds": 1367,
    "success": true
   }
  ]
