@@ -1,7 +1,40 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-03T12:06:05Z",
+ "lastSuccess": "2026-12-03T13:05:44Z",
  "runs": [
+  {
+   "at": "2026-12-03T13:05:44Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 215,
+   "failed": 7,
+   "cells": 9728,
+   "priced": 9432,
+   "changes": 2081,
+   "errors": [
+    "YVR-JKT-Y 14d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "CNX-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Chiang Mai CNX Hue HUI Filters All filters",
+    "CXR-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Nha Trang CXR Hue HUI Filters All filters ",
+    "HUI-CXR-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Nha Trang CXR Filters All filters ",
+    "HUI-DAD-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Da Nang DAD Filters All filters St",
+    "HUI-DLI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Da Lat DLI Filters All filters Sto",
+    "HUI-SYX-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Sanya SYX · Haikou HAK Filters All"
+   ],
+   "controlTries": 2,
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 503,
+   "pages": 6,
+   "pauses": 4,
+   "skipped": 281,
+   "secondOk": 24,
+   "seconds": 1572,
+   "success": true
+  },
   {
    "at": "2026-12-03T12:06:05Z",
    "egress": "vpn",
@@ -683,33 +716,6 @@
    "skipped": 118,
    "secondOk": 9,
    "seconds": 1602,
-   "success": true
-  },
-  {
-   "at": "2026-12-02T13:05:56Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 133,
-   "failed": 2,
-   "cells": 6228,
-   "priced": 3833,
-   "changes": 3498,
-   "errors": [
-    "YVR-ICN-Y 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SGN-MFM-Y 13d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 288,
-   "pages": 3,
-   "pauses": 1,
-   "skipped": 153,
-   "secondOk": 15,
-   "seconds": 1389,
    "success": true
   }
  ]
