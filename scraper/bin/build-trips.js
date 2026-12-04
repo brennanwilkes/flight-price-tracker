@@ -62,7 +62,7 @@ const { graphTickets, searchTies, TRIED_HOURS } = require('../src/trips/ties');
 const { similarCount, scoreOf, rowId, bandOf } = require('../../frontend/app/build.js');
 const { CITIES, airportsOf, isPacific } = require('../../frontend/app/cities.js');
 const { recordHistory, valuesAt, keyOf, writeHistoryDays } = require('../src/trips/history');
-const { viewOf, addDetails, returnsDone, returnsFor, returnsReady, searched, capped, longestOf, listedOnly, unlistedWhy, useBookings } = require('../src/trips/details');
+const { viewOf, addDetails, prefetch, returnsDone, returnsFor, returnsReady, searched, capped, longestOf, listedOnly, unlistedWhy, useBookings } = require('../src/trips/details');
 const { loadBookings, saveBookings, applyBookings, stripBookings, bookingCandidates, bookingPass, passLine, listedOf, keyOf: bookingKey, boardHold, BOOKING_HOURS } = require('../src/trips/bookings');
 const { inCabin, bookingUrl, canary } = require('../src/gflights/booking');
 const { openBrowserThread } = require('../src/gflights/browser-thread');
@@ -799,6 +799,21 @@ async function main() {
   let fares = loadFares(dataDir, config, load());
   searches.cache.changed = fares.changed;
   lap('fares loaded');
+  // Beside the scrape the plan takes the first 4-12 min of the walk's 20: the last build's queue
+  // (the searches it left out of time, most wanted first, behind the search runner's head) is
+  // searched meanwhile, WARM_PREFETCH_PAGES pages at a time (the planning threads and the scrape's
+  // Chrome share the vCPUs; 0: none), and the plan's own walk skips what is made.
+  let chrome = null;
+  let ahead = null;
+  const aheadPages = Number(process.env.WARM_PREFETCH_PAGES ?? 2);
+  const aheadList = (searches.last?.all ?? []).slice(RUNNER_REACH);
+  if (warm && details0 && aheadPages > 0 && aheadList.length) {
+    try {
+      chrome = await openBrowserThread({ lean: true });
+      searches.cache.homes = config.origins;
+      ahead = prefetch(searches.cache, aheadList, (q, opts) => chrome.shoppingResults(q, opts), { pages: PAGES.warm, workers: aheadPages, deadline: warm });
+    } catch (e) { console.log(`searches ahead of the plan: not started (${e.message})`); }
+  }
   const planT0 = Date.now(); // telemetry: planning time against the walk's budget (details round line)
   let trips = await buildTripsThreaded(fares, load());
   const planMs = [Date.now() - planT0];
@@ -808,7 +823,12 @@ async function main() {
   let details = null;
   if (details0) {
     // Searches whose page inlines no results are asked again in a real page (gflights/flights.js).
-    const chrome = await openBrowserThread({ lean: true });
+    chrome ??= await openBrowserThread({ lean: true });
+    if (ahead) {
+      ahead.stop();
+      const a = ahead.st;
+      console.log(`searches ahead of the plan: ${a.made} made in the ${Math.round((Date.now() - planT0) / 1000)} s of planning (${a.started - a.made} started that came to nothing: ${a.empty} empty, ${a.failed} failed; ${a.skipped} of the ${a.entries} queued behind the runner's head already made), ${a.keys.size} cache keys added`);
+    }
     searches.cache.homes = config.origins; // telemetry (details.js returnMiss)
     const session = { cache: searches.cache, browser: (q, opts) => { details.browser++; return chrome.shoppingResults(q, opts); }, listed: new Map(), deadline: warm ?? deadline - DETAILS_RESERVE, pages: warm ? PAGES.warm : PAGES.build, warm: !!warm };
     details = { browser: 0, rounds: 0, searches: 0, failed: 0, late: 0, ms: 0 };
@@ -1029,7 +1049,8 @@ async function main() {
       console.log(`search queue: ${list.length} browser searches for the search runner (${wanted.length} left out of time, ${wanted.filter((w) => w.had).length} of them served stale; never searched: ${wanted.filter((w) => !w.had && w.prio < 5 * TRIES).length} for board cells, ${wanted.filter((w) => !w.had && w.prio >= 5 * TRIES && w.prio < FAST_PRIO).length} for via cells, ${wanted.filter((w) => !w.had && w.prio >= FAST_PRIO).length} for long-haul caps)`);
     }
     await warmBooking;
-    if (warm) { const se = Number(process.env.SCRAPE_UNTIL) * 1000; console.log(`checks beside the scrape: ${details.searches} searches (${details.browser} in a browser, ${details.failed} failed, ${details.late} left); done ${Math.round((Date.now() - t0) / 1000)} s in, ${Math.round((Date.now() - warm) / 1000)} s past their deadline${se ? `, ${Math.round((Date.now() - se) / 1000)} s past the scrape's` : ''}`); return; }
+    if (ahead) { const used = searches.cache.used ?? new Map(); console.log(`searches ahead of the plan: ${[...ahead.st.keys].filter((k) => used.has(k)).length} of their ${ahead.st.keys.size} cache keys were looked up by the plan's walk`); }
+    if (warm) { const se =Number(process.env.SCRAPE_UNTIL) * 1000; console.log(`checks beside the scrape: ${details.searches} searches (${details.browser} in a browser, ${details.failed} failed, ${details.late} left); done ${Math.round((Date.now() - t0) / 1000)} s in, ${Math.round((Date.now() - warm) / 1000)} s past their deadline${se ? `, ${Math.round((Date.now() - se) / 1000)} s past the scrape's` : ''}`); return; }
     fs.mkdirSync(path.dirname(checkedFile), { recursive: true });
     fs.writeFileSync(checkedFile, JSON.stringify(checkedLog));
     saveBookings(bookingFile, bookings);

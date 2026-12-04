@@ -726,4 +726,45 @@ function unlistedWhy(trip) {
   return trip.total === trip.tickets.reduce((sum, t) => sum + t.price, 0) ? null : 'total not the tickets\' sum';
 }
 
-module.exports = { viewOf, useBookings, listedPrice, listedOnly, unlistedWhy, addDetails, returnsDone, returnsFor, returnsReady, searched, flightsOf, capped, longestOf, slots, Late, STALE };
+/**
+ * Browser searches made ahead of a plan (the checks beside the scrape plan for minutes before they
+ * know what to search): `entries` are the last build's queue ({ q, keys }, most wanted first, the
+ * search runner's head already left out), made like the runner makes them (a page, the list under
+ * every key) into `cache` as they come. `workers` pages at a time, through the same page slots as
+ * the walk but behind every one of its searches (prio), so they use pages only while the walk
+ * isn't. stop(): none started after it (the plan's own walk begins); the ones in flight finish.
+ * A failed or empty page caches nothing: the walk makes the search itself if it wants it.
+ */
+function prefetch(cache, entries, browser, { pages, workers = 2, deadline = Infinity, prio = 2 * REFRESH_PRIO } = {}) {
+  const run = slots(cache, 'pages', pages);
+  const stale = cache.stale ?? new Map();
+  const st = { entries: entries.length, started: 0, made: 0, empty: 0, failed: 0, skipped: 0, keys: new Set(), stopped: false, ms: 0 };
+  let next = 0;
+  const t0 = Date.now();
+  const worker = async () => {
+    for (let s; !st.stopped && Date.now() < deadline && (s = entries[next++]);) {
+      if (s.keys.every((k) => cache.has(k))) { st.skipped++; continue; }
+      st.started++;
+      try {
+        const list = await run(prio, deadline, async () => {
+          if (st.stopped) throw new Late();
+          const t1 = Date.now();
+          try { return dedupe((await browser(s.q, { timeout: SLOW_PAGE_MS })).flatMap(parseResults)); } finally { (cache.tally?.pageMs)?.push(Date.now() - t1); }
+        });
+        if (!list.length) { st.empty++; continue; }
+        for (const k of s.keys) {
+          if (cache.has(k)) continue; // the walk made it meanwhile
+          cache.set(k, Promise.resolve(applyBookings(bookings, k, list)));
+          cache.at?.delete(k); // made now
+          stale.delete(k);
+          st.keys.add(k);
+        }
+        st.made++;
+      } catch (e) { if (!(e instanceof Late)) st.failed++; }
+    }
+  };
+  const done = Promise.all(Array.from({ length: workers }, worker)).then(() => { st.ms = Date.now() - t0; });
+  return { st, done, stop: () => { st.stopped = true; } };
+}
+
+module.exports = { viewOf, useBookings, listedPrice, listedOnly, unlistedWhy, addDetails, prefetch, returnsDone, returnsFor, returnsReady, searched, flightsOf, capped, longestOf, slots, Late, STALE };

@@ -812,3 +812,32 @@ test('a shown trip costs what its flights were listed at: a graph price, a missi
   assert.strictEqual(listedOnly(trip({ kind: 'rt', price: null, flights: { out: row(6786), back: { ...row(11639), likely: undefined } } })), false, 'no price: $0, not proven');
   assert.strictEqual(listedOnly({ tickets: [], total: 0 }), false, 'no tickets: $0');
 });
+
+test('prefetch: the last build\'s queue searched ahead, cached under every key; made ones skipped; stop ends it', async () => {
+  const { prefetch } = require('../scraper/src/trips/details');
+  const ymd = (s) => s.split('-').map(Number);
+  const row = (from, to, date, price) => {
+    const l = [];
+    Object.assign(l, { 3: from, 6: to, 8: [8, 0], 10: [10, 0], 11: 120, 20: ymd(date), 21: ymd(date), 22: ['VN', '1', null, 'VN'] });
+    return [[null, ['VN'], [l], null, null, null, null, null, null, 120, null, null, null, []], [[null, price]]];
+  };
+  const mk = (to) => { const q = { from: 'BKK', to, out: '2027-09-01' }; return { q, keys: [JSON.stringify(q), `full ${JSON.stringify(q)}`] }; };
+  const entries = ['HAN', 'DAD', 'SGN', 'HKG'].map(mk);
+  const cache = new Map([[entries[1].keys[0], Promise.resolve([{ price: 1 }])], [entries[1].keys[1], Promise.resolve([{ price: 1 }])]]);
+  const asked = [];
+  const browser = async (q) => { asked.push(q.to); return [[null, null, [[row('BKK', q.to, '2027-09-01', 100)]]]]; };
+  const a = prefetch(cache, entries, browser, { pages: 4, workers: 2 });
+  await a.done;
+  assert.deepStrictEqual(asked.sort(), ['HAN', 'HKG', 'SGN']);
+  assert.strictEqual(a.st.made, 3);
+  assert.strictEqual(a.st.skipped, 1);
+  assert.strictEqual(a.st.keys.size, 6);
+  for (const k of entries[0].keys) assert.strictEqual((await cache.get(k))[0].price, 100);
+  assert.strictEqual((await cache.get(entries[1].keys[0]))[0].price, 1); // the made one untouched
+  // stopped as it starts: the two searches already on a page finish, no others start
+  const b = prefetch(new Map(), entries, browser, { pages: 4, workers: 2 });
+  b.stop();
+  await b.done;
+  assert.strictEqual(b.st.started, 2);
+  assert.strictEqual(asked.length, 5);
+});
