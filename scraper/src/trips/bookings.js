@@ -198,9 +198,10 @@ function bookingCandidates(tiers, rowsOf, map, homes, now = Date.now()) {
  * cheapest seller in the ticket's cabin). Returns { checked, cheaper, none (no seller in its cabin), failed, ms }.
  * Optional: `gate()` awaited before each page (the runner holds pages while its IP gets the short
  * seller list); `short()` true when the IP's view is short just now (its results kept SHORT_HOURS,
- * not BOOKING_HOURS); `gapMs` between page starts, across all pages (pacing).
+ * not BOOKING_HOURS); `gapMs` between page starts, across all pages (pacing). `pacer` (src/pacer.js)
+ * instead of `gapMs`: it holds the slots (`pages` is then its most) and the gap, adaptively.
  */
-async function bookingPass(itins, sellers, map, { until, pages = 4, inCabin, gate = null, short = null, gapMs = 0, listedHours = null, primary = null, hold: holdOf = null, now =() => new Date().toISOString().replace(/\.\d+Z$/, 'Z') }) {
+async function bookingPass(itins, sellers, map, { until, pages = 4, inCabin, gate = null, short = null, gapMs = 0, pacer = null, listedHours = null, primary = null, hold: holdOf = null, now =() => new Date().toISOString().replace(/\.\d+Z$/, 'Z') }) {
   const t0 = Date.now();
   let next = Date.now();
   const pace = async () => { if (!gapMs) return; const at = Math.max(Date.now(), next); next = at + gapMs; await new Promise((r) => setTimeout(r, at - Date.now())); };
@@ -216,11 +217,11 @@ async function bookingPass(itins, sellers, map, { until, pages = 4, inCabin, gat
     while (i < itins.length && Date.now() < until) {
       if (gate) await gate();
       if (Date.now() >= until) break;
-      await pace();
+      if (pacer) await pacer.start(); else await pace();
       const t = itins[i++];
-      if (!t) break;
+      if (!t) { pacer?.release(); break; }
       let got = null;
-      for (let n = 0; n < 2 && !got && Date.now() < until; n++) got = await sellers(t).catch(() => null);
+      try { for (let n = 0; n < 2 && !got && Date.now() < until; n++) got = await sellers(t).catch(() => null); } finally { pacer?.release(); }
       if (!got) { s.failed++; continue; }
       s.checked++;
       by(t, 'pages');

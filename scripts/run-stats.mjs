@@ -66,6 +66,8 @@ const rows = runs.map((r) => {
     // runner's start): per group, the share checked under 6 h and 12 h.
     fresh: Object.fromEntries(['board', 'filters'].map((v) => [v, Object.fromEntries([...(m(log, new RegExp(`booking freshness, ${v}: .*`))?.[0] ?? '')
       .matchAll(/(YVR|YYJ|hops) ([JY]) \d+: \d+% under 3 h, (\d+)% under 6 h, (\d+)% under 12 h/g)].map((x) => [`${x[1]} ${x[2]}`, `${x[3]}/${x[4]}`]))])),
+    // The adaptive pace's end-of-run line (src/pacer.js summary), per runner: gap min/median/max ms, time at the floor, slots, back-offs.
+    pace: Object.fromEntries(['booking', 'search'].map((k) => [k, [...log.matchAll(new RegExp(`${k} runner, pace summary: gap min (\\d+) / median (\\d+) / max (\\d+) ms .*?, (\\d+)% of the run at the floor, slots (\\d+) → (\\d+) \\(most (\\d+)[^,]*, \\d+ gap cuts, \\d+ slots added, back-offs: ([^;\\n]*)`, 'g'))].map((x) => ({ gap: `${x[1]}/${x[2]}/${x[3]}`, floor: x[4], slots: x[7], back: x[8].trim() }))])),
     // The sweep's "block telemetry:" line (sweep.js): IP, graph tries before the first block, blocks by kind, pause time.
     blockLine: m(log, /block telemetry: (.*)/)?.[1] ?? null,
     sweepLine: m(log, /sweep \d{4}-[^|]*\| (OK|FAILED) \| (\d+)\/(\d+) combos/)?.slice(1, 4)?.join(' ') ?? null,
@@ -92,6 +94,13 @@ for (const r of rows) {
 // Google blocks of the sweep: one row per run from the "block telemetry:" line (runs before it show "-").
 console.log('\nSweep blocks (egress IP | graph tries | first block | blocks by kind | deferred | pause):');
 for (const r of rows) console.log(`${r.when} ${(r.sweepLine ?? '-').padEnd(12)} ${r.blockLine ?? '-'}`);
+
+// The adaptive pace (booking runners, search runner): gap min/median/max in ms, % of the run at the floor, most slots, back-offs.
+console.log('\nAdaptive pace per runner (gap ms min/median/max | % at floor | most slots | back-offs; "-" before the pacer):');
+for (const r of rows) {
+  const cell = (p) => (p ? `${p.gap} | ${p.floor}% | ${p.slots} | ${p.back}` : '-');
+  console.log(`${r.when} booking ${r.pace.booking.map(cell).join('  ||  ') || '-'}   search ${r.pace.search.map(cell).join('') || '-'}`);
+}
 
 // Least-squares slope per run of a series (nulls skipped), and the run count to reach `target`.
 function trend(key) {

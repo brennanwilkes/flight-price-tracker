@@ -28,6 +28,7 @@ const { provenPrice, TRIED_HOURS } = require('../src/trips/ties');
 const { fareKey } = require('../src/trips/fares');
 const { inCabin, canary } = require('../src/gflights/booking');
 const { openBrowserThread } = require('../src/gflights/browser-thread');
+const { Pacer, cpuMeter, pacerOpts } = require('../src/pacer');
 
 const TIES_MS = 15 * 60e3; // the unchecked date pairs' share of a run, after the board
 const TIE_HOURS = BOOKING_HOURS; // a date pair proven below the graph is checked again after this long
@@ -45,7 +46,13 @@ const hashOf = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h
   const extra = arg('extra');
   const checkedFile = arg('checked');
   const until = Number(arg('until')) * 1000;
-  const pages = Number(arg('pages', 6));
+  // --pages and --gap are the pace's start; it adapts (src/pacer.js) within --gap-min/--gap-max and
+  // up to --slots-max slots unless --adapt 0 (fixed). Pages in flight at once: `pages` (the most).
+  const adapt = arg('adapt', '1') !== '0';
+  const gapStart = Number(arg('gap', 1000));
+  const slotsStart = Number(arg('pages', 6));
+  const pacer = new Pacer(adapt ? pacerOpts(arg, { gap: gapStart, slots: slotsStart, maxSlots: 8 }) : { gap: gapStart, minGap: gapStart, maxGap: gapStart, slots: slotsStart, maxSlots: slotsStart });
+  const pages = pacer.maxSlots;
   const homes = require('../config/sweep.json').origins;
   // --also: the other booking runner's prices (read only); --shard i/n: this runner's share of the
   // queue, by each itinerary's key, so two runners on two IPs never page the same one.
@@ -106,6 +113,7 @@ const hashOf = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h
       if (!v.startsWith('full')) {
         const f = await canary((t) => b.freshSellers(t));
         console.log(`  ${Math.round((Date.now() - t0) / 60e3)} min: canary short in this session (${sessionPages} pages); in a new session on the same IP: ${f}`);
+        pacer.signal('canary short');
         if (f.startsWith('full')) { await renew('short'); v = f; }
       }
     }
@@ -113,24 +121,33 @@ const hashOf = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h
     view = v;
   }, 2 * 60e3);
   const gate = async () => {
-    while (!isFull() && Date.now() < until) { holdFrom ??= Date.now(); await sleep(15e3); }
+    while (!isFull() && Date.now() < until) { if (holdFrom == null) pacer.signal('held'); holdFrom ??= Date.now(); await sleep(15e3); }
     if (holdFrom != null) { held += Date.now() - holdFrom; holdFrom = null; }
   };
-  const gapMs = Number(arg('gap', 0));
-  const tick = setInterval(() => { console.log(`  ${Math.round((Date.now() - t0) / 60e3)} min (${phase}): ${ms.length} booking pages (${bad} errors), ${(ms.length / ((Date.now() - t0) / 1000)).toFixed(2)} a second, page ${q(0.5)} s median, ${q(0.9)} s p90; this window: ${win.long} long-haul pages, ${win.wide} with 6+ sellers, ${win.gone} without the listed offer, ${win.errors} errors; canary ${view}; held ${Math.round(held / 60e3)} min so far; ${renewals.pages + renewals.short} new sessions, ${sessionPages} pages in this one`); win = { long: 0, wide: 0, gone: 0, errors: 0 }; }, 5 * 60e3);
+  // The pace: a control step every 15 s (cores busy from os.cpus(), held time in the window), one
+  // `pace:` line a minute, the summary at the end. Pages' outcomes come from `timed`.
+  const cpuNow = cpuMeter(); const os = require('node:os'); let heldSeen = 0; let paceN = 0; let cpuSum = 0; let cpuN = 0;
+  const heldNow = () => held + (holdFrom != null ? Date.now() - holdFrom : 0);
+  const paceTick = setInterval(() => {
+    const cpu = cpuNow(); cpuSum += cpu; cpuN++;
+    const h = heldNow(); const act = pacer.tick({ cpu, heldMs: h - heldSeen }); heldSeen = h;
+    if (/^back off|^signal/.test(act)) console.log(`  ${Math.round((Date.now() - t0) / 60e3)} min: pace ${act} → gap ${pacer.gap} ms, ${pacer.slots} slots`);
+    if (++paceN % 4 === 0) console.log(`  ${Math.round((Date.now() - t0) / 60e3)} min (${phase}): ${pacer.minuteLine({ load: os.loadavg()[0], cpu, cpus: os.cpus().length })}`);
+  }, pacer.o.interval);
+  const tick =setInterval(() => { console.log(`  ${Math.round((Date.now() - t0) / 60e3)} min (${phase}): ${ms.length} booking pages (${bad} errors), ${(ms.length / ((Date.now() - t0) / 1000)).toFixed(2)} a second, page ${q(0.5)} s median, ${q(0.9)} s p90; this window: ${win.long} long-haul pages, ${win.wide} with 6+ sellers, ${win.gone} without the listed offer, ${win.errors} errors; canary ${view}; held ${Math.round(held / 60e3)} min so far; ${renewals.pages + renewals.short} new sessions, ${sessionPages} pages in this one`); win = { long: 0, wide: 0, gone: 0, errors: 0 }; }, 5 * 60e3);
   // Per 5-min window, long-haul pages only (hops list few sellers anyway): how many had 6+ sellers,
   // and how many lacked the listed offer. Does the short seller list come on as an IP's pages pile
   // up? (7:05 pm Vancouver, 2026-11-12: errors 0 in the first 5 min, 246 by 40; 2,362 of 2,859
   // pages had 1-5 sellers; haleiwa saw 5 at 5:50 pm and 10 at 8:05 pm on the same page.)
   let win = { long: 0, wide: 0, gone: 0, errors: 0 };
   let renewWait = 0; // slot ms waiting on a new session
-  const timed0 = async (t) => { if (renewing) { const tr = Date.now(); await renewing; renewWait += Date.now() - tr; } if (++sessionPages >= sessionMax) renew('pages'); const t1 = Date.now(); try { const r = await b.bookingSellers(t); ms.push(Date.now() - t1);
+  const timed0 = async (t) => { if (renewing) { const tr = Date.now(); await renewing; renewWait += Date.now() - tr; } if (++sessionPages >= sessionMax) renew('pages'); const t1 = Date.now(); try { const r = await b.bookingSellers(t); ms.push(Date.now() - t1); pacer.record({ ok: true, ms: Date.now() - t1 });
     if (homes.includes(t.from) || homes.includes(t.to)) { win.long++; if (r.length >= 6) win.wide++; if (!t.guess && listedOf(t) && r[0] && r[0].price > listedOf(t) * 1.03) win.gone++; }
-    return r; } catch (e) { bad++; win.errors++; ms.push(Date.now() - t1); const w = String(e.message).replace(/\d+/g, 'N').slice(0, 60); why[w] = (why[w] ?? 0) + 1; throw e; } };
+    return r; } catch (e) { bad++; win.errors++; ms.push(Date.now() - t1); pacer.record({ ok: false, ms: Date.now() - t1, rejected: Number(/\((\d+) rejected\)/.exec(e.message)?.[1] ?? 0) }); const w = String(e.message).replace(/\d+/g, 'N').slice(0, 60); why[w] = (why[w] ?? 0) + 1; throw e; } };
   const timed = timed0;
   const pass = async (name, itins, end, listedHours = null, hold = null) => {
     if (!itins.length || Date.now() >= end) return;
-    const s = await bookingPass(itins, timed, bookings, { until: end, pages, inCabin, gate, short: () => !isFull(), gapMs, listedHours, primary: homes[0], hold });
+    const s = await bookingPass(itins, timed, bookings, { until: end, pages, inCabin, gate, short: () => !isFull(), pacer, listedHours, primary: homes[0], hold });
     console.log(`booking runner, ${name}: ${s.checked} of ${itins.length} checked, ${s.cheaper} cheaper than listed, ${s.none} with no seller in its cabin, ${s.failed} failed, ${s.left} left; ${Math.round(s.ms / 1000)} s (${(s.checked / Math.max(1, s.ms / 1000)).toFixed(2)} a second)`);
     console.log(`booking runner, ${name}: ${passLine(s)}`);
     console.log(`booking runner, ${name}, pages by ticket: ${Object.entries(s.by).map(([k, b]) => `${k} ${b.pages} (${Object.entries(b).filter(([w]) => w !== 'pages').map(([w, n]) => `${n} ${w}`).join(', ') || 'nothing found'})`).join('; ') || 'none'}`);
@@ -166,15 +183,17 @@ const hashOf = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h
     // idle its last ~5 min, Nov 19 8:05 pm). The two meet near the middle; a ticket both check costs a page.
     if (shard > 0 && Date.now() < until - 60e3) await pass("filters, the first shard's from its tail", fromTail(ordered((t) => !mine(t) && hashOf(keyOf(t)) % shards === 0)), until, FILTER_LISTED_HOURS, boardHold(homes, FILTER_HOURS));
   } finally {
-    clearInterval(tick); clearInterval(watch);
+    clearInterval(tick); clearInterval(watch); clearInterval(paceTick);
+    console.log(`booking runner, ${pacer.summary()}; cpu averaged ${(cpuSum / Math.max(1, cpuN)).toFixed(1)} cores`);
     // Where the page slots' time went (page-stats.js lines, then the slot split): pages, waiting on a
     // new session, held for the short list; the rest is the gap, work between pages and idle.
     const t = await b.tally().catch(() => null);
     for (const line of t?.pages ?? []) console.log(`booking runner, ${line}`);
-    const slotMs = pages * (Date.now() - t0);
+    const avgSlots = pacer.avgSlots(); // the slots the pace allowed, averaged over the run
+    const slotMs = avgSlots * (Date.now() - t0);
     const share = (x) => `${Math.round((100 * x) / slotMs)}%`;
     const inPages = ms.reduce((x, y) => x + y, 0);
-    console.log(`booking runner, slot time (${pages} slots × ${Math.round((Date.now() - t0) / 1000)} s): pages ${share(inPages)}, waiting on a new session ${share(renewWait)}, held for the short list ${share(pages * held)}, gap/between pages/idle ${share(slotMs - inPages - renewWait - pages * held)}`);
+    console.log(`booking runner, slot time (${avgSlots.toFixed(1)} slots × ${Math.round((Date.now() - t0) / 1000)} s): pages ${share(inPages)}, waiting on a new session ${share(renewWait)}, held for the short list ${share(avgSlots * held)}, gap/between pages/idle ${share(slotMs - inPages - renewWait - avgSlots * held)}`);
     await b.close();
   }
   console.log(`booking runner: pages held ${Math.round(held / 60e3)} min for the short list; canary at the end ${view}; new sessions ${renewals.pages} at ${sessionMax} pages, ${renewals.short} on a short canary`);
@@ -197,7 +216,7 @@ const hashOf = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h
     const list = [...byTie.keys()];
     if (!list.length || Date.now() > end - 60e3) { console.log(`booking runner, unchecked dates: ${list.length} date pairs with flights queued`); return; }
     const itins = [...byTie.values()].flat().filter((t) => !bookings.has(keyOf(t)));
-    const s = await bookingPass(itins, timed, bookings, { until: end, pages, inCabin, gate, short: () => !isFull(), gapMs, primary: homes[0] });
+    const s = await bookingPass(itins, timed, bookings, { until: end, pages, inCabin, gate, short: () => !isFull(), pacer, primary: homes[0] });
     st.pages += s.checked;
     for (const [tie, group] of byTie) {
       const t = group[0];

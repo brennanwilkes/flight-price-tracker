@@ -88,6 +88,20 @@ Still short at the full window (needs the numbers above next run before more):
   product, and the search load shares the IP's limit; would need `--shard` and three writers merged
   in loadSearches), skipping searches whose inputs didn't change.
 
+## Adaptive pacing (Dec 4, unverified until the next runs)
+
+Fixed gaps were guesses, so both runners now pace themselves (`scraper/src/pacer.js`, AIMD; the
+workflow's `--pages`/`--gap` are only the start). Every 15 s: gap x0.92 (or +1 slot when slots limit
+the rate) while pages succeed, cores busy < 3.0 and page time < 1.4x its best; gap x1.5 on page errors
+(25%), rejected replies (60%), pages listing nothing that listed before (search), page time 2x,
+cores > 3.7, a short canary or held pages (booking). Bounds: gap 400-3000 ms; slots to 8 (booking)
+and 14 (search); `--adapt 0` keeps it fixed. CPU is cores busy from `os.cpus()`, not the 1-min load
+average (search runs at load 5 on 2 cores). Logs: a `pace:` line a minute and `pace summary:` at the
+end of each runner (gap min/median/max, % at floor, back-offs by reason); `run-stats.mjs` prints
+them as "Adaptive pace per runner". Read it first: back-offs by canary/held/rejects mean Google's limit
+(set `--gap-min` to the settled median); by cpu/slow pages the machine. Seller-list canary, sessions
+and holds are unchanged.
+
 ## The three jobs (`.github/workflows/sweep.yml`)
 
 | Job | IP | Does |

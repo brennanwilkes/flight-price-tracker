@@ -13,12 +13,15 @@
  * --search-queue). --out: each result as search-cache rows under the build's keys; the next build
  * merges them (build-trips.js --search-extra), so a search made here is used ~1 h after.
  * A page every --gap ms at most, --pages at once, a new browser session every --session-pages.
+ * --gap and --pages are the start: the pace adapts (src/pacer.js, AIMD) between --gap-min (400) and
+ * --gap-max (3000) ms and up to --slots-max (14) slots; --adapt 0 keeps them fixed.
  */
 const fs = require('node:fs');
 const zlib = require('node:zlib');
 const { hiddenFirst } = require('../src/trips/hidden-queue');
 const { parseResults, dedupe } = require('../src/gflights/flights');
 const { openBrowserThread } = require('../src/gflights/browser-thread');
+const { Pacer, cpuMeter, pacerOpts } = require('../src/pacer');
 
 const DONE_HOURS = 3; // a search of the last runs' is not made again: the queue's build hadn't merged it
 const PAGE_MS = 60_000; // as details.js SLOW_PAGE_MS: some searches (YYJ business returns) take Google > 30 s
@@ -30,8 +33,12 @@ const pct = (a, q) => (a.length ? `${(a.toSorted((x, y) => x - y)[Math.floor(q *
 
 (async () => {
   const until = Number(arg('until')) * 1000;
-  const slots = Number(arg('pages', 3));
-  const gap = Number(arg('gap', 1500));
+  // --pages and --gap are the pace's start; it adapts (src/pacer.js) within --gap-min/--gap-max and
+  // up to --slots-max slots unless --adapt 0 (fixed).
+  const gapStart = Number(arg('gap', 1500));
+  const slotsStart = Number(arg('pages', 3));
+  const pacer = new Pacer(arg('adapt', '1') !== '0' ? pacerOpts(arg, { gap: gapStart, slots: slotsStart, maxSlots: 14 }) : { gap: gapStart, minGap: gapStart, maxGap: gapStart, slots: slotsStart, maxSlots: slotsStart });
+  const slots = pacer.maxSlots;
   const sessionMax = Number(arg('session-pages', 300));
   const out = arg('out');
   let queue = [], seenTo = '';
@@ -100,11 +107,9 @@ const pct = (a, q) => (a.length ? `${(a.toSorted((x, y) => x - y)[Math.floor(q *
     while (i < queue.length && Date.now() + PAGE_MS / 2 < until) {
       const s = queue[i++];
       byView[s.view ?? 'unlabelled'] = (byView[s.view ?? 'unlabelled'] ?? 0) + 1;
-      // Paced: a page started every `gap` ms at most, across the slots.
-      const wait = next - Date.now();
-      next = Math.max(next, Date.now()) + gap;
+      // Paced (src/pacer.js): a free slot, then a page started every pacer.gap ms at most.
       const tw = Date.now();
-      await sleep(wait);
+      await pacer.start();
       const tr = Date.now();
       slot.gap += tr - tw;
       if (renewing) await renewing;
@@ -113,6 +118,7 @@ const pct = (a, q) => (a.length ? `${(a.toSorted((x, y) => x - y)[Math.floor(q *
         renewing ??= b.renew().then(() => { sessions++; sessionPages = 0; }, (e) => console.log(`  new session failed: ${e.message}`)).finally(() => { renewing = null; });
       }
       const t1 = Date.now();
+      let outcome = { ok: false, soft: false };
       try {
         const replies = (await b.shoppingResults(s.q, { timeout: PAGE_MS })).map(parseResults);
         const list = dedupe(replies.flat());
@@ -129,21 +135,39 @@ const pct = (a, q) => (a.length ? `${(a.toSorted((x, y) => x - y)[Math.floor(q *
         const when = stamp();
         if (list.length) { for (const k of s.keys) rows.push([k, when, list]); all.rows++; }
         else { all.empty++; win.empty++; if (s.had) { all.emptyHad++; win.emptyHad++; } }
+        outcome = { ok: true, soft: !list.length && !!s.had };
       } catch (e) {
         all.errors++; win.errors++;
         const why = e.message.replace(/\d+/g, 'N').slice(0, 80);
         all.why[why] = (all.why[why] ?? 0) + 1;
       } finally {
         const ms = Date.now() - t1;
+        pacer.record({ ...outcome, ms });
+        pacer.release();
         slot.page += ms;
         all.pages++; win.pages++; all.ms.push(ms); win.ms.push(ms);
       }
     }
   };
+  // The pace: a control step every 15 s (cores busy from os.cpus(); "more flights" replies rejected
+  // against ok from the browser's tally deltas), one `pace:` line a minute, the summary at the end.
+  const os = require('node:os'); const cpuNow = cpuMeter(); let paceN = 0, cpuSum = 0, cpuN = 0, lastRep = { ok: 0, rej: 0 }, ticking = false;
+  const paceTick = setInterval(async () => {
+    if (ticking) return; ticking = true;
+    try {
+      const m = (await b.tally().catch(() => null))?.more;
+      if (m) { const ok = m.ok + m.okReload, rej = m.rejected; pacer.addReplies(ok - lastRep.ok, rej - lastRep.rej); lastRep = { ok, rej }; }
+      const cpu = cpuNow(); cpuSum += cpu; cpuN++;
+      const act = pacer.tick({ cpu });
+      if (/^back off|^signal/.test(act)) console.log(`  ${Math.round((Date.now() - t0) / 60e3)} min: pace ${act} → gap ${pacer.gap} ms, ${pacer.slots} slots`);
+      if (++paceN % 4 === 0) console.log(`  ${Math.round((Date.now() - t0) / 60e3)} min: ${pacer.minuteLine({ load: os.loadavg()[0], cpu, cpus: os.cpus().length })}`);
+    } finally { ticking = false; }
+  }, pacer.o.interval);
   try {
     await Promise.all(Array.from({ length: slots }, worker));
   } finally {
-    clearInterval(tick);
+    clearInterval(tick); clearInterval(paceTick);
+    console.log(`search runner, ${pacer.summary()}; cpu averaged ${(cpuSum / Math.max(1, cpuN)).toFixed(1)} cores`);
     save();
     // "View more flights" (the full list): browser.js moreTally.
     const t = await b.tally().catch(() => null);
@@ -152,9 +176,10 @@ const pct = (a, q) => (a.length ? `${(a.toSorted((x, y) => x - y)[Math.floor(q *
     await b.close();
   }
   const secs = (Date.now() - started) / 1000;
-  const slotMs = slots * secs * 1000;
+  const avgSlots = pacer.avgSlots();
+  const slotMs = avgSlots * secs * 1000;
   const share = (ms) => `${Math.round((100 * ms) / slotMs)}%`;
-  console.log(`search runner, slot time (${slots} slots × ${Math.round(secs)} s): pages ${share(slot.page)}, held by the ${gap} ms gap ${share(slot.gap)}, waiting on a new session ${share(slot.renew)}, idle ${share(slotMs - slot.page - slot.gap - slot.renew)}`);
+  console.log(`search runner, slot time (${avgSlots.toFixed(1)} slots × ${Math.round(secs)} s): pages ${share(slot.page)}, held by the gap (${pacer.gapStats().median} ms median) ${share(slot.gap)}, waiting on a new session ${share(slot.renew)}, idle ${share(slotMs - slot.page - slot.gap - slot.renew)}`);
   console.log(`search runner, replies after the first list: ${more.pages} pages had them, ${more.added} of those with rows the first list lacked (${more.rows} rows), ${more.cheaper} with a row cheaper than the first list's cheapest; ${more.none} pages with one reply or none`);
   console.log(`search runner, started by view: ${Object.entries(byView).map(([w, n]) => `${w} ${n}`).join(', ') || 'none'}`);
   console.log(`search runner: ${all.pages} of ${queue.length} searched in ${Math.round(secs)} s (${(all.pages / secs).toFixed(2)} a second), ${all.rows} with flights, ${all.empty} listing nothing (${all.emptyHad} of them listed flights before), ${all.errors} errors; page ${pct(all.ms, 0.5)} median, ${pct(all.ms, 0.9)} p90; ${sessions} new sessions; ${rows.length} cache rows to ${out}`);

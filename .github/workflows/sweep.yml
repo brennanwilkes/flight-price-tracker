@@ -305,6 +305,17 @@ jobs:
       # the machine alone since Nov 17. Now 4 slots at a 1.0 s gap: up to 1.0 a second (~2,500 a
       # runner), ~2 cores. Check `slot time` (pages busy), `pages held ... for the short list`, new
       # sessions on a short canary and load: held over ~5% or short renewals up → back to 1250.
+      # Adaptive pace (Dec 4, scraper/src/pacer.js; --pages 4 --gap 1000 are only its start): every 15 s
+      # the gap shrinks 8% (or a slot is added, up to --slots-max 8, when the slots hold the rate under
+      # 80% of 1/gap) while pages succeed, cores busy < 3.0 (os.cpus(), not the laggy load average) and page
+      # time is under 1.4x its best; it x1.5s the gap (floor --gap-min 400, ceiling --gap-max 3000 ms) and
+      # drops an added slot on: a window with 25% page errors, 60% of replies rejected, 2x page time, cores
+      # over 3.7, a short canary or held pages (at most once per 20 s, then 1 min before speeding up again).
+      # --adapt 0 = the fixed pace. Judge by `booking runner, pace summary:` (gap min/median/max, % at the floor,
+      # slots, back-offs by reason; run-stats prints it) and the `pace:` line each minute: median near the
+      # floor with no back-offs and held 0% = Google isn't limiting, the pace is CPU or page time; back-offs
+      # by 'canary short' / 'held' = Google's per-IP limit, set --gap-min to the median gap it settled at;
+      # 'cpu' / 'slow pages' = the machine, lower --slots-max. The seller-list canary and sessions are unchanged.
       - name: Booking pages
         if: steps.vpn.outputs.vpn_ok == 'true'
         run: |
@@ -459,6 +470,11 @@ jobs:
       # peaks 10), page 10.5 s median, mostly Google's reply wait (5.5 s) rather than CPU: 9 slots at
       # 1.1 s, up to ~0.68 a second (was 0.52), ~2.4 cores. Check pages a second, load, page median
       # and rejected/ok: more good searches, not only more rejected ones; else back to 7 / 1500.
+      # Adaptive pace (Dec 4, scraper/src/pacer.js; --pages 9 --gap 1100 are its start): as the booking
+      # runners' above, between --gap-min 400 and --gap-max 3000 ms, up to --slots-max 14 slots; here a
+      # window with 60% of "more flights" replies rejected (normally ~37%), or 30% of pages listing nothing
+      # where flights were listed before, also backs off. Judge by `search runner, pace summary:`, the
+      # `pace:` line, pages a second and rejected/ok in `more flights`: faster must mean more ok, not more rejected.
       - name: Search pages
         if: steps.vpn.outputs.vpn_ok == 'true'
         env:
