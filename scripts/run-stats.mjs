@@ -55,6 +55,12 @@ const rows = runs.map((r) => {
     hidden: g(/priced as listed: (\d+) cells hidden/),
     used: g(/search demand: (\d+) searches used/), needSearch: g(/that takes (\d+) a run/),
     neverSearched: g(/search demand: .*?(\d+) never searched/),
+    // The window's fill (build log `scaling:`) and the queue's per-day demand, and what the booking
+    // passes left undone (the primary board/filters passes only, over both runners).
+    loadedDays: g(/scaling: (\d+) of the window's \d+ departure days/), windowDays: g(/scaling: \d+ of the window's (\d+) departure days/),
+    boardPerDay: g(/scaling: .*?board \d+ itineraries \(([\d.]+) a day/), filtersPerDay: g(/scaling: .*?filters' \d+ \(([\d.]+) a day/),
+    capLeftOut: g(/scaling: .*?(\d+) past the queue's cap/), searchesPerDay: g(/scaling: .*?searches used \d+ \(([\d.]+) a day/),
+    boardLeft: sum(/booking runner, board: \d+ of \d+ checked.*?(\d+) left;/), filtersLeft: sum(/booking runner, filters: \d+ of \d+ checked.*?(\d+) left;/),
     cpu: m(log, /CPU averages over .*/)?.[0], load: m(log, /load \(1 min\) average \d.*/)?.[0],
     // The catch chance for a sale only a booking page shows (bookings.js freshLine, at a booking
     // runner's start): per group, the share checked under 6 h and 12 h.
@@ -110,6 +116,31 @@ const boardNeed = (avg('boardN') ?? 0) / 12, filtNeed = [(avg('filtersN') ?? 0) 
 console.log(`  booking pages: ~${Math.round(bookingPages)} a run (board ${Math.round(avg('boardDone'))}, unchecked dates ${Math.round(avg('tiesPages') ?? 0)}, filters ${Math.round(avg('filtersDone') ?? 0)}); steady state needs board ~${Math.round(boardNeed)} + filters ${Math.round(filtNeed[0])}-${Math.round(filtNeed[1])} + unchecked dates, plus price moves`);
 const need = avg('needSearch');
 console.log(`  browser searches: ~${Math.round(avg('searched') ?? 0)} a run by the search runner${need ? `; all searches kept fresh need ~${Math.round(need)} a run (plain fetches and the sweep's pages do part)` : ' (search demand logged from the telemetry commit on)'}`);
+
+// Demand against capacity, now and with the whole window loaded. Demand per loaded day is steady
+// (build log `scaling:`: ~127 board and ~253 filter itineraries, ~580 searches a day), so it grows
+// with the days that have fares (+1 a day to the window's end). Booking demand = the pages done
+// plus those left undone (board and filters passes); search demand = the build's "kept fresh" count.
+{
+  const withDays = rows.filter((r) => r.loadedDays && r.boardDone != null);
+  const lastD = withDays.at(-1);
+  if (lastD) {
+    const full = lastD.windowDays ?? 182, k = full / lastD.loadedDays;
+    const cap = bookingPages;
+    const left = avg('filtersLeft') + (avg('boardLeft') ?? 0);
+    const demand = cap + left;
+    const sCap = avg('searched') ?? 0, sNeed = avg('needSearch') ?? 0;
+    const capLeft = avg('capLeftOut') ?? 0;
+    const f = (x) => Math.round(x).toLocaleString('en-US');
+    console.log(`\nDemand vs capacity per run (${lastD.loadedDays} of ${full} departure days have fares; x${k.toFixed(2)} at full window):`);
+    console.log(`  booking pages due at a run's start (the pages done + those left; the queue's stock, an upper bound on one run's flow): ~${f(demand)} now (${f(cap)} done + ${f(left)} left) → ~${f(demand * k)} at ${full} days; capacity ${f(cap)} (${(cap / demand * 100).toFixed(0)}% of it now, ${(cap / (demand * k) * 100).toFixed(0)}% at full window)`);
+    console.log(`  queue cap (20,000): ${f(capLeft)} itineraries left out now; the full window's ~${f(((lastD.boardPerDay ?? 0) + (lastD.filtersPerDay ?? 0)) * full)} itineraries would leave ~${f(((lastD.boardPerDay ?? 0) + (lastD.filtersPerDay ?? 0)) * full - 20000)} out`);
+    if (sNeed) console.log(`  browser searches: demand ~${f(sNeed)} now → ~${f(sNeed * k)} at ${full} days; the search runner does ${f(sCap)} (${(sCap / sNeed * 100).toFixed(0)}% / ${(sCap / (sNeed * k) * 100).toFixed(0)}%); ${f(lastD.searchesPerDay * full)} searches used at ${full} days`);
+    const busy = [...lastD.log.matchAll(/booking runner, slot time \(.*?pages (\d+)%/g)].map((x) => +x[1]);
+    const sBusy = m(lastD.log, /search runner, slot time \(.*?pages (\d+)%/)?.[1];
+    console.log(`  slots busy in pages (newest run): booking ${busy.join('% / ') || '-'}%, search ${sBusy ?? '-'}%`);
+  }
+}
 
 const last = rows.at(-1);
 if (last.cpu || last.load) console.log(`\nNewest run's booking machine: ${[last.load, last.cpu].filter(Boolean).join('; ')}`);

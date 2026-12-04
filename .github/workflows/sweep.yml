@@ -297,11 +297,18 @@ jobs:
       # (1:05 pm): 1200 and a new session every 200 pages, held 0%, but the machine pinned (load ~16 on
       # 4 vCPUs), pages slowed (booking 2.5 → 4.4 s, search 14.5 → 20.7 s) and neither runner made
       # more pages (1,591 booking, 811 searches): back to 1500/300 and 5. The lever is CPU a page.
+      # Dec 4 (run-stats 24): the pages ran at exactly 1/gap (0.65 a second, slots 65% in pages, 35% in
+      # the gap) with the machine at load 1.4 of 4 and 60% of one core in the booking process, and
+      # ~2,900 filter pages a run left undone (the window fills +1 day a day: ~3x the demand by April).
+      # The 1.5 s gap was set when this machine also ran the search runner (pinned at 7 slots); it has
+      # the machine alone since Nov 17. Now 4 slots at a 1.0 s gap: up to 1.0 a second (~2,500 a
+      # runner), ~2 cores. Check `slot time` (pages busy), `pages held ... for the short list`, new
+      # sessions on a short canary and load: held over ~5% or short renewals up → back to 1250.
       - name: Booking pages
         if: steps.vpn.outputs.vpn_ok == 'true'
         run: |
           echo "$(nproc) CPUs"
-          node scraper/bin/booking-runner.js --data .worktrees/warm --queue .booking-queue.json --extra .booking-extra.json --checked .booking-checked.json --until $(( $(date +%s) + 43 * 60 )) --pages 3 --gap 1500 --session-pages 300 --shard 0/2 --also .booking-extra-2.json &
+          node scraper/bin/booking-runner.js --data .worktrees/warm --queue .booking-queue.json --extra .booking-extra.json --checked .booking-checked.json --until $(( $(date +%s) + 43 * 60 )) --pages 4 --gap 1000 --session-pages 300 --shard 0/2 --also .booking-extra-2.json &
           pid=$!
           # Load 5-9 at a 2 s booking gap, 12-18 at 1.5 s (9:05, 10:05 pm Vancouver, Nov 13): CPU by runner
           # and by Chrome process kind every minute (to cpu.log, every 5th to the log), averaged at the end.
@@ -387,7 +394,7 @@ jobs:
         if: steps.vpn.outputs.vpn_ok == 'true'
         run: |
           echo "$(nproc) CPUs"
-          node scraper/bin/booking-runner.js --data .worktrees/warm --queue .booking-queue.json --extra .booking-extra-2.json --until $(( $(date +%s) + 43 * 60 )) --pages 3 --gap 1500 --session-pages 300 --shard 1/2 --also .booking-extra.json
+          node scraper/bin/booking-runner.js --data .worktrees/warm --queue .booking-queue.json --extra .booking-extra-2.json --until $(( $(date +%s) + 43 * 60 )) --pages 4 --gap 1000 --session-pages 300 --shard 1/2 --also .booking-extra.json
 
       - name: Save this runner's prices
         if: always() && hashFiles('.booking-extra-2.json') != ''
@@ -447,13 +454,17 @@ jobs:
         run: nohup scripts/netprobe.sh run netprobe.log > /dev/null 2>&1 &
 
       # Done ~47 min into the run, before the sweep job (~50), which merges its rows next run.
+      # Dec 4: 7 slots 90% in pages at a 1.5 s gap held 9%, CPU averaging 1.95 of 4 cores (load 5.0,
+      # peaks 10), page 10.5 s median, mostly Google's reply wait (5.5 s) rather than CPU: 9 slots at
+      # 1.1 s, up to ~0.68 a second (was 0.52), ~2.4 cores. Check pages a second, load, page median
+      # and rejected/ok: more good searches, not only more rejected ones; else back to 7 / 1500.
       - name: Search pages
         if: steps.vpn.outputs.vpn_ok == 'true'
         env:
           EGRESS_IP: ${{ steps.vpn.outputs.vpn_egress_ip }}
         run: |
           echo "$(nproc) CPUs"
-          node scraper/bin/search-runner.js --queue .search-queue.json --out .search-extra.json.gz --until $(( $(date +%s) + 43 * 60 )) --pages 7 --gap 1500 --session-pages 300 2>&1 | sed -u 's/^/[search] /' &
+          node scraper/bin/search-runner.js --queue .search-queue.json --out .search-extra.json.gz --until $(( $(date +%s) + 43 * 60 )) --pages 9 --gap 1100 --session-pages 300 2>&1 | sed -u 's/^/[search] /' &
           pipe=$!
           sleep 5
           spid=$(pgrep -f bin/search-runner.js | head -1 || true)

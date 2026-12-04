@@ -39,6 +39,55 @@ Open, in order:
    via view lookups are most of the stale pile (`search demand by view`).
 3. YYJ economy and filters YYJ at ~70% / 12 h: fine per Brennan's priorities unless capacity is spare.
 
+## Capacity at the full window (Dec 4; `run-stats.mjs 24` prints this as "Demand vs capacity")
+
+The window is 182 departure days; 59 have fares, +1 a day to ~April 2027. Per loaded day (build
+log `scaling:`): board ~127.6 itineraries, filters ~253, ~2,743 tickets planned, ~580 searches
+used. So by April: ~3.1x today (board ~23k, filters ~46k, ~105k searches used).
+
+Telemetry (24 runs, Dec 3 12:05 - Dec 4 11:05 am):
+- Booking: ~3,290 pages a run over two runners (board 1,091, unchecked dates 176, filters 2,020),
+  each at exactly 0.65 a second = 1 / the 1.5 s gap. Slots 3 x 2,565 s: 65% in pages, 35% in the
+  gap, 0% held, 0% waiting on a session. Page median 2.4-2.5 s (nav 0.5, sellers 1.8), p90 4.7-5.1 s;
+  renderer CPU 0.8-1.1 s a page; images/fonts/media already aborted (lean context). Machine load
+  1.4 of 4 (max 2.7), booking process 60% of one core. So the pace was the gap, not CPU or Google.
+- Board: 0 left; filters 1,208 + 1,715 left a run (due and unreached), 2,419 more past the 20,000
+  queue cap. Pages due at a run's start ~5,200 (done + left), capacity 3,290 = 63%; at the full
+  window ~16,100 due: 20%.
+- Search runner: 7 slots, 1,334 searches (0.52 a second), slots 90% in pages, 9% in the 1.5 s gap;
+  page 10.5 s median (reply wait 5.5, "more flights" 3.6; Google-latency bound), renderer CPU 2.9 s
+  a page; machine CPU 1.95 of 4 cores (load avg 5.0, peaks 10). Rejected replies took ~37% of page
+  time (rejected 1.09M ms, reloads 1.25M ms of ~6.3M; the Google-blocking agent's). Demand: ~915
+  searches a run to keep everything at 24/48 h, ~2.8k at 182 days; the runner does ~1,370 + the
+  build's ~100 browser pages. Backlog +51 a run (the queue file is capped at 8,000 = SEARCH_QUEUE_MAX,
+  and "left out of time" 9,949 is the build's count; the head 2,000 is the runner's reach).
+- Not a deadline-drop bug: the runner stops starting pages at `until - 30 s` (43 min after its
+  start), its queue's tail is served stale; nothing is lost between the build deadline and the runner.
+
+Changes (sweep.yml, unverified until the next runs; each has the log line that judges it):
+1. Both booking runners: 3 slots / 1.5 s gap → 4 slots / 1.0 s gap (up to 1.0 a second, ~2,500
+   pages a runner, +50%; ~2 cores). Judge by `booking runner, slot time` (pages busy ~60-80%),
+   `pages held N min for the short list`, `new sessions ... on a short canary`, `load (1 min)
+   average`, and the pages/second in `booking runner, filters:`. Held > ~5% or short canaries
+   rising → back to a 1.25 s gap (Google's rate, not ours).
+2. Search runner: 7 slots / 1.5 s → 9 slots / 1.1 s (up to 0.68 a second, +30%, ~2.4 cores).
+   Judge by `search runner: N of M searched` (a second), `more flights {ok...rejected}`: more *ok*,
+   not just more rejected; `search machine: load`, page median (10.5 s). Else back to 7 / 1500.
+
+Still short at the full window (needs the numbers above next run before more):
+- Booking: even 2 x 2,500 = 5,000 against ~16,000 due at 182 days. The levers left are fewer
+  checks per itinerary, not coverage: (a) holds by group are the catch rate, kept; (b) 4,386 of 4,573
+  filters tickets checked 12-48 h ago were listed at the same price (rechecked on the hold); a
+  per-ticket rule (unchanged listed price and the last page showing the listed offer → the longer
+  hold) would cut pages but loses the agency-only catch for those: Brennan's call, not made here.
+  (c) the 20,000 queue cap (2,419 left out now, ~49k at 182 days) is the build's memory/size limit
+  (the other agent): the filters the booking runners never see are outside the catch table.
+- Search: 9 x 1.1 s is ~1,650 a run against ~2.8k. Next levers: rejected replies (~37% of page
+  time) and the "more flights" step (25% of time, a cheaper row on 30 of 962 pages), the search work
+  on the booking machines' idle time (each its own IP; rejected: the booking IP's seller list is the
+  product, and the search load shares the IP's limit; would need `--shard` and three writers merged
+  in loadSearches), skipping searches whose inputs didn't change.
+
 ## The three jobs (`.github/workflows/sweep.yml`)
 
 | Job | IP | Does |
