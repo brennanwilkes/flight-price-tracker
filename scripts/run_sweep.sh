@@ -190,11 +190,14 @@ set +e
 # then "lost communication" (Dec 3-4, four sweeps, logs lost). Probed first: no systemd, no cap.
 cap=()
 if [[ -n "${BUILD_MEM_MAX:-}" ]]; then
-	if sudo -n systemd-run --scope --quiet --collect -p "MemoryMax=$BUILD_MEM_MAX" -p MemorySwapMax=0 true >/dev/null 2>&1; then
-		cap=(sudo -n --preserve-env systemd-run --scope --quiet --collect --uid="$(id -u)" --gid="$(id -g)" -p "MemoryMax=$BUILD_MEM_MAX" -p MemorySwapMax=0 -- env "PATH=$PATH" "HOME=$HOME")
+	cap=(sudo -n --preserve-env systemd-run --scope --quiet --collect --uid="$(id -u)" --gid="$(id -g)" -p "MemoryMax=$BUILD_MEM_MAX" -p MemorySwapMax=0 -- env "PATH=$PATH" "HOME=$HOME")
+	# Probed with the very command the build gets (user, environment, node on PATH, the data dir
+	# writable as this user): a cap that can't run the build must not cost the hour's build.
+	if [[ "$("${cap[@]}" bash -c 'touch "$1/.cap-probe" && rm "$1/.cap-probe" && node -e "process.stdout.write(String(process.getuid()))"' _ "$DATA_DIR" 2>/dev/null)" == "$(id -u)" ]]; then
 		echo "build memory cap: $BUILD_MEM_MAX (cgroup scope)"
 	else
-		echo "build memory cap: unavailable here (systemd-run scope failed); building uncapped"
+		cap=()
+		echo "build memory cap: unavailable here (the scope couldn't run the build); building uncapped"
 	fi
 fi
 "${cap[@]}" node scraper/bin/build-trips.js --data "$DATA_DIR" ${BUILD_DEADLINE:+--deadline "$BUILD_DEADLINE"} --search-cache "$REPO_ROOT/.search-cache.json.gz" --search-extra "$REPO_ROOT/.search-extra.json.gz" --runner-queue "$REPO_ROOT/.search-queue-runner.json" --search-queue "$REPO_ROOT/.search-queue.json" --booking-cache "$REPO_ROOT/.booking-cache.json" --booking-queue "$REPO_ROOT/.booking-queue.json" --booking-extra "$REPO_ROOT/.booking-extra.json,$REPO_ROOT/.booking-extra-2.json" --booking-checked "$REPO_ROOT/.booking-checked.json" --booking-ties "$REPO_ROOT/.booking-ties.json"
