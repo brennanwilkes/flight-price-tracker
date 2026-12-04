@@ -16,6 +16,7 @@ const MAX_ONE_STOP_MIN = 8 * 60;
 const DAYS_OUT = [40, 44];
 const MAX_AGE_DAYS = 7;
 const CONCURRENCY = 6;
+const STOP_AFTER_FAILED = 12; // failed pairs in a row that end a check
 
 const short = (o) => o.stops.length === 0 || (o.stops.length === 1 && o.min <= MAX_ONE_STOP_MIN);
 
@@ -44,8 +45,11 @@ async function checkPairs(network, pairs, { browser = null, at = new Date().toIS
   const stats = { checked: 0, kept: 0, failed: 0 };
   network.pairs ??= {};
   let next = 0;
+  let failedInARow = 0;
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
-    while (next < pairs.length) {
+    // A run of failed pairs is Google limiting the IP (44 of 100 failed in the 18:05 UTC sweep of
+    // 2026-12-04, then the graphs were blocked from the start): stop; the rest stay due next sweep.
+    while (next < pairs.length && failedInARow < STOP_AFTER_FAILED) {
       const [a, b] = pairs[next++];
       let found = null;
       let failed = false;
@@ -59,6 +63,7 @@ async function checkPairs(network, pairs, { browser = null, at = new Date().toIS
         break;
       }
       stats.checked++;
+      failedInARow = found || !failed ? 0 : failedInARow + 1;
       if (found) { network.pairs[`${a}-${b}`] = found; stats.kept++; }
       else if (failed) stats.failed++; // keep what we knew
       else network.pairs[`${a}-${b}`] = { at, none: true };

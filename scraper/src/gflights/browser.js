@@ -47,6 +47,12 @@ const HORIZON_DAYS = 330;
 const today = () => new Date().toISOString().slice(0, 10);
 class NothingSent extends Error {}
 class Rejected extends Error {}
+/** Google's "unusual traffic" page instead of the flights page: the IP is limited right now. */
+class Blocked extends Error {}
+// A limited IP stays limited for minutes (2026-12-04: 3 of 5 failed sweeps were blocked from their
+// first graph, and a failed run predicted the next: 2 of 5 vs 3 of 256), so reloading the block page
+// twice more, or asking again at once, only adds requests while it lasts.
+const isBlock = (e) => e instanceof Rejected || e instanceof Blocked;
 
 // Runs in the page before Google's code: keeps a copy of every FlightsFrontendService response
 // as the page itself receives it. Reading bodies through DevTools (page.on('response')) loses
@@ -192,9 +198,10 @@ async function priceGraph(ctx, { from, to, cabin, tripLen = null, start, end }) 
         await graphBtn.waitFor({ timeout: PAGE_TIMEOUT_MS });
         break;
       } catch (e) {
-        if (n < PAGE_LOADS) continue;
         // What the stalled page shows, for the log.
         const text = await page.innerText('body').catch(() => '');
+        if (/unusual traffic/i.test(text)) throw new Blocked(`unusual traffic page: ${text.replace(/\s+/g, ' ').slice(0, 120)}`);
+        if (n < PAGE_LOADS) continue;
         throw new Error(`no Price graph button after ${PAGE_LOADS} loads; page says: ${text.replace(/\s+/g, ' ').slice(0, 200)}`);
       }
     }
@@ -327,4 +334,4 @@ async function shoppingResults(ctx, query, { timeout = 30_000 } = {}) {
   }
 }
 
-module.exports = { bgrTally, moreTally, openBrowser, newContext, priceGraph, bookingOptions, shoppingResults, addDays };
+module.exports = { Blocked, Rejected, isBlock, bgrTally, moreTally, openBrowser, newContext, priceGraph, bookingOptions, shoppingResults, addDays };

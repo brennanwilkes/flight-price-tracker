@@ -147,6 +147,7 @@ jobs:
       - name: Scrape
         env:
           EGRESS: ${{ steps.vpn.outputs.vpn_ok == 'true' && 'vpn' || 'direct' }}
+          EGRESS_IP: ${{ steps.vpn.outputs.vpn_egress_ip }}
           GH_TOKEN: ${{ github.token }}
         run: |
           echo "BUILD_DEADLINE=$(( $(date +%s) + 49 * 60 ))" >> "$GITHUB_ENV"  # this step starts ~1 min in: leaves ~8 min to commit, push, alert

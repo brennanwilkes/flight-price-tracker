@@ -66,6 +66,9 @@ const rows = runs.map((r) => {
     // runner's start): per group, the share checked under 6 h and 12 h.
     fresh: Object.fromEntries(['board', 'filters'].map((v) => [v, Object.fromEntries([...(m(log, new RegExp(`booking freshness, ${v}: .*`))?.[0] ?? '')
       .matchAll(/(YVR|YYJ|hops) ([JY]) \d+: \d+% under 3 h, (\d+)% under 6 h, (\d+)% under 12 h/g)].map((x) => [`${x[1]} ${x[2]}`, `${x[3]}/${x[4]}`]))])),
+    // The sweep's "block telemetry:" line (sweep.js): IP, graph tries before the first block, blocks by kind, pause time.
+    blockLine: m(log, /block telemetry: (.*)/)?.[1] ?? null,
+    sweepLine: m(log, /sweep \d{4}-[^|]*\| (OK|FAILED) \| (\d+)\/(\d+) combos/)?.slice(1, 4)?.join(' ') ?? null,
     good: (() => { const x = m(log, /more flights \{"ok":(\d+),"okReload":(\d+),"rejected":(\d+)/); return x ? { ok: +x[1] + +x[2], rejected: +x[3] } : null; })(),
   };
 }).filter(Boolean);
@@ -85,6 +88,10 @@ console.log(`run          ${['board', 'filters'].flatMap((v) => GROUPS.map((g) =
 for (const r of rows) {
   console.log(`${r.when} ${['board', 'filters'].flatMap((v) => GROUPS.map((g) => pad(r.fresh[v][g], 8))).join(' ')}  ${(r.good ? `${r.good.ok}/${r.good.rejected}` : '-').padStart(20)}  ${r.newBoard ?? '-'}/${r.newFilters ?? '-'}`);
 }
+
+// Google blocks of the sweep: one row per run from the "block telemetry:" line (runs before it show "-").
+console.log('\nSweep blocks (egress IP | graph tries | first block | blocks by kind | deferred | pause):');
+for (const r of rows) console.log(`${r.when} ${(r.sweepLine ?? '-').padEnd(12)} ${r.blockLine ?? '-'}`);
 
 // Least-squares slope per run of a series (nulls skipped), and the run count to reach `target`.
 function trend(key) {

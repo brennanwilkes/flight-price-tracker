@@ -17,7 +17,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const config = require('../config/sweep.json');
-const { bgrTally, openBrowser, priceGraph, shoppingResults, addDays } = require('../src/gflights/browser');
+const { bgrTally, isBlock, Blocked, openBrowser, priceGraph, shoppingResults, addDays } = require('../src/gflights/browser');
 const { recordCells, readJson, writeJson } = require('../src/store/routes');
 const { planSweep, graphKey } = require('../src/sweep/plan');
 const { planNetwork, checkPairs, routesOf } = require('../src/network');
@@ -57,7 +57,9 @@ const budgetFrom = (t0) => Math.min(BUDGET_MS, process.env.SCRAPE_UNTIL ? Number
 // second try at the end.
 const CONTROL_PAUSES_MS = [60, 120, 180, 240, 300].map((s) => s * 1000);
 const BURST_FAILS = 3; // failures in a row that pause new graphs
-const BURST_PAUSE_MS = 2 * 60_000;
+// Pauses grow while the block lasts (it did last past 9 pauses of a flat 2 min in the 15:05 UTC run
+// of 2026-12-04) and start over at the next success.
+const BURST_PAUSES_MS = [120, 240, 480].map((s) => s * 1000);
 const SECOND_TRY_MS = 5 * 60_000; // budget kept for the failed graphs' second try
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -65,6 +67,7 @@ async function withRetry(fn, label) {
   try {
     return await fn();
   } catch (e) {
+    if (isBlock(e)) throw e; // asked again at once, it only adds requests to a limited IP: the pause and the second try ask again
     console.log(`  ${label}: retrying after ${e.message}`);
     return fn();
   }
@@ -132,11 +135,13 @@ async function main() {
       run.pages = work.length > BACKLOG ? Math.max(CONCURRENCY, CONCURRENCY_BACKLOG) : CONCURRENCY;
       let inARow = 0;
       let pausedUntil = 0;
+      let pausesInARow = 0;
       const retry = [];
       const graph = async (q, second) => {
         const label = q.tripLen == null ? q.routeId : `${q.routeId} ${q.tripLen}d`;
         for (let w; (w = pausedUntil - Date.now()) > 0;) await sleep(w);
         if (Date.now() - t0 > budget - (second ? 0 : SECOND_TRY_MS)) { run.skipped = (run.skipped ?? 0) + 1; return; } // next sweep
+        run.tries = (run.tries ?? 0) + 1;
         try {
           const cells = await withRetry(() => priceGraph(ctx, { ...q, from: airportsOf(q.from), to: airportsOf(q.to), start: wStart, end: wEnd }), label);
           const changes = recordCells(dataDir, q.routeId, q.tripLen ?? 0, cells, { observedAt, egress });
@@ -145,6 +150,7 @@ async function main() {
           const priced = cells.filter((x) => x.price != null);
           run.ok++;
           inARow = 0;
+          pausesInARow = 0;
           if (second) run.secondOk = (run.secondOk ?? 0) + 1;
           run.cells += cells.length;
           run.priced += priced.length;
@@ -152,12 +158,26 @@ async function main() {
           const min = priced.length ? Math.min(...priced.map((x) => x.price)) : '-';
           console.log(`${label}: ${priced.length}/${cells.length} priced, min ${min}, ${changes} changed`);
         } catch (e) {
+          const blocked = isBlock(e);
+          if (blocked) {
+            const b = (run.blocks ??= { graph: 0, page: 0, firstAfterS: Math.round((Date.now() - t0) / 1000), firstAfterTries: run.tries - 1 });
+            b[e instanceof Blocked ? 'page' : 'graph']++;
+          }
           if (++inARow >= BURST_FAILS && Date.now() >= pausedUntil) {
-            pausedUntil = Date.now() + BURST_PAUSE_MS;
+            const ms = BURST_PAUSES_MS[Math.min(pausesInARow++, BURST_PAUSES_MS.length - 1)];
+            pausedUntil = Date.now() + ms;
             run.pauses = (run.pauses ?? 0) + 1;
-            console.log(`  ${inARow} failed in a row: new graphs paused ${BURST_PAUSE_MS / 1000} s`);
+            run.pausedMs = (run.pausedMs ?? 0) + ms;
+            console.log(`  ${inARow} failed in a row: new graphs paused ${ms / 1000} s`);
           }
           if (!second) { retry.push(q); console.log(`${label}: failed, tried again later: ${e.message}`); return; }
+          if (blocked) {
+            // Google limiting the IP says nothing about this graph: no entry in graph-fails (its wait
+            // is a day or more), so it stays at the front of the next sweep.
+            run.deferred = (run.deferred ?? 0) + 1;
+            console.log(`${label}: blocked, due again next sweep: ${e.message.slice(0, 120)}`);
+            return;
+          }
           run.failed++;
           fails[graphKey(q)] = { n: (fails[graphKey(q)]?.n ?? 0) + 1, at: observedAt };
           run.errors.push(`${label}: ${e.message}`);
@@ -180,7 +200,10 @@ async function main() {
   run.seconds = Math.round((Date.now() - t0) / 1000);
   const total = run.ok + run.failed;
   // Nothing due (every graph fresh) is a healthy sweep, not a failed one.
-  const success = run.control > 0 && (total > 0 ? run.failed / total <= MAX_FAILED_SHARE : run.due === 0);
+  // Graphs Google blocked (run.deferred) aren't failures while the rest got through: they're due
+  // again next sweep (not in graph-fails). A sweep where nothing got through is still a failure.
+  const noneGotThrough = run.ok === 0 && (run.deferred ?? 0) > 0;
+  const success = run.control > 0 && !noneGotThrough && (total > 0 ? run.failed / total <= MAX_FAILED_SHARE : run.due === 0);
   const healthFile = path.join(dataDir, 'state', 'health.json');
   const health = readJson(healthFile, { consecutiveFailures: 0, lastSuccess: null, runs: [] });
   health.consecutiveFailures = success ? 0 : health.consecutiveFailures + 1;
@@ -190,6 +213,9 @@ async function main() {
 
   const summary = `sweep ${observedAt} | ${success ? 'OK' : 'FAILED'} | ${run.ok}/${total} combos${run.skipped ? ` (${run.skipped} left for next sweep)` : ''} | ${run.priced} priced, ${run.changes} changed | control ${run.control}${run.controlTries ? ` (try ${run.controlTries})` : ''} |${run.secondOk || run.pauses ? ` ${run.secondOk ?? 0} ok on second try, ${run.pauses ?? 0} pauses |` : ''} ${egress} | ${run.seconds}s`;
   fs.writeFileSync(path.join(dataDir, '.sweep-summary'), `${summary}\n${run.errors.map((e) => `- ${e}`).join('\n')}\n`);
+  // One line per run for run-stats.mjs: which IP, how far in the first block came, what kind, how long paused.
+  const b = run.blocks;
+  console.log(`block telemetry: egress ${process.env.EGRESS_IP || egress} | graph tries ${run.tries ?? 0} | ${b ? `first block ${b.firstAfterS} s in, after ${b.firstAfterTries} tries` : 'no block'} | blocks graph ${b?.graph ?? 0} page ${b?.page ?? 0} network ${run.network?.failed ?? 0} | deferred ${run.deferred ?? 0} | paused ${Math.round((run.pausedMs ?? 0) / 1000)} s in ${run.pauses ?? 0}`);
   console.log(`rpc replies: ok ${bgrTally.ok.bgr} with bgr header / ${bgrTally.ok.none} without; rejected ${bgrTally.rejected.bgr} with / ${bgrTally.rejected.none} without`);
   console.log(summary);
   if (!success) process.exitCode = 1;
