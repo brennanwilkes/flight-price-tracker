@@ -1,7 +1,45 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-04T13:06:19Z",
+ "lastSuccess": "2026-12-04T14:06:00Z",
  "runs": [
+  {
+   "at": "2026-12-04T14:06:00Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 92,
+   "failed": 13,
+   "cells": 3942,
+   "priced": 3822,
+   "changes": 1341,
+   "errors": [
+    "YYJ-SHA-J 20d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-BJS-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-OSA-J 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "OSA-YYJ-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-CEB-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-SHA-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "CAN-YYJ-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-SIN-J 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-JKT-J 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-BKK-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Bangkok BKK DMK Filters A",
+    "YYJ-JKT-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Jakarta CGK Filters All f",
+    "YYJ-KUL-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Federal Territory of Kual",
+    "YYJ-JKT-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Jakarta CGK Filters All f"
+   ],
+   "network": {
+    "checked": 100,
+    "kept": 41,
+    "failed": 0,
+    "routes": 1285
+   },
+   "due": 1201,
+   "pages": 6,
+   "pauses": 6,
+   "skipped": 1096,
+   "secondOk": 6,
+   "seconds": 1551,
+   "success": true
+  },
   {
    "at": "2026-12-04T13:06:19Z",
    "egress": "vpn",
@@ -632,41 +670,6 @@
    "skipped": 396,
    "secondOk": 14,
    "seconds": 1555,
-   "success": true
-  },
-  {
-   "at": "2026-12-03T14:06:45Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 48,
-   "failed": 10,
-   "cells": 2089,
-   "priced": 2030,
-   "changes": 299,
-   "errors": [
-    "YVR-HKG-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "MNL-YVR-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "MNL-YVR-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SIN-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-SIN-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-SIN-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-MNL-J 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "OSA-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-BJS-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "BJS-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 324,
-   "pages": 3,
-   "pauses": 10,
-   "skipped": 266,
-   "secondOk": 5,
-   "seconds": 1615,
    "success": true
   }
  ]
