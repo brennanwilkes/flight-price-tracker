@@ -1,7 +1,40 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-04T11:05:56Z",
+ "lastSuccess": "2026-12-04T13:06:19Z",
  "runs": [
+  {
+   "at": "2026-12-04T13:06:19Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 186,
+   "failed": 8,
+   "cells": 8084,
+   "priced": 7225,
+   "changes": 944,
+   "errors": [
+    "HUI-HKG-Y 2d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "HUI-HKG-Y 6d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "HUI-HKG-Y 5d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Hong Kong HKG Filters All filte",
+    "HUI-HKG-Y 4d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Hong Kong HKG Filters All filte",
+    "HKG-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hong Kong HKG Hue HUI Filters All filters ",
+    "HUI-HKG-Y 11d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "HUI-HKG-Y 12d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Hong Kong HKG Filters All filte",
+    "HUI-HKG-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Hong Kong HKG Filters All filte"
+   ],
+   "network": {
+    "checked": 100,
+    "kept": 64,
+    "failed": 27,
+    "routes": 1288
+   },
+   "due": 1352,
+   "pages": 6,
+   "pauses": 5,
+   "skipped": 1158,
+   "secondOk": 3,
+   "seconds": 1550,
+   "success": true
+  },
   {
    "at": "2026-12-04T11:05:56Z",
    "egress": "vpn",
@@ -634,66 +667,6 @@
    "skipped": 266,
    "secondOk": 5,
    "seconds": 1615,
-   "success": true
-  },
-  {
-   "at": "2026-12-03T13:05:44Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 215,
-   "failed": 7,
-   "cells": 9728,
-   "priced": 9432,
-   "changes": 2081,
-   "errors": [
-    "YVR-JKT-Y 14d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "CNX-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Chiang Mai CNX Hue HUI Filters All filters",
-    "CXR-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Nha Trang CXR Hue HUI Filters All filters ",
-    "HUI-CXR-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Nha Trang CXR Filters All filters ",
-    "HUI-DAD-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Da Nang DAD Filters All filters St",
-    "HUI-DLI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Da Lat DLI Filters All filters Sto",
-    "HUI-SYX-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Sanya SYX · Haikou HAK Filters All"
-   ],
-   "controlTries": 2,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 503,
-   "pages": 6,
-   "pauses": 4,
-   "skipped": 281,
-   "secondOk": 24,
-   "seconds": 1572,
-   "success": true
-  },
-  {
-   "at": "2026-12-03T12:06:05Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 143,
-   "failed": 2,
-   "cells": 7550,
-   "priced": 7319,
-   "changes": 4331,
-   "errors": [
-    "CXR-HAN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-SIN-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Singapore SIN Filters All "
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 409,
-   "pages": 6,
-   "pauses": 3,
-   "skipped": 264,
-   "secondOk": 20,
-   "seconds": 1553,
    "success": true
   }
  ]
