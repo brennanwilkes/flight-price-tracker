@@ -1,7 +1,36 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-04T10:05:52Z",
+ "lastSuccess": "2026-12-04T11:05:56Z",
  "runs": [
+  {
+   "at": "2026-12-04T11:05:56Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 119,
+   "failed": 3,
+   "cells": 6344,
+   "priced": 5100,
+   "changes": 2514,
+   "errors": [
+    "SHA-YYJ-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "HNL-MNL-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "SYX-HAN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "controlTries": 2,
+   "network": {
+    "checked": 100,
+    "kept": 81,
+    "failed": 0,
+    "routes": 1288
+   },
+   "due": 1276,
+   "pages": 6,
+   "pauses": 4,
+   "skipped": 1154,
+   "secondOk": 31,
+   "seconds": 1369,
+   "success": true
+  },
   {
    "at": "2026-12-04T10:05:52Z",
    "egress": "vpn",
@@ -665,48 +694,6 @@
    "skipped": 264,
    "secondOk": 20,
    "seconds": 1553,
-   "success": true
-  },
-  {
-   "at": "2026-12-03T11:06:37Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 128,
-   "failed": 17,
-   "cells": 5985,
-   "priced": 5921,
-   "changes": 2177,
-   "errors": [
-    "SHA-YVR-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "CAN-YVR-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-DPS-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "TPE-YVR-J-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-DPS-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Denpasar DPS Filters All",
-    "YVR-TPE-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Taipei City TPE Filters A",
-    "YVR-CEB-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Cebu City CEB Filters Al",
-    "YVR-CEB-Y-OW: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "YVR-TPE-Y 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "OSA-YVR-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Osaka KIX ITM Vancouver YVR Filters All fi",
-    "YVR-HAN-Y 16d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "YVR-MNL-Y 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-MNL-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Manila MNL Filters All fi",
-    "YVR-MNL-Y 16d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "YYJ-DAD-Y 20d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "YVR-HKG-Y 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Hong Kong HKG Filters All",
-    "YVR-TPE-Y 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Taipei City TPE Filters A"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 514,
-   "pages": 6,
-   "pauses": 4,
-   "skipped": 369,
-   "secondOk": 5,
-   "seconds": 1655,
    "success": true
   }
  ]
