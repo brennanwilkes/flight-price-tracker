@@ -344,11 +344,16 @@ jobs:
       # floor with no back-offs and held 0% = Google isn't limiting, the pace is CPU or page time; back-offs
       # by 'canary short' / 'held' = Google's per-IP limit, set --gap-min to the median gap it settled at;
       # 'cpu' / 'slow pages' = the machine, lower --slots-max. The seller-list canary and sessions are unchanged.
+      # --gap-min 1100 (~0.9 pages a second, ~2,400 a run), Dec 4: Google limits an IP by its pages over
+      # about an hour, not its pace in the moment. 212.104.215.74 made ~2,900 pages at 1:05 pm clean, was
+      # rejected after ~1,100 at 2:05 (1.2 a second) and from its first minute at 3:05, even backed off to
+      # 0.35 a second; the other IP stayed clean at 1,800-2,500 a run. Raise it only if the summary shows
+      # no 'errors' back-offs for a day.
       - name: Booking pages
         if: steps.vpn.outputs.vpn_ok == 'true'
         run: |
           echo "$(nproc) CPUs"
-          node scraper/bin/booking-runner.js --data .worktrees/warm --queue .booking-queue.json --extra .booking-extra.json --checked .booking-checked.json --until $(( $(date +%s) + 43 * 60 )) --pages 4 --gap 1000 --session-pages 300 --shard 0/2 --also .booking-extra-2.json &
+          node scraper/bin/booking-runner.js --data .worktrees/warm --queue .booking-queue.json --extra .booking-extra.json --checked .booking-checked.json --until $(( $(date +%s) + 43 * 60 )) --pages 4 --gap 1100 --gap-min 1100 --session-pages 300 --shard 0/2 --also .booking-extra-2.json &
           pid=$!
           # Load 5-9 at a 2 s booking gap, 12-18 at 1.5 s (9:05, 10:05 pm Vancouver, Nov 13): CPU by runner
           # and by Chrome process kind every minute (to cpu.log, every 5th to the log), averaged at the end.
@@ -434,7 +439,7 @@ jobs:
         if: steps.vpn.outputs.vpn_ok == 'true'
         run: |
           echo "$(nproc) CPUs"
-          node scraper/bin/booking-runner.js --data .worktrees/warm --queue .booking-queue.json --extra .booking-extra-2.json --until $(( $(date +%s) + 43 * 60 )) --pages 4 --gap 1000 --session-pages 300 --shard 1/2 --also .booking-extra.json
+          node scraper/bin/booking-runner.js --data .worktrees/warm --queue .booking-queue.json --extra .booking-extra-2.json --until $(( $(date +%s) + 43 * 60 )) --pages 4 --gap 1100 --gap-min 1100 --session-pages 300 --shard 1/2 --also .booking-extra.json
 
       - name: Save this runner's prices
         if: always() && hashFiles('.booking-extra-2.json') != ''
