@@ -185,7 +185,25 @@ if [[ $step == all || $step == build ]]; then
 # BUILD_DEADLINE (epoch seconds, CI): when the build must be done. The search cache: flight checks
 # reused across builds (CI restores and saves it with actions/cache).
 set +e
-node scraper/bin/build-trips.js --data "$DATA_DIR" ${BUILD_DEADLINE:+--deadline "$BUILD_DEADLINE"} --search-cache "$REPO_ROOT/.search-cache.json.gz" --search-extra "$REPO_ROOT/.search-extra.json.gz" --runner-queue "$REPO_ROOT/.search-queue-runner.json" --search-queue "$REPO_ROOT/.search-queue.json" --booking-cache "$REPO_ROOT/.booking-cache.json" --booking-queue "$REPO_ROOT/.booking-queue.json" --booking-extra "$REPO_ROOT/.booking-extra.json,$REPO_ROOT/.booking-extra-2.json" --booking-checked "$REPO_ROOT/.booking-checked.json" --booking-ties "$REPO_ROOT/.booking-ties.json" || rc=1
+# A memory cap under the machine's (BUILD_MEM_MAX, CI): a build that outgrows the runner dies as an
+# OOM kill of its own cgroup (exit 137, logged below) instead of starving the runner agent, which
+# then "lost communication" (Dec 3-4, four sweeps, logs lost). Probed first: no systemd, no cap.
+cap=()
+if [[ -n "${BUILD_MEM_MAX:-}" ]]; then
+	if sudo -n systemd-run --scope --quiet --collect -p "MemoryMax=$BUILD_MEM_MAX" -p MemorySwapMax=0 true >/dev/null 2>&1; then
+		cap=(sudo -n --preserve-env systemd-run --scope --quiet --collect --uid="$(id -u)" --gid="$(id -g)" -p "MemoryMax=$BUILD_MEM_MAX" -p MemorySwapMax=0 -- env "PATH=$PATH" "HOME=$HOME")
+		echo "build memory cap: $BUILD_MEM_MAX (cgroup scope)"
+	else
+		echo "build memory cap: unavailable here (systemd-run scope failed); building uncapped"
+	fi
+fi
+"${cap[@]}" node scraper/bin/build-trips.js --data "$DATA_DIR" ${BUILD_DEADLINE:+--deadline "$BUILD_DEADLINE"} --search-cache "$REPO_ROOT/.search-cache.json.gz" --search-extra "$REPO_ROOT/.search-extra.json.gz" --runner-queue "$REPO_ROOT/.search-queue-runner.json" --search-queue "$REPO_ROOT/.search-queue.json" --booking-cache "$REPO_ROOT/.booking-cache.json" --booking-queue "$REPO_ROOT/.booking-queue.json" --booking-extra "$REPO_ROOT/.booking-extra.json,$REPO_ROOT/.booking-extra-2.json" --booking-checked "$REPO_ROOT/.booking-checked.json" --booking-ties "$REPO_ROOT/.booking-ties.json"
+brc=$?
+if [[ $brc != 0 ]]; then
+	rc=1
+	echo "build exited $brc$([[ $brc == 137 || $brc == 134 ]] && echo ' (killed: out of memory?)')"
+	[[ $brc == 137 || $brc == 134 || $brc == 143 ]] && { sudo -n dmesg 2>/dev/null | grep -iE 'out of memory|killed process|oom' | tail -5 || true; free -m; }
+fi
 set -e
 # A build that failed may have left derived/ half written: not uploaded.
 if [[ $rc == 0 ]]; then upload_derived; else echo "derived/ upload skipped: the build failed"; fi

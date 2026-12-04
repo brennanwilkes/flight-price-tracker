@@ -706,7 +706,12 @@ async function main() {
   const multi = multiCache(dataDir, Date.parse(generatedAt));
   rankOf = (t) => scoreOf(t) - multiSaving(multi, t, config.origins);
   // Phase timings: where a slow build spends its time, in the CI log as it runs.
-  const lap = (what) => console.log(`${what}: ${Math.round((Date.now() - t0) / 1000)} s in, heap ${Math.round(process.memoryUsage().heapUsed / 2 ** 20)} MB`);
+  const lap = (what) => {
+    const m = process.memoryUsage();
+    console.log(`${what}: ${Math.round((Date.now() - t0) / 1000)} s in, heap ${Math.round(m.heapUsed / 2 ** 20)} MB, RSS ${Math.round(m.rss / 2 ** 20)} MB`);
+    // The phase the job's memory sampler (scripts/memwatch.sh) puts beside its samples.
+    if (process.env.PHASE_FILE) try { fs.writeFileSync(process.env.PHASE_FILE, `after-${what.replace(/\s+/g, '-')}`); } catch {}
+  };
   const details0 = !process.argv.includes('--no-details');
   const searches = loadSearches(arg('search-cache'), Date.parse(generatedAt), arg('search-extra'));
   // The searches the search runner is making this hour (--runner-queue: the queue it works, the

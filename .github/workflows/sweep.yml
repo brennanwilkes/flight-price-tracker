@@ -34,7 +34,13 @@ jobs:
     env:
       # Trip planning holds every candidate trip (2.7 GB at 26 departure days, growing with each
       # day Google opens); Node's default cap is ~4 GB of the runner's 16.
-      NODE_OPTIONS: --max-old-space-size=11264
+      # Main thread's cap is under BUILD_MEM_MAX so V8 collects before the cgroup kills (workers have
+      # their own, threads.js THREAD_HEAP_MB).
+      NODE_OPTIONS: --max-old-space-size=9216
+      # The build runs in a cgroup scope with this ceiling, under the runner's 16 GB, so an overrun is a
+      # logged OOM kill of the build, not a runner that stops answering (run_sweep.sh build).
+      BUILD_MEM_MAX: 13G
+      PHASE_FILE: ${{ github.workspace }}/.phase
       # Real Chrome (the runner image has it), not Playwright's bundled Chromium: only a real Chrome
       # that doesn't say it's automated is shown every seller's price (2026-11-11: Trip.com $2,785
       # vs $4,612 on the same booking page; browser.js openBrowser, gflights/booking.js).
@@ -144,6 +150,14 @@ jobs:
       - name: Network probe
         run: nohup scripts/netprobe.sh run netprobe.log > /dev/null 2>&1 &
 
+      # Memory every 15 s to memwatch.log, a line a minute to this log (it survives a runner that dies);
+      # summary after the build.
+      - name: Memory probe
+        run: |
+          echo scrape > "$PHASE_FILE"
+          nohup scripts/memwatch.sh run memwatch.log > /dev/null 2>&1 &
+          sleep 1; head -1 memwatch.log
+
       - name: Scrape
         env:
           EGRESS: ${{ steps.vpn.outputs.vpn_ok == 'true' && 'vpn' || 'direct' }}
@@ -170,7 +184,16 @@ jobs:
         if: ${{ !cancelled() && steps.vpn.outcome != 'skipped' }}
         env:
           GH_TOKEN: ${{ github.token }}  # uploads derived/ to the release, then dispatches Pages
-        run: scripts/run_sweep.sh build 2>&1 | tee -a sweep.log
+        run: |
+          echo build-start > "$PHASE_FILE"
+          scripts/run_sweep.sh build 2>&1 | tee -a sweep.log
+          exit "${PIPESTATUS[0]}"
+
+      - name: Memory summary
+        if: always()
+        run: |
+          touch memwatch.log.stop
+          scripts/memwatch.sh summary memwatch.log | tee -a sweep.log
 
       - name: Alerts
         if: ${{ !cancelled() && steps.vpn.outcome != 'skipped' }}
