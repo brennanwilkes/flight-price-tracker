@@ -29,6 +29,10 @@ const DEFAULTS = {
   // search pages, mostly Google's reply wait, vary 3-18 s, and one quick window pinned the search
   // runner at the 3 s ceiling all run, Dec 4 1:05 pm), and only in windows of `slowPages` or more.
   basePages: 400, slowPages: 10,
+  // The error rate over the last `ratePages` pages (judged from `rateMin`), not one 15 s window's: at
+  // ~0.5 search pages a second a window held ~7 pages, and 2 rejected searches read as 28% (13 back-offs
+  // a run, Dec 4 2:05 pm, the runner below its old fixed pace).
+  ratePages: 40, rateMin: 20,
 };
 
 class Pacer {
@@ -40,7 +44,7 @@ class Pacer {
     this.slots = this.o.slots;
     this.maxSlots = Math.max(this.o.maxSlots, this.o.slots);
     this.active = 0; this.waiters = []; this.next = 0;
-    this.lastTick = now(); this.lastBackoff = -Infinity; this.cooldown = 0; this.base = null; this.recent = [];
+    this.lastTick = now(); this.lastBackoff = -Infinity; this.cooldown = 0; this.base = null; this.recent = []; this.outcomes = [];
     this.win = this._fresh(); this.min = { ...this._fresh(), at: now() };
     this.stat = { gaps: [], floorMs: 0, ms: 0, slotMs: 0, backoffs: {}, speedUps: 0, slotAdds: 0, maxSlotsSeen: this.slots, pages: 0, errors: 0, rejects: 0 };
   }
@@ -63,6 +67,7 @@ class Pacer {
 
   /** A page's outcome: ok, its wall ms, rejected replies it met, soft (listed nothing that listed before). */
   record({ ok = true, ms = 0, rejected = 0, soft = false } = {}) {
+    this.outcomes.push(ok ? 0 : 1); if (this.outcomes.length > this.o.ratePages) this.outcomes.shift();
     for (const w of [this.win, this.min]) {
       w.pages++; if (!ok) w.errors++; w.ms.push(ms); w.rejects += rejected; w.replies += rejected + (ok ? 1 : 0); if (soft) w.soft++;
     }
@@ -105,14 +110,17 @@ class Pacer {
     const judged = n >= Math.max(o.minPages, o.slowPages);
     const rate = n / (dt / 1000);
     let why = null;
-    if (n >= o.minPages && w.errors / n >= o.errLimit) why = 'errors';
+    const oc = this.outcomes;
+    const errRate = oc.length >= o.rateMin ? oc.reduce((a, b) => a + b, 0) / oc.length : null;
+    // Backs off only on a window with errors of its own (the last 40 still hold the ones backed off for).
+    if (errRate != null && errRate >= o.errLimit && w.errors > 0) why = 'errors';
     else if (w.replies >= 10 && w.rejects / w.replies >= o.rejectLimit) why = 'rejects';
     else if (n >= o.minPages && w.soft / n >= o.softLimit) why = 'empty lists';
     else if (judged && this.base != null && med > o.slowBackoff * this.base) why = 'slow pages';
     else if (cpu > o.hardCpu) why = 'cpu';
     if (why) return this._backoff(why) ? `back off: ${why}` : `signal: ${why}`;
     if (this.cooldown > 0) { this.cooldown--; return 'cooldown'; }
-    const ok = n >= o.minPages && w.errors / n < o.errLimit / 4 && cpu < o.maxCpu && heldMs < 0.1 * dt
+    const ok = n >= o.minPages && (errRate ?? w.errors / n) < o.errLimit / 4 && cpu < o.maxCpu && heldMs < 0.1 * dt
       && (!judged || this.base == null || med <= o.slowHold * this.base) && (w.replies < 10 || w.rejects / w.replies < o.rejectLimit / 2);
     if (!ok) return 'hold';
     // Rate under 80% of 1/gap: the slots, not the gap, hold it down.

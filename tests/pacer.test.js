@@ -35,8 +35,8 @@ test('errors back off multiplicatively with a cooldown', () => {
   const { p, step, feed } = rig();
   step(); step(); // 846
   const before = p.gap;
-  for (let i = 0; i < 6; i++) p.record({ ok: false, ms: 30000 });
-  assert.strictEqual(step({}, 9), 'back off: errors');
+  for (let i = 0; i < 12; i++) p.record({ ok: false, ms: 30000 });
+  assert.strictEqual(step({}, 9), 'back off: errors'); // 12 of the last 40
   assert.strictEqual(p.gap, Math.round(before * 1.5));
   const g = p.gap;
   for (let i = 0; i < 4; i++) assert.strictEqual(step(), 'cooldown');
@@ -77,6 +77,14 @@ test('page time well above its best holds, then backs off', () => {
   assert.strictEqual(step({}, 15, 3600), 'hold'); // 1.5x
   assert.strictEqual(step({}, 15, 5200), 'back off: slow pages'); // 2.17x
   assert.ok(p.gap > 920);
+});
+
+test('a few errors in a small window are judged over the last 40 pages (search, Dec 4)', () => {
+  const { p, step } = rig();
+  for (let i = 0; i < 4; i++) step({}, 10);
+  for (let i = 0; i < 2; i++) p.record({ ok: false, ms: 9000 }); // 2 of a 7-page window: 28%
+  assert.ok(!/errors/.test(step({}, 5)));
+  assert.strictEqual(p.stat.backoffs.errors, undefined);
 });
 
 test('one quick window does not make normal pages "slow" (search pages, Dec 4)', () => {

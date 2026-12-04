@@ -40,6 +40,11 @@ jobs:
       # The build runs in a cgroup scope with this ceiling, under the runner's 16 GB, so an overrun is a
       # logged OOM kill of the build, not a runner that stops answering (run_sweep.sh build).
       BUILD_MEM_MAX: 13G
+      # The checks beside the scrape share the machine with the scrape's Chrome: their own scope (with
+      # any Chrome they start) and a heap under it (run_sweep.sh warm). Planning peaked at RSS 3.95 GB
+      # after the Dec 4 cuts; killed here, only the checks are lost, not the runner and the hour.
+      WARM_MEM_MAX: 8G
+      WARM_HEAP_MB: 5632
       PHASE_FILE: ${{ github.workspace }}/.phase
       # Real Chrome (the runner image has it), not Playwright's bundled Chromium: only a real Chrome
       # that doesn't say it's automated is shown every seller's price (2026-11-11: Trip.com $2,785

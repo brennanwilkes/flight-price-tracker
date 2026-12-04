@@ -111,9 +111,28 @@ if [[ "${1:-}" == snapshot ]]; then
 	echo "data snapshot: $((SECONDS - t)) s"
 	exit 0
 fi
+# mem_cap LIMIT DIR WHAT: sets `cap` to a cgroup scope of LIMIT for a node run as this user, so an
+# overrun is an OOM kill of that run alone instead of a starved runner ("lost communication", Dec 3-4).
+# Probed with the very command it prefixes (user, environment, node on PATH, DIR writable): a cap that
+# can't run it leaves `cap` empty (uncapped) rather than cost the run.
+mem_cap() {
+	cap=()
+	[[ -n "$1" ]] || return 0
+	cap=(sudo -n --preserve-env systemd-run --scope --quiet --collect --uid="$(id -u)" --gid="$(id -g)" -p "MemoryMax=$1" -p MemorySwapMax=0 -- env "PATH=$PATH" "HOME=$HOME")
+	if [[ "$("${cap[@]}" bash -c 'touch "$1/.cap-probe" && rm "$1/.cap-probe" && node -e "process.stdout.write(String(process.getuid()))"' _ "$2" 2>/dev/null)" == "$(id -u)" ]]; then
+		echo "$3 memory cap: $1 (cgroup scope)"
+	else
+		cap=()
+		echo "$3 memory cap: unavailable here (the scope couldn't run it); uncapped"
+	fi
+}
 if [[ "${1:-}" == warm ]]; then
 	[[ -d "$WARM_DIR/routes" ]] || { echo "no data snapshot: no checks beside the scrape"; exit 0; }
-	exec node scraper/bin/build-trips.js --data "$WARM_DIR" --warm "$WARM_UNTIL" --search-cache "$REPO_ROOT/.search-cache.json.gz" --search-extra "$REPO_ROOT/.search-extra.json.gz" --runner-queue "$REPO_ROOT/.search-queue-runner.json" --booking-cache "$REPO_ROOT/.booking-cache.json" --booking-queue "$REPO_ROOT/.booking-queue.json" --booking-extra "$REPO_ROOT/.booking-extra.json,$REPO_ROOT/.booking-extra-2.json" --booking-checked "$REPO_ROOT/.booking-checked.json" --booking-ties "$REPO_ROOT/.booking-ties.json"
+	# Beside the scrape's Chrome (peak 7.9 GB, Dec 4 2:05 pm; MemAvailable fell to 2.1 GB of 16 here):
+	# its own cap (WARM_MEM_MAX) and a V8 heap under it, so it collects before the cgroup kills it.
+	mem_cap "${WARM_MEM_MAX:-}" "$WARM_DIR" "checks beside the scrape"
+	[[ ${#cap[@]} -gt 0 && -n "${WARM_HEAP_MB:-}" ]] && export NODE_OPTIONS="--max-old-space-size=$WARM_HEAP_MB"
+	exec "${cap[@]}" node scraper/bin/build-trips.js --data "$WARM_DIR" --warm "$WARM_UNTIL" --search-cache "$REPO_ROOT/.search-cache.json.gz" --search-extra "$REPO_ROOT/.search-extra.json.gz" --runner-queue "$REPO_ROOT/.search-queue-runner.json" --booking-cache "$REPO_ROOT/.booking-cache.json" --booking-queue "$REPO_ROOT/.booking-queue.json" --booking-extra "$REPO_ROOT/.booking-extra.json,$REPO_ROOT/.booking-extra-2.json" --booking-checked "$REPO_ROOT/.booking-checked.json" --booking-ties "$REPO_ROOT/.booking-ties.json"
 fi
 
 git worktree prune
@@ -188,18 +207,7 @@ set +e
 # A memory cap under the machine's (BUILD_MEM_MAX, CI): a build that outgrows the runner dies as an
 # OOM kill of its own cgroup (exit 137, logged below) instead of starving the runner agent, which
 # then "lost communication" (Dec 3-4, four sweeps, logs lost). Probed first: no systemd, no cap.
-cap=()
-if [[ -n "${BUILD_MEM_MAX:-}" ]]; then
-	cap=(sudo -n --preserve-env systemd-run --scope --quiet --collect --uid="$(id -u)" --gid="$(id -g)" -p "MemoryMax=$BUILD_MEM_MAX" -p MemorySwapMax=0 -- env "PATH=$PATH" "HOME=$HOME")
-	# Probed with the very command the build gets (user, environment, node on PATH, the data dir
-	# writable as this user): a cap that can't run the build must not cost the hour's build.
-	if [[ "$("${cap[@]}" bash -c 'touch "$1/.cap-probe" && rm "$1/.cap-probe" && node -e "process.stdout.write(String(process.getuid()))"' _ "$DATA_DIR" 2>/dev/null)" == "$(id -u)" ]]; then
-		echo "build memory cap: $BUILD_MEM_MAX (cgroup scope)"
-	else
-		cap=()
-		echo "build memory cap: unavailable here (the scope couldn't run the build); building uncapped"
-	fi
-fi
+mem_cap "${BUILD_MEM_MAX:-}" "$DATA_DIR" build
 "${cap[@]}" node scraper/bin/build-trips.js --data "$DATA_DIR" ${BUILD_DEADLINE:+--deadline "$BUILD_DEADLINE"} --search-cache "$REPO_ROOT/.search-cache.json.gz" --search-extra "$REPO_ROOT/.search-extra.json.gz" --runner-queue "$REPO_ROOT/.search-queue-runner.json" --search-queue "$REPO_ROOT/.search-queue.json" --booking-cache "$REPO_ROOT/.booking-cache.json" --booking-queue "$REPO_ROOT/.booking-queue.json" --booking-extra "$REPO_ROOT/.booking-extra.json,$REPO_ROOT/.booking-extra-2.json" --booking-checked "$REPO_ROOT/.booking-checked.json" --booking-ties "$REPO_ROOT/.booking-ties.json"
 brc=$?
 if [[ $brc != 0 ]]; then
