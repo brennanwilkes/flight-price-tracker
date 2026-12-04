@@ -417,12 +417,12 @@ function isSafe(d0, hops, backDate) {
  * leg broken up at a Pacific stop; a round trip to the stop flies its way back last).
  */
 function ticketsOf(first, hops, last) {
-  first = [first].flat();
-  last = [last ?? []].flat();
+  if (!Array.isArray(first)) first = [first];
+  if (!Array.isArray(last)) last = last == null ? [] : [last];
   const { tickets, layouts } = hopTickets(hops);
   // The flying order and stay depend only on the plan and how many long tickets surround it: built
   // once, shared by every trip on this plan (none of them changes it; cells copy what they change).
-  const shape = `${first.length}|${last.length}|${first[0].kind}`;
+  const shape = (first.length * 16 + last.length) * 2 + (first[0].kind === 'rt' ? 1 : 0); // the kind: 'rt' or 'ow' only
   if (!layouts.has(shape)) {
     const order = first.map((_, i) => [i, 'out']);
     const open = [];
@@ -472,24 +472,39 @@ function hopTickets(hops) {
  * nights or not).
  */
 function staysOf(trip, homes) {
-  const at = (iso) => dayOf(iso).n;
-  const flights = trip.order.map(([i, dir]) => {
-    const t = trip.tickets[i];
-    const f = dir === 'back' ? { from: t.to, to: t.from, date: t.ret } : dir.startsWith('leg') ? t.legs[Number(dir.slice(3))] : t;
-    return { from: f.from, to: f.to, leave: at(f.date), land: at(f.date) + landsAfter(f.from, f.to, homes) };
-  });
+  // One pass, no object per flight (a trip is built and mostly refused: this ran per offer).
   const stays = [];
   const nights = {};
-  for (let k = 1; k < flights.length; k++) {
-    const n = flights[k].leave - flights[k - 1].land;
-    if (n < 1) continue;
-    for (const c of [flights[k - 1].to, flights[k].from]) if (!stays.includes(c)) stays.push(c);
-    if (flights[k - 1].to === flights[k].from) nights[flights[k].from] = (nights[flights[k].from] ?? 0) + n;
+  let pacific = null; // the Pacific stops flown to, after the stays
+  let x = null, y = null, firstTo, prevTo, prevLand, lastFrom;
+  const order = trip.order;
+  for (let k = 0; k < order.length; k++) {
+    const i = order[k][0], dir = order[k][1];
+    const t = trip.tickets[i];
+    let from, to, date;
+    if (dir === 'back') { from = t.to; to = t.from; date = t.ret; } else {
+      const f = dir.startsWith('leg') ? t.legs[Number(dir.slice(3))] : t;
+      from = f.from; to = f.to; date = f.date;
+    }
+    const leave = dayOf(date).n;
+    if (k) {
+      const n = leave - prevLand;
+      if (n >= 1) {
+        if (!stays.includes(prevTo)) stays.push(prevTo);
+        if (!stays.includes(from)) stays.push(from);
+        if (prevTo === from) nights[from] = (nights[from] ?? 0) + n;
+      }
+    } else firstTo = to;
+    if (isPacific(to)) (pacific ??= []).push(to);
+    else if (x === null && !homes.includes(to)) x = to;
+    if (!isPacific(from) && !homes.includes(from)) y = from;
+    prevTo = to;
+    prevLand = leave + landsAfter(from, to, homes);
+    lastFrom = from;
   }
   // A Pacific stop counts even for a connection: the trip's point is breaking up the long haul.
-  for (const f of flights) if (isPacific(f.to) && !stays.includes(f.to)) stays.push(f.to);
-  const asia = flights.filter((f) => !isPacific(f.to) && !homes.includes(f.to));
-  return { stays, nights, x: asia[0]?.to ?? flights[0].to, y: flights.filter((f) => !isPacific(f.from) && !homes.includes(f.from)).at(-1)?.from ?? flights.at(-1).from };
+  if (pacific) for (const c of pacific) if (!stays.includes(c)) stays.push(c);
+  return { stays, nights, x: x ?? firstTo, y: y ?? lastFrom };
 }
 
 /**
@@ -561,33 +576,48 @@ function planParts(fares, { need, homes, cities }) {
   const safe = new Map(); // key → cheapest safe trip
   const dateSets = new Map();
   // Kept per cell (via ''), and again per cell and city the trip stays in (the via filter).
-  const offer = (trip) => {
-    const st = staysOf(trip, fares.homes);
-    // Strings every trip repeats (a month, dates, a row's cities) shared too.
+  // Most offers are refused by every list they could join (a full cell holds a better trip): the
+  // strings every trip repeats (a month, dates, a row's cities) are shared only once one is kept.
+  const worst = new Map(); // key → the score of a full list's last trip (no scoreOf per refusal)
+  let shared = false; // this offer's strings shared already
+  const share = (trip) => {
     const str = (v) => interned(`s${v}`, () => v);
-    trip.set = str(setOf(st));
+    trip.set = str(trip.set);
     trip.month = str(trip.month);
     trip.depart = str(trip.depart);
     trip.ret = str(trip.ret);
-    for (const via of need.length || stopNeed.length ? [''] : ['', ...st.stays]) keep(trip, via);
+    shared = true;
+  };
+  const offer = (trip) => {
+    const st = staysOf(trip, fares.homes);
+    trip.set = setOf(st);
+    shared = false;
     const route = `${trip.home}|${trip.cls}|${trip.in}|${trip.out}|${trip.set}`;
+    const score = scoreOf(trip, false);
+    keep(trip, '', route, score);
+    if (!(need.length || stopNeed.length)) for (const via of st.stays) keep(trip, via, route, score);
     if (!dateSets.has(route)) dateSets.set(route, new Map());
     const months = dateSets.get(route);
     if (!months.has(trip.month)) months.set(trip.month, new Map());
     const sets = months.get(trip.month), set = setKey(trip);
     if (!(sets.get(set) <= trip.total)) sets.set(set, trip.total);
   };
-  const keep = (trip, via) => {
+  const keep = (trip, via, route, score) => {
     // The dashboard's per band too (the length filter); a via list's is one per month.
-    const key = `${trip.home}|${trip.cls}|${trip.in}|${trip.out}|${trip.set}|${trip.month}|${via ? '' : bandOf(trip.days)}|${via}`;
-    const list = top.get(key) ?? [];
-    if (list.length <= FALLBACKS || scoreOf(list.at(-1), false) > scoreOf(trip, false)) {
-      const at = list.findIndex((t) => scoreOf(t, false) > scoreOf(trip, false));
+    const key = `${route}|${trip.month}|${via ? '' : bandOf(trip.days)}|${via}`;
+    let list = top.get(key);
+    if (!list || list.length <= FALLBACKS || worst.get(key) > score) {
+      if (!shared) share(trip);
+      if (!list) top.set(key, list = []);
+      const at = list.findIndex((t) => scoreOf(t, false) > score);
       list.splice(at < 0 ? list.length : at, 0, trip);
       if (list.length > FALLBACKS + 1) list.pop();
-      top.set(key, list);
+      if (list.length > FALLBACKS) worst.set(key, scoreOf(list.at(-1), false));
     }
-    if (trip.safe && !(scoreOf(safe.get(key)) <= scoreOf(trip))) safe.set(key, trip);
+    if (trip.safe && !(scoreOf(safe.get(key)) <= scoreOf(trip))) {
+      if (!shared) share(trip);
+      safe.set(key, trip);
+    }
   };
 
   // Pacific stops (cities.js): x reached from one, and the way home through one, per class.
