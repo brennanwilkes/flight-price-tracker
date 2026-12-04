@@ -1,7 +1,39 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-04T22:06:34Z",
+ "lastSuccess": "2026-12-04T23:06:21Z",
  "runs": [
+  {
+   "at": "2026-12-04T23:06:21Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 160,
+   "failed": 0,
+   "cells": 7253,
+   "priced": 7211,
+   "changes": 3198,
+   "errors": [],
+   "network": {
+    "checked": 100,
+    "kept": 63,
+    "failed": 1,
+    "routes": 1276
+   },
+   "due": 863,
+   "pages": 6,
+   "tries": 207,
+   "blocks": {
+    "graph": 47,
+    "page": 0,
+    "firstAfterS": 150,
+    "firstAfterTries": 13
+   },
+   "pauses": 7,
+   "pausedMs": 840000,
+   "skipped": 703,
+   "secondOk": 47,
+   "seconds": 1344,
+   "success": true
+  },
   {
    "at": "2026-12-04T22:06:34Z",
    "egress": "vpn",
@@ -735,33 +767,6 @@
    "skipped": 527,
    "secondOk": 15,
    "seconds": 1377,
-   "success": true
-  },
-  {
-   "at": "2026-12-03T23:06:42Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 425,
-   "failed": 3,
-   "cells": 19434,
-   "priced": 19099,
-   "changes": 8024,
-   "errors": [
-    "HKT-HAN-Y 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "HAN-HKT-Y 4d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-DAD-J 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All "
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 1125,
-   "pages": 6,
-   "skipped": 697,
-   "secondOk": 2,
-   "seconds": 1353,
    "success": true
   }
  ]
