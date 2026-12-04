@@ -1,7 +1,31 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-04T02:05:58Z",
+ "lastSuccess": "2026-12-04T03:06:27Z",
  "runs": [
+  {
+   "at": "2026-12-04T03:06:27Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 198,
+   "failed": 0,
+   "cells": 9877,
+   "priced": 9741,
+   "changes": 7360,
+   "errors": [],
+   "controlTries": 4,
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 960,
+   "pages": 6,
+   "skipped": 762,
+   "secondOk": 8,
+   "seconds": 1285,
+   "success": true
+  },
   {
    "at": "2026-12-04T02:05:58Z",
    "egress": "vpn",
@@ -627,31 +651,6 @@
    "skipped": 55,
    "secondOk": 1,
    "seconds": 1253,
-   "success": true
-  },
-  {
-   "at": "2026-12-03T03:06:38Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 302,
-   "failed": 1,
-   "cells": 13650,
-   "priced": 13449,
-   "changes": 3379,
-   "errors": [
-    "YVR-TYO-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 464,
-   "pages": 6,
-   "skipped": 161,
-   "secondOk": 35,
-   "seconds": 1365,
    "success": true
   }
  ]
