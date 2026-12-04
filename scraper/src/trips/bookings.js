@@ -218,7 +218,8 @@ async function bookingPass(itins, sellers, map, { until, pages = 4, inCabin, gat
       if (gate) await gate();
       if (Date.now() >= until) break;
       if (pacer) await pacer.start(); else await pace();
-      const t = itins[i++];
+      // A slot waited for may come after the pass's end.
+      const t = Date.now() < until ? itins[i++] : null;
       if (!t) { pacer?.release(); break; }
       let got = null;
       try { for (let n = 0; n < 2 && !got && Date.now() < until; n++) got = await sellers(t).catch(() => null); } finally { pacer?.release(); }

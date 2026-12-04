@@ -112,6 +112,8 @@ const pct = (a, q) => (a.length ? `${(a.toSorted((x, y) => x - y)[Math.floor(q *
       await pacer.start();
       const tr = Date.now();
       slot.gap += tr - tw;
+      // A slot waited for may come too near the deadline: the search stays for the next build's queue.
+      if (Date.now() + PAGE_MS / 2 >= until) { pacer.release(); break; }
       if (renewing) await renewing;
       slot.renew += Date.now() - tr;
       if (++sessionPages >= sessionMax) {
