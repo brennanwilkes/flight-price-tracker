@@ -1,7 +1,46 @@
 {
- "consecutiveFailures": 0,
+ "consecutiveFailures": 1,
  "lastSuccess": "2026-12-04T06:05:51Z",
  "runs": [
+  {
+   "at": "2026-12-04T07:05:55Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 30,
+   "failed": 13,
+   "cells": 1721,
+   "priced": 1618,
+   "changes": 556,
+   "errors": [
+    "YVR-TYO-Y 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "DPS-KUL-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "CXR-TPE-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "DPS-LGK-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "DLI-KUL-Y-OW: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
+    "DLI-DPS-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "DPS-MFM-Y-OW: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
+    "DPS-TPE-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "FUK-BJS-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "DPS-PEN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "FUK-BKK-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "FUK-CAN-Y-OW: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
+    "DPS-MPH-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Denpasar DPS Caticlan MPH · Kalibo KLO Fil"
+   ],
+   "controlTries": 2,
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 1093,
+   "pages": 6,
+   "pauses": 8,
+   "skipped": 1050,
+   "secondOk": 7,
+   "seconds": 1634,
+   "success": false
+  },
   {
    "at": "2026-12-04T06:05:51Z",
    "egress": "vpn",
@@ -646,33 +685,6 @@
    "skipped": 184,
    "secondOk": 23,
    "seconds": 1420,
-   "success": true
-  },
-  {
-   "at": "2026-12-03T07:09:15Z",
-   "egress": "direct",
-   "control": 7,
-   "ok": 247,
-   "failed": 1,
-   "cells": 11830,
-   "priced": 11680,
-   "changes": 3735,
-   "errors": [
-    "YVR-BKK-J 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "controlTries": 2,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 611,
-   "pages": 6,
-   "pauses": 1,
-   "skipped": 363,
-   "secondOk": 22,
-   "seconds": 1397,
    "success": true
   }
  ]
