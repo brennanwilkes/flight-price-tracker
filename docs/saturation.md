@@ -582,3 +582,61 @@ least-squares trends and capacity against demand. The estimates below come from 
 - Hidden board cells: 1,526, −16 a run → ~8 pm Nov 18.
 - Booking pages ~1,590 a run: the board takes ~610 (steady state ~350 at 12 h, so ~260 a run
   are due early on price moves), unchecked dates ~290, filters ~690 (steady state 575-1,150).
+
+## 2026-12-04: the sweep job's memory (four runners lost at ~50-55 min since Dec 3)
+
+The runner agent starved: "The hosted runner lost communication with the server", logs lost, no
+memory numbers anywhere. Shipped:
+
+- `scripts/memwatch.sh` (job step "Memory probe"): every 15 s MemAvailable, swap, the three biggest
+  processes by RSS and Chrome summed, and the build's phase (`.phase`, written by build-trips' `lap()`);
+  one line a minute to the log (`  mem: ...`) so a dead runner still leaves it; summary line
+  (`memory: ... min MemAvailable ... at ... (phase ...)`, peak RSS by process) after the build.
+- `lap()` prints RSS beside heap; `planning threads: ... peaks after a city` prints each worker's heap
+  used/total/external.
+- The build runs in `systemd-run --scope -p MemoryMax=13G -p MemorySwapMax=0` (`BUILD_MEM_MAX` in
+  sweep.yml, `run_sweep.sh build`): an overrun is an OOM kill of the build alone (exit 137, logged, dmesg
+  tail), not a lost runner. NOT verified on a GitHub runner (this machine has cgroup v1, kernel 5.4):
+  it is probed first with `sudo -n systemd-run --scope ... true` and the build runs uncapped, logged
+  `build memory cap: unavailable`, if that fails. First job: read that line. Main heap 11264 -> 9216 MB.
+
+Measured locally (real data: data branch + release derived-latest, 59 departure days, 4 threads,
+`planCities` via `buildTripsThreaded`, same input, output hash identical before/after:
+sha256 e51e0017...f74b1, 716,463 trips):
+
+| | before | after |
+|---|---|---|
+| main heap after planning | 1,926 MB | 1,388-1,555 MB |
+| peak process RSS | 7,876 MB | 6,240 MB |
+| worker heap used after a city | 1,645 MB | 369 MB |
+| planning wall time | 694 s | 499 s (the first run shared the machine with other work; 460-580 s in between) |
+
+What did it: (1) a part arrives by structured clone, which gave every month/date/city string its own
+copy (716k trips x ~20): interned again on arrival (`internStrings`, threads.js), -27% main heap;
+(2) `finishTrips` joined parts by copying every entry through `flatMap` and a new Map, now moves them;
+(3) planning threads collect garbage every 8 (city, day) plans (V8 let each grow to 1.6 GB of
+mostly dead DP tables); (4) before re-planning after a details round the previous `trips`/rows are
+released (a second full set was alive during the second planning; not measured here, no browser).
+Worker heap limits (512 / 1,024 / 1,536 MB) did not change the peak: V8 grows past them.
+
+Where the CPU goes (cpu profile, HKG alone, 47 s): `hopPlans` DP and its `put`/`land`/`keyOf`/`openOf`
+~45%, GC 19%, `keep`/`offer`/`staysOf` ~7%.
+
+182 days, projected from the per-day rates (+3.1x trips; heap and time linear in departure days):
+- trips in the main heap 1.4-1.5 GB -> ~4.5 GB (was ~5.9 GB); the sweep's other ~2.8 GB (search
+  cache, rows, queues; Dec 4 total 5.1 GB at 860k trips) is not measured here and may grow too: expect
+  7-8 GB main, under the 9.2 GB V8 cap and the 13 GB scope, with workers ~3 GB: ~10-11 GB peak RSS.
+  Tight; the memory probe's numbers decide.
+- planning time: ~500 s x 3.1 = ~26 min a pass, and a second pass after the details round: DOES NOT FIT
+  the ~23 min between the scrape (26 min) and BUILD_DEADLINE (49 min). Not fixed.
+
+Left, in order (none started; each needs the same-input hash check above):
+1. Plan time: the DP (`hopPlans`, per city and departure day) re-explores the Asia network for every
+   day with dates shifted by one. Cache its plans between runs keyed by a hash of the fares in its
+   window (d0..d0+21) and re-plan only (city, day) pairs whose hop fares moved; and in the details
+   rounds re-plan only the days a moved fare can reach (a hop fare on date D reaches d0 in [D-21, D-1]
+   of every city; a long-leg fare only the trips of its own day).
+2. Allocation in the DP: a state, a `prev` and a hop object are built per move before `put` refuses
+   most of them; build them after the dominance check (GC is 19% of planning).
+3. Trip rows: tickets as indexes into a shared table, `fallbacks` lists as typed arrays.
+4. If 1 is too big a change: plan on two jobs (cities split) and merge, 4 more vCPUs.

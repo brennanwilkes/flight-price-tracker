@@ -828,6 +828,8 @@ async function main() {
         searches.lands = landings(done); // this round's searches too
         fares = loadFares(dataDir, config, load());
         searches.cache.changed = fares.changed;
+        // The last round's trips and rows out first: planning holds a whole second set otherwise.
+        trips = null; byHome = null; vias = null;
         trips = await buildTripsThreaded(fares, load());
         ({ vias, byHome } = viewsOf(trips));
         lap('planned again');

@@ -580,6 +580,7 @@ function planParts(fares, { need, homes, cities }) {
     return price == null ? null : { date, price };
   };
 
+  let planned = 0;
   for (const d0 of bases) {
     for (const x of cities) {
       // Only cities a long leg flies to that day.
@@ -587,6 +588,9 @@ function planParts(fares, { need, homes, cities }) {
         && !pacific.some((p) => ['J', 'Y'].some((c) => onFrom(p, x, c, d0)))) continue;
       // The cheapest plans and the preferred ones: every row keeps the cheapest it has, and a
       // preferred plan at about the same price can beat it (scoreOf).
+      // A planning thread collects now and then (threads-worker.js sets this): the DP's tables are
+      // garbage after each (city, day), and left to V8 each thread grew to 1.6 GB (RSS ~7 GB on 4).
+      if ((++planned & 7) === 0) globalThis.collectGarbage?.();
       const [cheap, pref] = [false, true].map((prefs) => hopPlans(x, d0, fares, need, prefs));
       const plans = new Map(); // "y|t" → the plans, each once (asked again per home and class)
       const plan = (y, t) => {
@@ -703,15 +707,24 @@ function planParts(fares, { need, homes, cities }) {
 
 /** The trips from planCities' parts (one, or several for disjoint cities, in order). */
 function finishTrips(...parts) {
-  const [top, safe, dateSets] = parts.length === 1 ? [parts[0].top, parts[0].safe, parts[0].dateSets]
-    : ['top', 'safe', 'dateSets'].map((k) => new Map(parts.flatMap((p) => [...p[k]])));
+  // Joined by moving the entries (a part's maps are emptied as they go: no copy of every entry
+  // beside the parts, which at 800k+ trips was a few GB at the peak).
+  const join = (k) => {
+    if (parts.length === 1) return parts[0][k];
+    const all = new Map();
+    for (const p of parts) { for (const [key, v] of p[k]) all.set(key, v); p[k].clear(); }
+    return all;
+  };
+  const [top, safe, dateSets] = ['top', 'safe', 'dateSets'].map(join);
   // A trip can head several lists (its cell's and its cities'), so each entry is its own copy.
-  const trips = [...top].map(([key, list]) => {
+  const trips = [];
+  for (const [key, list] of top) {
     const [first, ...rest] = list.toSorted((a, b) => scoreOf(a) - scoreOf(b)); // REENTRY now counted
     const s = safe.get(key);
     const via = key.slice(key.lastIndexOf('|') + 1);
-    return { ...first, via, fallbacks: s && !rest.includes(s) && s !== first ? [...rest, s] : rest };
-  }).sort((a, b) => scoreOf(a) - scoreOf(b));
+    trips.push({ ...first, via, fallbacks: s && !rest.includes(s) && s !== first ? [...rest, s] : rest });
+  }
+  trips.sort((a, b) => scoreOf(a) - scoreOf(b));
   for (const t of trips) t.alts = t.via ? 0 : similarCount(dateSets, t, t.month);
   trips.dateSets = dateSets;
   return trips;
