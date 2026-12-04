@@ -1,7 +1,41 @@
 {
- "consecutiveFailures": 2,
- "lastSuccess": "2026-12-04T06:05:51Z",
+ "consecutiveFailures": 0,
+ "lastSuccess": "2026-12-04T09:06:32Z",
  "runs": [
+  {
+   "at": "2026-12-04T09:06:32Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 101,
+   "failed": 8,
+   "cells": 4261,
+   "priced": 4261,
+   "changes": 232,
+   "errors": [
+    "YVR-HKG-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Vancouver YVR Hong Kong HKG Filters All fi",
+    "TYO-YVR-J-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Business Tokyo NRT HND Vancouver YVR Filters All f",
+    "YVR-TYO-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Tokyo NRT HND Filters All",
+    "YVR-MNL-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Manila MNL Filters All f",
+    "YVR-MNL-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Manila MNL Filters All fi",
+    "SIN-YVR-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-SIN-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Singapore SIN Filters Al",
+    "YVR-SIN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "controlTries": 2,
+   "network": {
+    "checked": 100,
+    "kept": 97,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 1173,
+   "pages": 6,
+   "pauses": 7,
+   "skipped": 1064,
+   "secondOk": 1,
+   "seconds": 1520,
+   "success": true
+  },
   {
    "at": "2026-12-04T08:06:09Z",
    "egress": "vpn",
@@ -668,32 +702,6 @@
    "skipped": 423,
    "secondOk": 1,
    "seconds": 1588,
-   "success": true
-  },
-  {
-   "at": "2026-12-03T09:06:30Z",
-   "egress": "direct",
-   "control": 7,
-   "ok": 105,
-   "failed": 1,
-   "cells": 5045,
-   "priced": 3793,
-   "changes": 2230,
-   "errors": [
-    "YVR-BJS-Y 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 357,
-   "pages": 3,
-   "pauses": 1,
-   "skipped": 251,
-   "secondOk": 14,
-   "seconds": 1417,
    "success": true
   }
  ]
