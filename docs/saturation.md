@@ -714,3 +714,47 @@ Left, in order:
    cell's worst kept score before building.
 4. Plan on two jobs (cities split) and merge, 4 more vCPUs; or run the warm job's plan on the
    build job's finished one when the data is unchanged.
+
+## 2026-12-04 (evening): the warm walk off planning's clock, and planning 231 -> 207 s
+
+Branch `warm-walk` (two commits on main 621b62d961; not pushed, not run in CI).
+
+1. Searches ahead of the plan (`prefetch`, details.js; build-trips.js, warm run only). The warm run
+   used to plan (4-12 min of its 20) and only then search. Now, before planning starts, it opens the
+   browser and works the last build's queue (`.search-queue-runner.json`, the searches it left out of
+   time, most wanted first) BEHIND the search runner's head (`RUNNER_REACH`, 2,000: those are the
+   runner's, `inPage` skips them anyway), `WARM_PREFETCH_PAGES` pages at a time (default 2; 0 turns it
+   off; the planning threads and the scrape's Chrome share the 4 vCPUs, a page is ~20 s of CPU). A page
+   is made like the runner makes it (the list cached under every key, `cache.at` cleared, stale entry
+   dropped); an empty or failed one caches nothing. Same page slots as the walk, behind every one of
+   its searches (prio 2 x REFRESH_PRIO): when planning ends `stop()` is called and the walk skips what
+   is cached (`cache.has`). Nothing the build does changes: it never prefetches.
+   Logged: `searches ahead of the plan: N made in the S s of planning (A started that came to nothing:
+   empty, failed; B of the C queued behind the runner's head already made), K cache keys added`, and
+   at the end `K' of their K cache keys were looked up by the plan's walk` (is the last queue what
+   the new plan needs?). Tested with a fake browser (tests/trips.test.js); NOT run against Chrome
+   here: first CI warm run decides the page count. Check: planning seconds against the 231-300 s
+   (warm, shared CPU) before this, the planning-threads line, K'/K, cells walked / not walked.
+2. Planning allocation (build.js `offer`/`keep`/`staysOf`/`ticketsOf`), same output (sha256
+   e51e0017...f74b1, 716,463 trips), idle machine, 4 threads:
+
+   | | main 621b62d961 | after |
+   |---|---|---|
+   | HKG alone | 17.3 s | 16.0 s |
+   | full, 4 threads | 231 s (one re-measure 246 s with tests running) | 207 s |
+   | peak RSS | 3,951 MB | 3,906 MB |
+
+   A trip refused by every list it could join: its strings (month, dates, set) are shared only when
+   kept; the key per list built from one route prefix; the full list's last score kept in a map (the
+   economy `samePrice` scans tickets); `staysOf` in one pass with no object per leg; `ticketsOf` a
+   numeric shape key, no `flat()`. The profile still shows `keep` ~8% (the cell key string's hash),
+   `ticketsOf` ~4%, the trip literal + spread ~2%: a cell key without a string (nested maps) would
+   need `finishTrips`/threads to change.
+
+182 days, projected (linear in days, x0.95 as before): 207 x 182/59 x 0.95 = ~610 s a pass (~10 min;
+was ~680). The warm walk then has ~10 min of its 20 (was ~9), plus whatever the prefetch made during
+those 10 min (~2 pages at 20-25 s: on the order of 50-100 searches, CPU permitting: an estimate).
+Still not the under-8-minutes target; planning twice in the build still does not fit.
+
+Left: the DP (`searchPlans`/`put`/`land` ~45%) re-searches per (city, day); the cell key string; plan
+on two jobs.
