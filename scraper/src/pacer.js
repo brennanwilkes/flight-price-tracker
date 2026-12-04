@@ -25,6 +25,10 @@ const DEFAULTS = {
   speedUp: 0.92, backOff: 1.5, cooldown: 4, spacing: 20_000,
   errLimit: 0.25, rejectLimit: 0.6, softLimit: 0.3,
   slowHold: 1.4, slowBackoff: 2.0,
+  // Page time is judged against the median of the last `basePages` pages (not the best window's:
+  // search pages, mostly Google's reply wait, vary 3-18 s, and one quick window pinned the search
+  // runner at the 3 s ceiling all run, Dec 4 1:05 pm), and only in windows of `slowPages` or more.
+  basePages: 400, slowPages: 10,
 };
 
 class Pacer {
@@ -36,7 +40,7 @@ class Pacer {
     this.slots = this.o.slots;
     this.maxSlots = Math.max(this.o.maxSlots, this.o.slots);
     this.active = 0; this.waiters = []; this.next = 0;
-    this.lastTick = now(); this.lastBackoff = -Infinity; this.cooldown = 0; this.base = null;
+    this.lastTick = now(); this.lastBackoff = -Infinity; this.cooldown = 0; this.base = null; this.recent = [];
     this.win = this._fresh(); this.min = { ...this._fresh(), at: now() };
     this.stat = { gaps: [], floorMs: 0, ms: 0, slotMs: 0, backoffs: {}, speedUps: 0, slotAdds: 0, maxSlotsSeen: this.slots, pages: 0, errors: 0, rejects: 0 };
   }
@@ -94,18 +98,22 @@ class Pacer {
     this.stat.slotMs += this.slots * dt;
     this.stat.gaps.push([this.gap, dt]); this.stat.ms += dt; if (this.gap <= o.minGap) this.stat.floorMs += dt;
     const n = w.pages, med = median(w.ms);
-    if (med != null && n >= o.minPages) this.base = this.base == null ? med : Math.min(med, this.base * 1.02);
+    // The baseline: the median of the pages before this window (so a slow window can't lift it to itself).
+    const base = this.recent.length >= o.minPages ? median(this.recent) : null;
+    for (const x of w.ms) { this.recent.push(x); if (this.recent.length > o.basePages) this.recent.shift(); }
+    this.base = base;
+    const judged = n >= Math.max(o.minPages, o.slowPages);
     const rate = n / (dt / 1000);
     let why = null;
     if (n >= o.minPages && w.errors / n >= o.errLimit) why = 'errors';
     else if (w.replies >= 10 && w.rejects / w.replies >= o.rejectLimit) why = 'rejects';
     else if (n >= o.minPages && w.soft / n >= o.softLimit) why = 'empty lists';
-    else if (n >= o.minPages && this.base != null && med > o.slowBackoff * this.base) why = 'slow pages';
+    else if (judged && this.base != null && med > o.slowBackoff * this.base) why = 'slow pages';
     else if (cpu > o.hardCpu) why = 'cpu';
     if (why) return this._backoff(why) ? `back off: ${why}` : `signal: ${why}`;
     if (this.cooldown > 0) { this.cooldown--; return 'cooldown'; }
     const ok = n >= o.minPages && w.errors / n < o.errLimit / 4 && cpu < o.maxCpu && heldMs < 0.1 * dt
-      && (this.base == null || med <= o.slowHold * this.base) && (w.replies < 10 || w.rejects / w.replies < o.rejectLimit / 2);
+      && (!judged || this.base == null || med <= o.slowHold * this.base) && (w.replies < 10 || w.rejects / w.replies < o.rejectLimit / 2);
     if (!ok) return 'hold';
     // Rate under 80% of 1/gap: the slots, not the gap, hold it down.
     const slotLimited = rate < 0.8 * 1000 / this.gap;

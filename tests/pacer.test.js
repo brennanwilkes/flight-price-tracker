@@ -79,6 +79,20 @@ test('page time well above its best holds, then backs off', () => {
   assert.ok(p.gap > 920);
 });
 
+test('one quick window does not make normal pages "slow" (search pages, Dec 4)', () => {
+  const { p, step } = rig();
+  for (let i = 0; i < 6; i++) step({}, 12, 8000); // normal: 8 s pages
+  step({}, 12, 3000); // a quick window
+  for (let i = 0; i < 10; i++) assert.ok(!/slow/.test(step({}, 12, 9000)), 'normal pages after a quick window');
+  assert.strictEqual(p.stat.backoffs['slow pages'], undefined);
+});
+
+test('a window of few pages is not judged slow', () => {
+  const { step } = rig();
+  for (let i = 0; i < 4; i++) step({}, 12, 2000);
+  assert.ok(!/slow/.test(step({}, 6, 9000)));
+});
+
 test('rejected replies at 60% or more back off; half that holds', () => {
   const a = rig(); a.p.addReplies(0, 30);
   assert.strictEqual(a.step(), 'back off: rejects');

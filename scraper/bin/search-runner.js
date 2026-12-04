@@ -181,7 +181,7 @@ const pct = (a, q) => (a.length ? `${(a.toSorted((x, y) => x - y)[Math.floor(q *
   const avgSlots = pacer.avgSlots();
   const slotMs = avgSlots * secs * 1000;
   const share = (ms) => `${Math.round((100 * ms) / slotMs)}%`;
-  console.log(`search runner, slot time (${avgSlots.toFixed(1)} slots × ${Math.round(secs)} s): pages ${share(slot.page)}, held by the gap (${pacer.gapStats().median} ms median) ${share(slot.gap)}, waiting on a new session ${share(slot.renew)}, idle ${share(slotMs - slot.page - slot.gap - slot.renew)}`);
+  console.log(`search runner, slot time (${avgSlots.toFixed(1)} slots × ${Math.round(secs)} s): pages ${share(slot.page)}, waiting on a new session ${share(slot.renew)}; on average ${(slot.gap / (secs * 1000)).toFixed(1)} of the ${pacer.maxSlots} workers waiting on the pace (a free slot, then the gap: ${pacer.gapStats().median} ms median)`);
   console.log(`search runner, replies after the first list: ${more.pages} pages had them, ${more.added} of those with rows the first list lacked (${more.rows} rows), ${more.cheaper} with a row cheaper than the first list's cheapest; ${more.none} pages with one reply or none`);
   console.log(`search runner, started by view: ${Object.entries(byView).map(([w, n]) => `${w} ${n}`).join(', ') || 'none'}`);
   console.log(`search runner: ${all.pages} of ${queue.length} searched in ${Math.round(secs)} s (${(all.pages / secs).toFixed(2)} a second), ${all.rows} with flights, ${all.empty} listing nothing (${all.emptyHad} of them listed flights before), ${all.errors} errors; page ${pct(all.ms, 0.5)} median, ${pct(all.ms, 0.9)} p90; ${sessions} new sessions; ${rows.length} cache rows to ${out}`);
