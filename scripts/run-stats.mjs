@@ -28,7 +28,13 @@ const m = (log, re) => log.match(re);
 
 const rows = runs.map((r) => {
   const f = path.join(dir, `${r.databaseId}.log`);
-  if (!fs.existsSync(f)) fs.writeFileSync(f, gh('run', 'view', String(r.databaseId), '--log'));
+  // A run whose job log GitHub never stored ("log not found") reads as an empty log, not a crash.
+  if (!fs.existsSync(f)) {
+    let text = '';
+    try { text = gh('run', 'view', String(r.databaseId), '--log'); } catch (e) { console.error(`run ${r.databaseId}: no log (${String(e.stderr || e.message).trim()})`); }
+    if (text) fs.writeFileSync(f, text);
+  }
+  if (!fs.existsSync(f)) return null;
   // Strip the "job\tstep\ttimestamp " prefix of each line.
   const log = fs.readFileSync(f, 'utf8').split('\n').map((l) => l.replace(/^[^\t]*\t[^\t]*\t\S+ /, '')).join('\n');
   const g = (re, i = 1) => num(m(log, re)?.[i]);
@@ -56,7 +62,7 @@ const rows = runs.map((r) => {
       .matchAll(/(YVR|YYJ|hops) ([JY]) \d+: \d+% under 3 h, (\d+)% under 6 h, (\d+)% under 12 h/g)].map((x) => [`${x[1]} ${x[2]}`, `${x[3]}/${x[4]}`]))])),
     good: (() => { const x = m(log, /more flights \{"ok":(\d+),"okReload":(\d+),"rejected":(\d+)/); return x ? { ok: +x[1] + +x[2], rejected: +x[3] } : null; })(),
   };
-});
+}).filter(Boolean);
 
 const pad = (v, w) => String(v ?? '-').padStart(w);
 console.log(`Last ${rows.length} runs (Vancouver time):`);
