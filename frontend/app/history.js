@@ -1,8 +1,9 @@
 // History tab: the board's top routes over time, from derived/history-days-<HOME>.json (each
 // cell's daily low, from the build's derived/history/*.csv: a row whenever a cell's total changes).
 // Business and economy sit an order of magnitude apart, so each class
-// gets its own chart (one axis each); in each, the MAX_SERIES long-haul pairs (in, out) with the
-// lowest prices ever recorded, one line per pair, its rows with throw-ins folded in (the
+// gets its own charts (one axis each): the MAX_SERIES long-haul pairs (in, out) with the lowest
+// prices ever recorded, and beside it the MAX_SERIES cheapest on the board now (a pair can be in
+// both), one line per pair, its rows with throw-ins folded in (the
 // cheapest at each moment; a price holds until the next change). Drawn one point a day, the
 // day's low (local days): hourly changes made the lines unreadable. History is kept per
 // route overall (the board's own cells), so the month filter picks the routes, not the values;
@@ -11,7 +12,7 @@
 import { rowName } from './cities.js';
 
 const CHART_JS = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
-const MAX_SERIES = 8; // the categorical palette's size; more lines stop being tellable apart
+const MAX_SERIES = 5; // lines per chart (the palette holds 8; each chart's legend names its own)
 const CLASSES = [['hybrid', 'Business'], ['economy', 'Economy']];
 // Fixed y ranges, so the axis holds still as lines are shown and hidden; a price outside runs
 // along the edge, dashed.
@@ -112,23 +113,25 @@ export async function renderHistory(el, base, home, view, priority = 'hybrid', l
       p.low = Math.min(p.low, x.low);
       if (x.trip && (!p.trip || x.trip.total < p.trip.total)) { p.trip = x.trip; p.tripOf = x.r; }
     }
-    const top = [...pairs.values()].sort((a, b) => a.low - b.low).slice(0, MAX_SERIES);
-    return { cls, name, top };
-  });
-  el.innerHTML = picks.map(({ cls, name, top }) => `
+    const all = [...pairs.values()];
+    const ever = all.sort((a, b) => a.low - b.low).slice(0, MAX_SERIES).map((p) => ({ ...p, shown: p.low }));
+    const now = all.filter((p) => p.trip).sort((a, b) => a.trip.total - b.trip.total).slice(0, MAX_SERIES).map((p) => ({ ...p, shown: p.trip.total }));
+    return [{ id: `${cls}-ever`, cls, name: `${name} · cheapest ever`, top: ever }, { id: `${cls}-now`, cls, name: `${name} · cheapest now`, top: now }];
+  }).flat();
+  el.innerHTML = picks.map(({ id, name, top }) => `
     <section class="panel chart">
       <h3>${name}</h3>
-      ${top.length ? `<div class="chart-box"><canvas data-cls="${cls}" role="img" aria-label="${name}: cheapest trip over time, top ${top.length} routes"></canvas></div>
-      <ol class="legend">${top.map(({ r, low }, i) => `
-        <li><button type="button" data-cls="${cls}" data-i="${i}" aria-pressed="true"><i style="background: var(--s${i + 1})"></i><span>${esc(rowName(r))}</span><b>${money(low)}</b></button></li>`).join('')}
+      ${top.length ? `<div class="chart-box"><canvas data-panel="${id}" role="img" aria-label="${name}: price over time, ${top.length} routes"></canvas></div>
+      <ol class="legend">${top.map(({ r, shown }, i) => `
+        <li><button type="button" data-panel="${id}" data-i="${i}" aria-pressed="true"><i style="background: var(--s${i + 1})"></i><span>${esc(rowName(r))}</span><b>${money(shown)}</b></button></li>`).join('')}
       </ol>` : `<p class="note">${view.via ? 'No history for these via cities.' : 'No history yet.'}</p>`}
     </section>`).join('');
 
   for (const c of charts.splice(0)) c.destroy();
   const css = getComputedStyle(document.documentElement);
   const tok = (v) => css.getPropertyValue(v).trim();
-  for (const { cls, top } of picks) {
-    const canvas = el.querySelector(`canvas[data-cls="${cls}"]`);
+  for (const { id, cls, top } of picks) {
+    const canvas = el.querySelector(`canvas[data-panel="${id}"]`);
     if (!canvas) continue;
     const d0 = Math.min(...top.flatMap((x) => x.members.map((m) => m.s)));
     const d1 = Math.max(...top.flatMap((x) => x.members.map((m) => m.s + m.v.length - 1)));
@@ -210,7 +213,7 @@ export async function renderHistory(el, base, home, view, priority = 'hybrid', l
   // A legend entry shows only its line; tapping it again while it's alone brings the rest back.
   for (const b of el.querySelectorAll('.legend button')) {
     b.addEventListener('click', () => {
-      const chart = charts.find((c) => c.canvas.dataset.cls === b.dataset.cls);
+      const chart = charts.find((c) => c.canvas.dataset.panel === b.dataset.panel);
       const all = [...b.closest('.legend').querySelectorAll('button')];
       const alone = all.every((x) => (x.getAttribute('aria-pressed') === 'true') === (x === b));
       for (const x of all) {
