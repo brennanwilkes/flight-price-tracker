@@ -1,7 +1,39 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-04T01:09:29Z",
+ "lastSuccess": "2026-12-04T02:05:58Z",
  "runs": [
+  {
+   "at": "2026-12-04T02:05:58Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 252,
+   "failed": 7,
+   "cells": 11599,
+   "priced": 11386,
+   "changes": 2475,
+   "errors": [
+    "YVR-HAN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-BKK-Y 14d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-KUL-J 14d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YVR-DAD-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All ",
+    "YVR-DAD-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All ",
+    "YYJ-ICN-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Seoul ICN Filters All filt",
+    "YYJ-DPS-Y 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Denpasar DPS Filters All f"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 943,
+   "pages": 6,
+   "pauses": 3,
+   "skipped": 684,
+   "secondOk": 24,
+   "seconds": 1546,
+   "success": true
+  },
   {
    "at": "2026-12-04T01:09:29Z",
    "egress": "vpn",
@@ -621,22 +653,6 @@
    "secondOk": 35,
    "seconds": 1365,
    "success": true
-  },
-  {
-   "at": "2026-12-03T02:06:41Z",
-   "egress": "vpn",
-   "control": 0,
-   "ok": 0,
-   "failed": 0,
-   "cells": 0,
-   "priced": 0,
-   "changes": 0,
-   "errors": [
-    "control: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "controlTries": 6,
-   "seconds": 1044,
-   "success": false
   }
  ]
 }
