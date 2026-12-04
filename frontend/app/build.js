@@ -124,7 +124,7 @@ function searchPlans(x, d0, fares, need, prefs) {
     // Not if a state that has seen as much or more scores as well, or the same state 2+ nights in
     // (it never owes ONE_NIGHT; a key's run part is run * (all + 1)).
     if (at.get(key)?.score <= score) return -1;
-    if (run < 2 && at.get(key + (2 - run) * (all + 1))?.score <= score) return -1;
+    if (run < 2 && (done || prefs) && at.get(key + (2 - run) * (all + 1))?.score <= score) return -1;
     for (let m = (seen + 1) | seen; m <= all; m = (m + 1) | seen) if (at.get(keyF(open, city, done, xs, run, m))?.score <= score) return -1;
     let hop = null;
     if (kind === 1) hop = hx ? { kind: 'ow', from: hfrom, to: hto, date: hdate, price: hprice, late: hx } : { kind: 'ow', from: hfrom, to: hto, date: hdate, price: hprice };

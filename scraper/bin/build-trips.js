@@ -554,6 +554,7 @@ async function verify(byHome, trips, { cache, browser, listed, deadline, pages, 
     } while (step(p));
   } }));
   const t1 = Date.now();
+  st.walkMs = t1 - td; // telemetry: the cells' walk (details round line)
   await Promise.all(backs); // the cells' returns and long-haul filter cells
   st.fastMs = Date.now() - t1;
   // A cell whose best trip's return still isn't searched shows its best proven trip (step: p.alt)
@@ -798,8 +799,10 @@ async function main() {
   let fares = loadFares(dataDir, config, load());
   searches.cache.changed = fares.changed;
   lap('fares loaded');
+  const planT0 = Date.now(); // telemetry: planning time against the walk's budget (details round line)
   let trips = await buildTripsThreaded(fares, load());
-  lap(`${trips.length} trips planned`);
+  const planMs = [Date.now() - planT0];
+  lap(`${trips.length} trips planned (planning ${Math.round(planMs[0] / 1000)} s)`);
   let { vias, byHome } = viewsOf(trips);
   lap(`rows for ${vias.length} vias`);
   let details = null;
@@ -818,7 +821,8 @@ async function main() {
         for (const [k, price] of session.listed) checkedLog[k] = { price, at: generatedAt, searched: session.listed.at?.get(k) ?? generatedAt };
         session.listed.clear();
         session.listed.at?.clear();
-        console.log(`details round ${details.rounds}: ${s.cells} cells${s.cut ? ` (${s.cut} not walked, past the deadline)` : ''}, ${s.replaced} moved to another trip (connects, or cheaper as listed), ${s.unresolved} with none that connects, ${s.unknown} hidden with no flights checked; ${s.searches} searches${s.late ? ` (${s.late} skipped, out of time)` : ''}, ${s.none} flights not listed yet, ${s.stay} trips with a short Hoi An stay; ${moved.length} fares listed at a new price; ${s.ms}ms (checks ${Math.round(s.detailsMs / 1000)} s, event loop delay ${s.lag}, long-haul caps ${Math.round(s.fastMs / 1000)} s, past the search deadline ${Math.round(Math.max(0, Date.now() - session.deadline) / 1000)} s)`);
+        console.log(`details round ${details.rounds}: walk budget: planning took ${Math.round(planMs.at(-1) / 1000)} s, ${Math.round((session.deadline - Date.now() + s.ms) / 1000)} s were left to the search deadline when the walk began; walked ${s.cells - s.cut} of ${s.cells} cells in ${Math.round(s.walkMs / 1000)} s (${s.cut} not walked)`);
+        console.log(`details round ${details.rounds}: ${s.cells} cells${s.cut ? ` (${s.cut} not walked, past the deadline)` : ''},${s.replaced} moved to another trip (connects, or cheaper as listed), ${s.unresolved} with none that connects, ${s.unknown} hidden with no flights checked; ${s.searches} searches${s.late ? ` (${s.late} skipped, out of time)` : ''}, ${s.none} flights not listed yet, ${s.stay} trips with a short Hoi An stay; ${moved.length} fares listed at a new price; ${s.ms}ms (checks ${Math.round(s.detailsMs / 1000)} s, event loop delay ${s.lag}, long-haul caps ${Math.round(s.fastMs / 1000)} s, past the search deadline ${Math.round(Math.max(0, Date.now() - session.deadline) / 1000)} s)`);
         const over = s.standInOver.toSorted((a, b) => a - b);
         console.log(`details round ${details.rounds}, cells whose best trip's return isn't searched yet: ${s.standIn} show their best proven trip meanwhile${over.length ? ` (over the best's unproven price: ${(100 * over[Math.floor(over.length / 2)]).toFixed(1)}% median, ${(100 * over.at(-1)).toFixed(1)}% most)` : ''}, ${s.standInNone} had one picked that didn't prove; the rest stay hidden (priced as listed: return not searched)`);
         if (warm || !moved.length || details.rounds >= ROUNDS || Date.now() > session.deadline) break;
@@ -830,9 +834,11 @@ async function main() {
         searches.cache.changed = fares.changed;
         // The last round's trips and rows out first: planning holds a whole second set otherwise.
         trips = null; byHome = null; vias = null;
+        const replanT0 = Date.now();
         trips = await buildTripsThreaded(fares, load());
+        planMs.push(Date.now() - replanT0);
         ({ vias, byHome } = viewsOf(trips));
-        lap('planned again');
+        lap(`planned again (planning ${Math.round(planMs.at(-1) / 1000)} s)`);
       }
       if (!warm) {
         const until = Math.min(Date.now() + BOOKING_BUILD_MS, deadline - MULTI_RESERVE - 60e3);
