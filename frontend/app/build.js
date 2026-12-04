@@ -83,6 +83,12 @@ const REENTRY = 10000;
  * ('back' is a nested return's second flight, paid with its 'rt'; 'stay' marks the Hoi An stay).
  */
 function hopPlans(x, d0, fares, need = [], prefs = false) {
+  // Searched on the first ask: a (city, day) whose long leg has no way home priced never asks.
+  let plans = null;
+  return (y, t) => (plans ??= searchPlans(x, d0, fares, need, prefs))(y, t);
+}
+
+function searchPlans(x, d0, fares, need, prefs) {
   const { anchors = { DAD: 0 } } = fares;
   const { hopsFrom, returnsFrom } = indexOf(fares);
   const bit = (c) => (need.includes(c) ? 1 << need.indexOf(c) : 0);
@@ -97,59 +103,67 @@ function hopPlans(x, d0, fares, need = [], prefs = false) {
   const NONE = { id: 0, due: Infinity };
   const opens = new Map();
   const openOf = (b, a, due) => {
-    const k = `${b}>${a}@${due}`;
+    const k = (cityId.get(b) * nc + cityId.get(a)) * 32 + due; // due <= MAX_DAYS < 32
     let o = opens.get(k);
     if (!o) opens.set(k, (o = { id: opens.size + 1, b, a, due }));
     return o;
   };
   const cityId = new Map(fares.cities.map((c, i) => [c, i]));
   const nc = fares.cities.length;
-  const keyOf = (s, seen = s.seen) => (((((s.open.id * nc + cityId.get(s.city)) * 2 + s.done) * 4 + s.xs) * 3 + s.run) * (all + 1)) + seen;
+  const keyF = (open, city, done, xs, run, seen) => (((((open.id * nc + cityId.get(city)) * 2 + done) * 4 + xs) * 3 + run) * (all + 1)) + seen;
+  const keyOf = (s, seen = s.seen) => keyF(s.open, s.city, s.done, s.xs, s.run, seen);
   let today = 0, fresh = null; // states improved on the day being flown, to fly on from again
-  const put = (t, s, prev, hop) => {
-    if (t > MAX_DAYS || t > s.open.due) return false;
-    const key = keyOf(s);
+  // A state is only built (and its prev and hop) once nothing already there beats it: most moves
+  // are refused, and each used to allocate all three first (GC was 19% of the planning). The fields
+  // come as arguments; hop: kind 0 none (a night), 1 'ow', 2 'rt', 3 'back', 4 'stay' (hx: its late
+  // or need). Returns the state's key when it is put, -1 when refused.
+  const put = (t, city, done, open, seen, xs, run, cost, score, pt, pk, kind, hfrom, hto, hdate, hret, hprice, hx) => {
+    if (t > MAX_DAYS || t > open.due) return -1;
+    const key = keyF(open, city, done, xs, run, seen);
+    const at = best[t];
     // Not if a state that has seen as much or more scores as well, or the same state 2+ nights in
     // (it never owes ONE_NIGHT; a key's run part is run * (all + 1)).
-    if (best[t].get(key)?.score <= s.score) return false;
-    if (s.run < 2 && best[t].get(key + (2 - s.run) * (all + 1))?.score <= s.score) return false;
-    for (let m = (s.seen + 1) | s.seen; m <= all; m = (m + 1) | s.seen) if (best[t].get(keyOf(s, m))?.score <= s.score) return false;
-    s.prev = prev; // s is always a fresh object (callers build one per move)
-    s.hop = hop;
-    best[t].set(key, s);
+    if (at.get(key)?.score <= score) return -1;
+    if (run < 2 && at.get(key + (2 - run) * (all + 1))?.score <= score) return -1;
+    for (let m = (seen + 1) | seen; m <= all; m = (m + 1) | seen) if (at.get(keyF(open, city, done, xs, run, m))?.score <= score) return -1;
+    let hop = null;
+    if (kind === 1) hop = hx ? { kind: 'ow', from: hfrom, to: hto, date: hdate, price: hprice, late: hx } : { kind: 'ow', from: hfrom, to: hto, date: hdate, price: hprice };
+    else if (kind === 2) hop = { kind: 'rt', from: hfrom, to: hto, date: hdate, ret: hret, price: hprice };
+    else if (kind === 3) hop = { kind: 'back', from: hfrom, to: hto, date: hdate, price: 0 };
+    else if (kind === 4) hop = { kind: 'stay', from: hfrom, to: hto, need: hx };
+    at.set(key, { city, done, open, seen, xs, run, cost, score, prev: pt < 0 ? null : { t: pt, key: pk }, hop });
     if (t === today) fresh.add(key);
-    return true;
+    return key;
   };
   // Landing at a Vietnam anchor also offers the Hoi An stay: overland there, the nights, overland
   // to any anchor (open jaw); done on the day that leaves.
-  const land = (t, s, prev, hop) => {
-    const changed = put(t, s, prev, hop);
-    if (!s.done && s.city in anchors && best[t]?.get(keyOf(s))?.score === s.score) { // t past MAX_DAYS: put refused it
+  const land = (t, city, done, open, seen, xs, run, cost, score, pt, pk, kind, hfrom, hto, hdate, hret, hprice, hx) => {
+    put(t, city, done, open, seen, xs, run, cost, score, pt, pk, kind, hfrom, hto, hdate, hret, hprice, hx);
+    if (!done && city in anchors && best[t]?.get(keyF(open, city, done, xs, run, seen))?.score === score) { // t past MAX_DAYS: put refused it
+      const key = keyF(open, city, done, xs, run, seen);
       for (const [w, g] of Object.entries(anchors)) {
-        const days = anchors[s.city] + HOI_AN_NIGHTS + g; // from landing at `city` to flying out of `w`
-        put(t + days, { ...s, city: w, done: 1, seen: s.seen | bit(s.city) | bit(w), run: 2 }, { t, key: keyOf(s) }, { kind: 'stay', from: s.city, to: w, need: days });
+        const days = anchors[city] + HOI_AN_NIGHTS + g; // from landing at `city` to flying out of `w`
+        put(t + days, w, 1, open, seen | bit(city) | bit(w), xs, 2, cost, score, t, key, 4, city, w, null, null, 0, days);
       }
     }
-    return changed;
   };
-  land(arrival(x, d0, fares), { city: x, done: 0, open: NONE, seen: 0, xs: 0, run: 0, cost: 0, score: 0 }, null, null);
+  land(arrival(x, d0, fares), x, 0, NONE, 0, 0, 0, 0, 0, -1, 0, 0);
 
   for (let t = 1; t <= MAX_DAYS; t++) {
     if (t > 1) { // stay a night
       for (const [key, s] of best[t - 1]) {
-        const n = { ...s, seen: s.seen | bit(s.city) };
+        const seen = s.seen | bit(s.city);
         if (!prefs) {
-          if (!s.done && s.city === x) n.xs = 1;
-          put(t, n, { t: t - 1, key }, null);
+          put(t, s.city, s.done, s.open, seen, !s.done && s.city === x ? 1 : s.xs, s.run, s.cost, s.score, t - 1, key, 0);
           continue;
         }
-        n.run = Math.min(s.run + 1, 2);
-        if (!s.done) { n.score += PRE_NIGHT; if (s.city === x) n.xs = Math.min(s.xs + 1, 2); }
+        let xs = s.xs, score = s.score;
+        if (!s.done) { score += PRE_NIGHT; if (s.city === x) xs = Math.min(s.xs + 1, 2); }
         else if (s.city === x && s.xs >= 2) {
-          if (s.xs === 2) n.xs = 3;
-          else { n.xs = 1; n.score += BOTH_ENDS; }
+          if (s.xs === 2) xs = 3;
+          else { xs = 1; score += BOTH_ENDS; }
         }
-        put(t, n, { t: t - 1, key }, null);
+        put(t, s.city, s.done, s.open, seen, xs, Math.min(s.run + 1, 2), s.cost, score, t - 1, key, 0);
       }
     }
     const date = addDays(d0, t);
@@ -160,28 +174,24 @@ function hopPlans(x, d0, fares, need = [], prefs = false) {
       fresh = new Set();
       for (const key of todo) {
         const s = best[t].get(key);
-        const prev = { t, key };
-        const fly = (to, price, open = s.open) => ({ city: to, done: s.done, open, seen: s.seen, xs: s.xs, run: 0, cost: s.cost + price, score: s.score + price + (s.run === 1 ? ONE_NIGHT : 0) });
+        const owe = s.run === 1 ? ONE_NIGHT : 0;
         if (s.open !== NONE) {
           const { b, a, due } = s.open;
           if (s.city === b && due === t) {
-            land(t, fly(a, 0, NONE), prev, { kind: 'back', from: b, to: a, date, price: 0 });
+            land(t, a, s.done, NONE, s.seen, s.xs, 0, s.cost, s.score + owe, t, key, 3, b, a, date, null, 0, 0);
           }
           // Until it flies back, stay at its far end (or the Hoi An stay, land): flying on from an
           // open return made every one its own search (75x slower) and never found a cheaper plan.
           continue;
         }
-        for (const [to, price] of hopsFrom(s.city, date)) {
+        for (const [to, price, late] of hopsFrom(s.city, date)) {
           // Lands the next day when every listed flight does (overnight): the night is on the way.
-          const late = Math.max(0, fares.lands?.(s.city, to, date) ?? 0);
-          land(t + late, fly(to, price), prev, { kind: 'ow', from: s.city, to, date, price, ...(late ? { late } : {}) });
+          land(t + late, to, s.done, s.open, s.seen, s.xs, 0, s.cost + price, s.score + price + owe, t, key, 1, s.city, to, date, null, price, late);
         }
-        if (s.open !== NONE) continue;
-        for (const [to, ret, price] of returnsFrom(s.city, date)) {
-          const due = t + (dayOf(ret).n - dayOf(date).n);
+        for (const [to, ret, price, days] of returnsFrom(s.city, date)) {
+          const due = t + days;
           if (due > MAX_DAYS) continue;
-          const hopRt = { kind: 'rt', from: s.city, to, date, ret, price };
-          land(t, fly(to, price, openOf(to, s.city, due)), prev, hopRt);
+          land(t, to, s.done, openOf(to, s.city, due), s.seen, s.xs, 0, s.cost + price, s.score + price + owe, t, key, 2, s.city, to, date, ret, price, 0);
         }
       }
       todo = [...fresh];
@@ -326,15 +336,24 @@ const INDEX = new WeakMap();
 function indexOf(fares) {
   if (INDEX.has(fares)) return INDEX.get(fares);
   const hops = new Map(), rts = new Map();
-  const memo = (m, k, make) => (m.has(k) ? m.get(k) : (m.set(k, make()), m.get(k)));
+  // By city, then date (no key string built per ask: the planner asks millions of times).
+  const memo = (m, from, date, make) => {
+    let byDate = m.get(from);
+    if (!byDate) m.set(from, (byDate = new Map()));
+    let v = byDate.get(date);
+    if (v === undefined) byDate.set(date, (v = make()));
+    return v;
+  };
   const { cities, hop } = fares;
   const asiaRT = fares.asiaRT ?? (() => []);
   const index = {
-    hopsFrom: (from, date) => memo(hops, `${from}|${date}`, () => cities.flatMap((to) => {
+    // [[to, price, late]]: late, the days on that every listed flight lands (overnight), 0 or more
+    hopsFrom: (from, date) => memo(hops, from, date, () => cities.flatMap((to) => {
       const p = to === from ? null : hop(from, to, date);
-      return p == null ? [] : [[to, p]];
+      return p == null ? [] : [[to, p, Math.max(0, fares.lands?.(from, to, date) ?? 0)]];
     })),
-    returnsFrom: (from, date) => memo(rts, `${from}|${date}`, () => cities.flatMap((to) => (to === from ? [] : asiaRT(from, to, date).map((r) => [to, r.ret, r.price])))),
+    // [[to, ret, price, days]]: days, the trip's length from the day it leaves to `ret`
+    returnsFrom: (from, date) => memo(rts, from, date, () => cities.flatMap((to) => (to === from ? [] : asiaRT(from, to, date).map((r) => [to, r.ret, r.price, dayOf(r.ret).n - dayOf(date).n])))),
   };
   INDEX.set(fares, index);
   return index;
