@@ -105,6 +105,9 @@ if [[ "${1:-}" == snapshot ]]; then
 	for n in 1 2; do git fetch -q --depth 1 origin "$DATA_BRANCH" 2>/dev/null && break; echo "data snapshot: fetch failed (try $n)"; done
 	if git rev-parse -q --verify "origin/$DATA_BRANCH" >/dev/null; then git archive "origin/$DATA_BRANCH" | tar -x -C "$WARM_DIR"; fi
 	restore_derived "$WARM_DIR"
+	# The checks beside the scrape mark lows like the build (nothing of theirs is saved): the release's,
+	# or the branch's copy above until the first upload; without either they run without markers.
+	( restore_lows "$WARM_DIR" ) || echo "data snapshot: checks beside the scrape run without the lows"
 	echo "data snapshot: $((SECONDS - t)) s"
 	exit 0
 fi
