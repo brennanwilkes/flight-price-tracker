@@ -1,7 +1,40 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-04T00:06:43Z",
+ "lastSuccess": "2026-12-04T01:09:29Z",
  "runs": [
+  {
+   "at": "2026-12-04T01:09:29Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 121,
+   "failed": 8,
+   "cells": 5710,
+   "priced": 5492,
+   "changes": 4419,
+   "errors": [
+    "YYJ-CEB-J 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "YYJ-ICN-Y 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "CEB-CXR-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "CAN-SIN-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "CJU-SYX-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "SGN-HKG-Y 4d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "MFM-LGK-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Macao MFM Langkawi LGK Filters All filters",
+    "HKG-SGN-Y 11d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 1072,
+   "pages": 6,
+   "pauses": 7,
+   "skipped": 943,
+   "secondOk": 35,
+   "seconds": 1558,
+   "success": true
+  },
   {
    "at": "2026-12-04T00:06:43Z",
    "egress": "vpn",
@@ -604,35 +637,6 @@
    "controlTries": 6,
    "seconds": 1044,
    "success": false
-  },
-  {
-   "at": "2026-12-03T01:06:37Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 360,
-   "failed": 4,
-   "cells": 16810,
-   "priced": 16136,
-   "changes": 6879,
-   "errors": [
-    "YYJ-TPE-Y 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "CXR-HUI-Y 6d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Nha Trang CXR Hue HUI Filters All filte",
-    "DAD-HUI-Y 17d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "CXR-HUI-Y 13d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Nha Trang CXR Hue HUI Filters All filte"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 478,
-   "pages": 6,
-   "skipped": 114,
-   "secondOk": 10,
-   "pauses": 1,
-   "seconds": 1379,
-   "success": true
   }
  ]
 }
