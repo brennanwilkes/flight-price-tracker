@@ -640,3 +640,77 @@ Left, in order (none started; each needs the same-input hash check above):
    most of them; build them after the dominance check (GC is 19% of planning).
 3. Trip rows: tickets as indexes into a shared table, `fallbacks` lists as typed arrays.
 4. If 1 is too big a change: plan on two jobs (cities split) and merge, 4 more vCPUs.
+
+## 2026-12-04 (later): planning time, 494 s -> 231 s a pass, and why the details walk is cut
+
+Same input, same machine (4 vCPU, idle), `buildTripsThreaded` on the real data (59 departure days,
+716,463 trips), output sha256 identical every time (e51e0017...f74b1), 99 tests pass:
+
+| | before (main 472b8c72fc) | after (0cb3c477a1) |
+|---|---|---|
+| planning wall, 4 threads | 494 s | 231 s |
+| HKG alone, one thread | 42 s | 18 s |
+| peak process RSS | 6,291 MB | 3,951 MB |
+| main heap after planning | 1,533 MB | 1,349 MB |
+
+What changed (one commit each, each hash-checked; none changes what is planned, only what is built or
+visited that was refused or dominated anyway):
+
+1. `put` takes a state's fields and builds the state, `prev` and hop only once nothing already there
+   beats it (57M moves a city, most refused, each used to allocate three objects first); the hop and
+   return lists carry the landing delay and trip length (no `lands()` / `dayOf` per move); open
+   returns keyed by number; no key string per index ask. 42 -> 29 s (HKG), full run 588 -> 356 s (the
+   baseline then shared the machine).
+2. A round trip that ends where it began (`c -> to -> c`) is not entered when staying at `c` for the
+   same nights scores strictly less (`nights`): its return was always refused by `put` on the return
+   day, after its open state had been put and carried every night in between. Kept when it lands at a
+   Vietnam anchor before the Hoi An stay (the stay is offered at landing) and with a via filter (`need`).
+   29 -> 23 s (HKG), 344 -> 269 s.
+3. The Hoi An stay is not offered to a state that holds an open return at any city but the return's
+   far end (`land`): it can only fly back from there, so the state waited every night for nothing.
+   23 -> 18 s (HKG), 269 -> 231 s.
+4. Telemetry and queue order (no gain measured): cities go longest first; per-thread cities / busy /
+   last-done seconds and the three slowest cities in the `planning threads:` line.
+
+Tried and dropped: not carrying the open state of a Vietnam round trip past its landing day (only the
+stay from it is needed) changed the output hash (a later landing the carried state used to dominate
+became live) and saved nothing; a "no Hoi An stay can still end by day 21" cut on states saved nothing.
+
+Where the time goes now (HKG, cpu profile): `searchPlans` DP ~43% (put 18%, land 15%, GC 5%), the
+offers/keeps/tickets ~25%, nearestStay/shapePen/hop reconstruction ~9%, loadFares 3%.
+
+Scaling, measured, not assumed (`fares` made periodic every 59 days: departures 59 / 118 / 177,
+dates mapped back, HKG+OSA, one thread): 74.5 s -> 212.2 s for 3x the days (2.85x), heap 457 -> 2,143 MB
+(cells 122k -> 291k). Linear in departure days; the windows are as dense as today's.
+
+182 days, projected: 231 s x 182/59 x 0.95 = ~680 s a pass (11-12 min) on 4 threads, was ~1,500 s.
+Not the under-8-minutes target; it fits the ~23 min between scrape and BUILD_DEADLINE with one pass
+(+ the details walk) but not two passes plus the walk. Peak RSS ~3.95 GB x ~2.5 = ~10 GB if trips
+dominate (the main heap's trips grow ~3x; worker heaps 0.3 -> ~1 GB each): check `memory:` line.
+
+Why "details round 1: ~330k cells (72k-271k not walked, past the deadline)": `st.cut` only counts in
+the WARM run (`--warm`, beside the scrape, WARM_UNTIL = 20 min from its start): it plans first
+(494 s here, slower there: it shares the 4 vCPUs with the scrape's Chrome pages), then walks cells by
+rank until the deadline; a walker blocks on every search it needs (4 pages), so the cells behind
+stay in the queue and are cut once the deadline passes. So planning time eats the walk's budget one for
+one (the walk itself is bound by search slots, not planning); the cut cells are the lowest ranks
+(via cells, rank 5+; the build walks them later). Nothing else in the walk loop was found wrong.
+New line per round: `details round N: walk budget: planning took X s, Y s were left to the search
+deadline when the walk began; walked A of B cells in Z s (C not walked)`; lap lines say
+`(planning N s)`. Check next run: planning seconds in the warm and build logs (expect ~230-300 s warm,
+shared CPU), `planning threads:` busy/last-done balance, cells walked / not walked.
+
+Left, in order:
+1. The DP still re-searches Asia per (city, day). The ideas in the 12-04 list that were not done and
+   why: a cross-run plan cache keyed by the window's fares needs the plans of every (end city, day)
+   per (city, day), ~0.5 MB each x ~2,600 pairs x2 DPs x 3 (182 days): over 1 GB, too big for the
+   actions cache; an in-process one for the second pass the same (and every worker would need the
+   same cities again). Re-planning only (city, day) pairs a moved fare reaches would need per-pair
+   contributions to the cells' top lists (not decomposable: a cell's top five mixes days).
+2. Open states of Vietnam round trips are still carried to their return day (2.7M states a city,
+   most of the remaining carries) though only the stay from them matters; a safe cut needs the
+   dominance they exert on later landings kept (tried, hash differed).
+3. offers: `offer`/`keep`/`ticketsOf` build the trip before `keep` refuses it (~25%): a bound on the
+   cell's worst kept score before building.
+4. Plan on two jobs (cities split) and merge, 4 more vCPUs; or run the warm job's plan on the
+   build job's finished one when the data is unchanged.
