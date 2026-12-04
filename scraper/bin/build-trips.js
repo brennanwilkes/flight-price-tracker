@@ -826,6 +826,13 @@ async function main() {
         const over = s.standInOver.toSorted((a, b) => a - b);
         console.log(`details round ${details.rounds}, cells whose best trip's return isn't searched yet: ${s.standIn} show their best proven trip meanwhile${over.length ? ` (over the best's unproven price: ${(100 * over[Math.floor(over.length / 2)]).toFixed(1)}% median, ${(100 * over.at(-1)).toFixed(1)}% most)` : ''}, ${s.standInNone} had one picked that didn't prove; the rest stay hidden (priced as listed: return not searched)`);
         if (warm || !moved.length || details.rounds >= ROUNDS || Date.now() > session.deadline) break;
+        // Planning again takes about as long as the last pass (~11 min a pass at the window's full
+        // 182 days, Dec 4 projection): started too near the deadline it would run the build past the
+        // job's limit, and lose the build. The moved fares are planned next build instead.
+        if (Date.now() + 1.25 * planMs.at(-1) > session.deadline) {
+          console.log(`details round ${details.rounds}: not planned again: ${moved.length} fares moved, but planning (${Math.round(planMs.at(-1) / 1000)} s last pass) would end past the search deadline (${Math.round((session.deadline - Date.now()) / 1000)} s left)`);
+          break;
+        }
         const done = [];
         for (const [k, r] of session.cache) { const v = await r; if (Array.isArray(v) && v.length) done.push([k, v]); }
         for (const [k, v] of searches.stale) if (!session.cache.has(k)) done.push([k, v]);
