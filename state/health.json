@@ -1,7 +1,39 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-04T05:06:15Z",
+ "lastSuccess": "2026-12-04T06:05:51Z",
  "runs": [
+  {
+   "at": "2026-12-04T06:05:51Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 185,
+   "failed": 7,
+   "cells": 9321,
+   "priced": 9093,
+   "changes": 6291,
+   "errors": [
+    "HUI-SHA-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "JKT-DAD-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "SGN-HKT-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "SGN-KBV-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "SGN-MNL-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "SGN-OKA-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
+    "DAD-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Nang DAD Hue HUI Filters All filters St"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1287
+   },
+   "due": 863,
+   "pages": 6,
+   "pauses": 4,
+   "skipped": 671,
+   "secondOk": 19,
+   "seconds": 1545,
+   "success": true
+  },
   {
    "at": "2026-12-04T05:06:15Z",
    "egress": "vpn",
@@ -642,41 +674,6 @@
    "secondOk": 22,
    "seconds": 1397,
    "success": true
-  },
-  {
-   "at": "2026-12-03T06:06:16Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 13,
-   "failed": 9,
-   "cells": 741,
-   "priced": 728,
-   "changes": 676,
-   "errors": [
-    "YYJ-HKG-J 20d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-CAN-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-MNL-J 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "DLI-TPE-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "CEB-CTS-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "DLI-HKG-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "MPH-DPS-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "OKA-PNH-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "DLI-LGK-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "controlTries": 3,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 234,
-   "pages": 3,
-   "pauses": 8,
-   "skipped": 212,
-   "secondOk": 1,
-   "seconds": 1554,
-   "success": false
   }
  ]
 }
