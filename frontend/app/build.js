@@ -113,6 +113,21 @@ function searchPlans(x, d0, fares, need, prefs) {
   const keyF = (open, city, done, xs, run, seen) => (((((open.id * nc + cityId.get(city)) * 2 + done) * 4 + xs) * 3 + run) * (all + 1)) + seen;
   const keyOf = (s, seen = s.seen) => keyF(s.open, s.city, s.done, s.xs, s.run, seen);
   let today = 0, fresh = null; // states improved on the day being flown, to fly on from again
+  // n nights in `city` from a state (the stay-a-night step below, without the state): the xs, run and
+  // score it ends with, in wx, wr, ws.
+  let wx = 0, wr = 0, ws = 0;
+  const nights = (city, done, xs, run, score, n) => {
+    for (let i = 0; i < n; i++) {
+      if (!prefs) { if (!done && city === x) xs = 1; continue; }
+      if (!done) { score += PRE_NIGHT; if (city === x) xs = Math.min(xs + 1, 2); }
+      else if (city === x && xs >= 2) {
+        if (xs === 2) xs = 3;
+        else { xs = 1; score += BOTH_ENDS; }
+      }
+      run = Math.min(run + 1, 2);
+    }
+    wx = xs; wr = run; ws = score;
+  };
   // A state is only built (and its prev and hop) once nothing already there beats it: most moves
   // are refused, and each used to allocate all three first (GC was 19% of the planning). The fields
   // come as arguments; hop: kind 0 none (a night), 1 'ow', 2 'rt', 3 'back', 4 'stay' (hx: its late
@@ -191,6 +206,16 @@ function searchPlans(x, d0, fares, need, prefs) {
         for (const [to, ret, price, days] of returnsFrom(s.city, date)) {
           const due = t + days;
           if (due > MAX_DAYS) continue;
+          // A round trip that ends where it began on its return day is refused there (put) when
+          // staying put (the same nights, from this state) scores strictly less in the same state
+          // or the 2+ nights one: it would only fill the tables for days. Not when it lands in
+          // Vietnam before the Hoi An stay (land), nor with cities to see (need).
+          if (!need.length && price > 0 && !(!s.done && to in anchors)) {
+            nights(to, s.done, s.xs, 0, s.score + price + owe, days);
+            const [kxs, kscore] = [wx, ws + (wr === 1 ? ONE_NIGHT : 0)];
+            nights(s.city, s.done, s.xs, s.run, s.score, days);
+            if (wx === kxs && (wr === 0 || wr === 2) && ws < kscore) continue;
+          }
           land(t, to, s.done, openOf(to, s.city, due), s.seen, s.xs, 0, s.cost + price, s.score + price + owe, t, key, 2, s.city, to, date, ret, price, 0);
         }
       }
