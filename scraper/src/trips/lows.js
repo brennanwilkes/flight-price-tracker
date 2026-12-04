@@ -14,9 +14,70 @@
  * And each ticket's price changes over the last 2 days, for its ▲/▼ like the board's (vs 24 h ago):
  * state/ticket-prices.json { 'kind,cabin,route': { dates: [[at, total], …] } }, each ticket's `was`.
  */
+const fs = require('node:fs');
 const path = require('node:path');
 const { readJson, writeJson } = require('../store/routes');
 const { lowestEver, keyOf } = require('./history');
+
+/*
+ * On disk, the two ledgers are compact (they grew past 45 MB and ~1.8 MB a day as plain JSON):
+ * { v: 2, r: { route: [[total, at, day0, gap1, …], …] } }. `at` is epoch seconds when that
+ * round-trips to the same ISO string, else the string; day0 counts days from 2020-01-01 (UTC) and
+ * each later date is its gap from the one before. A key that isn't a date list is kept as a
+ * string in place of the days. The old plain { route: { key: { total, at } } } file is still read.
+ */
+const EPOCH_DAY = Date.UTC(2020, 0, 1) / 864e5;
+const DATES_KEY = /^\d{4}-\d\d-\d\d(,\d{4}-\d\d-\d\d)*$/;
+const dayNo = (d) => Date.parse(d) / 864e5 - EPOCH_DAY;
+const dayStr = (n) => new Date((n + EPOCH_DAY) * 864e5).toISOString().slice(0, 10);
+const atOut = (at) => {
+  const ms = Date.parse(at);
+  return ms % 1000 === 0 && new Date(ms).toISOString() === at ? ms / 1000 : at;
+};
+const atIn = (at) => (typeof at === 'number' ? new Date(at * 1000).toISOString() : at);
+
+function encodeLedger(ledger) {
+  const r = {};
+  for (const [route, entry] of Object.entries(ledger)) {
+    r[route] = Object.entries(entry).map(([key, { total, at }]) => {
+      if (!DATES_KEY.test(key) || key.split(',').some((d) => dayStr(dayNo(d)) !== d)) return [total, atOut(at), key];
+      const days = key.split(',').map(dayNo);
+      return [total, atOut(at), days[0], ...days.slice(1).map((d, i) => d - days[i])];
+    });
+  }
+  return { v: 2, r };
+}
+function decodeLedger(raw) {
+  if (raw?.v !== 2) return raw ?? {};
+  const ledger = {};
+  for (const [route, entries] of Object.entries(raw.r)) {
+    const entry = (ledger[route] = {});
+    for (const [total, at, first, ...gaps] of entries) {
+      let day = first;
+      const key = typeof first === 'string' ? first : [dayStr(day), ...gaps.map((g) => dayStr((day += g)))].join(',');
+      entry[key] = { total, at: atIn(at) };
+    }
+  }
+  return ledger;
+}
+/** Read a ledger file (either format); stats: { bytes, ms } for the build log. */
+function readLedger(file, stats) {
+  const t = Date.now();
+  const ledger = decodeLedger(readJson(file, {}));
+  if (stats) { stats.ms = Date.now() - t; stats.bytes = fs.existsSync(file) ? fs.statSync(file).size : 0; }
+  return ledger;
+}
+function writeLedger(file, ledger, stats) {
+  const t = Date.now();
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, `${JSON.stringify(encodeLedger(ledger))}\n`);
+  if (stats) { stats.ms = Date.now() - t; stats.bytes = fs.statSync(file).size; }
+}
+const countEntries = (ledger) => Object.values(ledger).reduce((n, e) => n + Object.keys(e).length, 0);
+/** One build-log line: what a ledger holds and costs to read and write. */
+function ledgerLine(name, ledger, read, write) {
+  return `${name}: ${countEntries(ledger)} entries, ${Object.keys(ledger).length} routes, ${write.bytes} B on disk (was ${read.bytes} B), read ${read.ms} ms, write ${write.ms} ms`;
+}
 
 const routeOf = (home, cls, r) => keyOf({ home, cls, ...r });
 const ticketRoute = (t) => `${t.kind},${t.cabin},${t.kind === 'multi' ? t.legs.map((l) => `${l.from}-${l.to}`).join(' ') : `${t.from}-${t.to}`}`;
@@ -61,8 +122,9 @@ function prune(ledger, today) {
 function markLows(dataDir, rowsByHome, at, { record: save = true } = {}) {
   const file = path.join(dataDir, 'state', 'lows.json');
   const ticketFile = path.join(dataDir, 'state', 'ticket-lows.json');
-  const ledger = readJson(file, {});
-  const tickets = readJson(ticketFile, {});
+  const lowsRead = {}, ticketsRead = {};
+  const ledger = readLedger(file, lowsRead);
+  const tickets = readLedger(ticketFile, ticketsRead);
   const priceFile = path.join(dataDir, 'state', 'ticket-prices.json');
   const prices = readJson(priceFile, {});
   const dayAgo = Date.parse(at) - DAY;
@@ -107,8 +169,11 @@ function markLows(dataDir, rowsByHome, at, { record: save = true } = {}) {
   if (!save) return;
   prune(ledger, at.slice(0, 10));
   prune(tickets, at.slice(0, 10));
-  writeJson(file, ledger);
-  writeJson(ticketFile, tickets);
+  const lowsWrite = {}, ticketsWrite = {};
+  writeLedger(file, ledger, lowsWrite);
+  writeLedger(ticketFile, tickets, ticketsWrite);
+  console.log(ledgerLine('lows', ledger, lowsRead, lowsWrite));
+  console.log(ledgerLine('ticket lows', tickets, ticketsRead, ticketsWrite));
   prune(prices, at.slice(0, 10));
   trimSeries(prices, Date.parse(at));
   writeJson(priceFile, prices);
@@ -123,4 +188,4 @@ function cellTrips(r, cls) {
   return [...cells, ...cells.flatMap((t) => Object.values(t.fast ?? {}).filter(Boolean))];
 }
 
-module.exports = { markLows, cellTrips };
+module.exports = { markLows, cellTrips, readLedger, writeLedger, encodeLedger, decodeLedger };

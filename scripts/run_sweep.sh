@@ -61,6 +61,42 @@ upload_derived() { # the build's derived/ to the release, then Pages redeploys w
 	fi
 }
 
+# state/lows.json and state/ticket-lows.json (the "lowest ever" markers; 48 MB and +1.8 MB a day in
+# the data branch, a 100 MB hard limit) live in the same release as asset lows.tar.gz, never in the
+# branch's new commits. The branch's copies are the migration source until the first upload. The
+# build never starts without either: fresh lows uploaded over the good ones would reset every marker.
+LOWS_TAR="$REPO_ROOT/.lows.tar.gz"
+LOWS_FILES=(state/lows.json state/ticket-lows.json)
+restore_lows() { # dir: the release's lows over the branch's
+	rm -f "$LOWS_TAR"
+	if have_gh && timeout -k 10 300 gh release download "$RELEASE_TAG" -p lows.tar.gz -O "$LOWS_TAR" --clobber 2>/dev/null && gzip -t "$LOWS_TAR" 2>/dev/null && tar -xzf "$LOWS_TAR" -C "$1" && [[ -s "$1/state/lows.json" ]]; then
+		echo "lows: restored from release $RELEASE_TAG ($(stat -c %s "$LOWS_TAR") B)"
+		touch "$REPO_ROOT/.lows-off"
+	elif [[ -s "$1/state/lows.json" ]]; then
+		echo "lows: no release asset to restore (first run, or the download failed): using the data branch's state/lows.json"
+	else
+		echo "lows: not restored from release $RELEASE_TAG and the data branch has no state/lows.json: stopping (a fresh ledger would reset the markers)" >&2
+		exit 1
+	fi
+}
+upload_lows() { # the build's lows to the release; fails the build step if it can't (the markers would be lost)
+	have_gh || { echo "lows upload skipped (no gh token)"; return 0; }
+	local up="$REPO_ROOT/.upload"
+	mkdir -p "$up"
+	[[ -s "$DATA_DIR/state/lows.json" ]] || { echo "lows upload: no state/lows.json after the build" >&2; return 1; }
+	tar -czf "$up/lows.tar.gz" -C "$DATA_DIR" "${LOWS_FILES[@]}" || { echo "lows upload: tar failed" >&2; return 1; }
+	timeout -k 10 120 gh release view "$RELEASE_TAG" >/dev/null 2>&1 || timeout -k 10 120 gh release create "$RELEASE_TAG" --title "derived/ (latest sweep build)" --notes "The newest build's derived/ files (trips, filters, history, status). Replaced each sweep; Pages deploys them." --prerelease >/dev/null 2>&1 || true
+	for n in 1 2 3; do
+		if timeout -k 10 400 gh release upload "$RELEASE_TAG" "$up/lows.tar.gz" --clobber; then
+			echo "lows uploaded to release $RELEASE_TAG ($(stat -c %s "$up/lows.tar.gz") B)"
+			touch "$REPO_ROOT/.lows-off"
+			return 0
+		fi
+		echo "lows upload: try $n failed" >&2
+	done
+	return 1
+}
+
 if [[ "${1:-}" == snapshot ]]; then
 	rm -rf "$WARM_DIR" && mkdir -p "$WARM_DIR"
 	# Shallow: the data branch's history grows every hour, and a full fetch over the VPN took up
@@ -95,6 +131,8 @@ fi
 # After the checkout and any pull (a pull would refuse over the restored files): the release's
 # derived/ over the branch's, once per job.
 if [[ ! -f "$REPO_ROOT/.derived-restored" ]]; then restore_derived "$DATA_DIR"; touch "$REPO_ROOT/.derived-restored"; fi
+# The build reads and writes the lows: restored once per job, for the steps that build.
+if [[ "${1:-}" != scrape && "${1:-}" != alerts && ! -f "$REPO_ROOT/.lows-restored" ]]; then restore_lows "$DATA_DIR"; touch "$REPO_ROOT/.lows-restored"; fi
 
 commit_push() { # message
 	# derived/ is in the release (restored from it, or uploaded this run): out of the commit, and
@@ -102,6 +140,13 @@ commit_push() { # message
 	if [[ -f "$REPO_ROOT/.derived-off" ]]; then
 		grep -qx 'derived/' "$DATA_DIR/.gitignore" 2>/dev/null || echo 'derived/' >> "$DATA_DIR/.gitignore"
 		git -C "$DATA_DIR" rm -r -q --cached --ignore-unmatch derived >/dev/null
+	fi
+	# The lows are in the release too (restored from it, or uploaded this run): same.
+	if [[ -f "$REPO_ROOT/.lows-off" ]]; then
+		for f in "${LOWS_FILES[@]}"; do
+			grep -qx "$f" "$DATA_DIR/.gitignore" 2>/dev/null || echo "$f" >> "$DATA_DIR/.gitignore"
+			git -C "$DATA_DIR" rm -q --cached --ignore-unmatch "$f" >/dev/null
+		done
 	fi
 	git -C "$DATA_DIR" add -A
 	if git -C "$DATA_DIR" diff --cached --quiet; then
@@ -141,6 +186,9 @@ node scraper/bin/build-trips.js --data "$DATA_DIR" ${BUILD_DEADLINE:+--deadline 
 set -e
 # A build that failed may have left derived/ half written: not uploaded.
 if [[ $rc == 0 ]]; then upload_derived; else echo "derived/ upload skipped: the build failed"; fi
+# The lows the build wrote (a failed build may have left them half written or not written at all:
+# the release keeps the last good ones). An upload that fails fails the step.
+if [[ $rc == 0 ]]; then upload_lows || rc=1; else echo "lows upload skipped: the build failed"; fi
 commit_push "build $(date -u +%FT%TZ)"
 fi
 

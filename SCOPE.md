@@ -154,6 +154,10 @@ the builder searches every combination and the dashboard shows the best N.
   these exact dates were cheaper before (bad). Tile corner on the board; the ticket stub spells out
   the earlier prices. Each ticket in the trip view is marked the same way against its own lows
   (`state/ticket-lows.json`), with what it cost before under it: which leg moved the total.
+  Both files are compact (v2: day offsets and epoch seconds; the old plain JSON is still read) and
+  live in the release `derived-latest` as asset `lows.tar.gz`, not in new data-branch commits
+  (the plain file reached 48 MB, +1.8 MB a day, against GitHub's 100 MB limit). The build restores
+  them first (the data branch's copy only until the first upload) and stops when it has neither.
   Cheaper before by about the same price or less gets no ○/● (board, stubs and tickets alike).
   Spelled out as "Lowest seen" (★ any dates, ☆ these dates) or "Lowest seen: $X" (○ the any-dates
   low, ● bold: the same-dates low): the mark, filled or not, tells which; no dates; ● alone.
