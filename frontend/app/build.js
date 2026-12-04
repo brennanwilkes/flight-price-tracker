@@ -157,6 +157,7 @@ function searchPlans(x, d0, fares, need, prefs) {
     if (!done && city in anchors && best[t]?.get(keyF(open, city, done, xs, run, seen))?.score === score) { // t past MAX_DAYS: put refused it
       const key = keyF(open, city, done, xs, run, seen);
       for (const [w, g] of Object.entries(anchors)) {
+        if (open !== NONE && w !== open.b) continue; // an open return is flown back from its far end only: elsewhere the state waits for nothing
         const days = anchors[city] + HOI_AN_NIGHTS + g; // from landing at `city` to flying out of `w`
         put(t + days, w, 1, open, seen | bit(city) | bit(w), xs, 2, cost, score, t, key, 4, city, w, null, null, 0, days);
       }
