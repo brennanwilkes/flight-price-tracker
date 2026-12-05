@@ -1,7 +1,46 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-05T00:06:14Z",
+ "lastSuccess": "2026-12-05T01:05:46Z",
  "runs": [
+  {
+   "at": "2026-12-05T01:05:46Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 191,
+   "failed": 4,
+   "cells": 9885,
+   "priced": 9428,
+   "changes": 3958,
+   "errors": [
+    "CXR-PQC-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Nha Trang CXR Phú Quốc PQC Filters All fil",
+    "PQC-CXR-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Phú Quốc PQC Nha Trang CXR Filters All fil",
+    "PQC-KBV-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Phú Quốc PQC Krabi KBV Filters All filters",
+    "SYX-BWN-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Sanya SYX · Haikou HAK Bandar Seri Begawan"
+   ],
+   "controlTries": 2,
+   "network": {
+    "checked": 100,
+    "kept": 48,
+    "failed": 3,
+    "routes": 1277
+   },
+   "due": 686,
+   "pages": 6,
+   "tries": 216,
+   "blocks": {
+    "graph": 17,
+    "page": 0,
+    "firstAfterS": 430,
+    "firstAfterTries": 47
+   },
+   "pauses": 2,
+   "pausedMs": 240000,
+   "skipped": 489,
+   "secondOk": 13,
+   "deferred": 2,
+   "seconds": 1432,
+   "success": true
+  },
   {
    "at": "2026-12-05T00:06:14Z",
    "egress": "vpn",
@@ -741,39 +780,6 @@
    "skipped": 684,
    "secondOk": 24,
    "seconds": 1546,
-   "success": true
-  },
-  {
-   "at": "2026-12-04T01:09:29Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 121,
-   "failed": 8,
-   "cells": 5710,
-   "priced": 5492,
-   "changes": 4419,
-   "errors": [
-    "YYJ-CEB-J 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-ICN-Y 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "CEB-CXR-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "CAN-SIN-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "CJU-SYX-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SGN-HKG-Y 4d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "MFM-LGK-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Macao MFM Langkawi LGK Filters All filters",
-    "HKG-SGN-Y 11d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 1072,
-   "pages": 6,
-   "pauses": 7,
-   "skipped": 943,
-   "secondOk": 35,
-   "seconds": 1558,
    "success": true
   }
  ]
