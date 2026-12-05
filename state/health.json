@@ -1,7 +1,39 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-05T18:05:56Z",
+ "lastSuccess": "2026-12-05T19:06:05Z",
  "runs": [
+  {
+   "at": "2026-12-05T19:06:05Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 106,
+   "failed": 0,
+   "cells": 4970,
+   "priced": 3088,
+   "changes": 1991,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 110,
+   "pages": 3,
+   "tries": 140,
+   "blocks": {
+    "graph": 34,
+    "page": 0,
+    "firstAfterS": 21,
+    "firstAfterTries": 2
+   },
+   "pauses": 2,
+   "pausedMs": 240000,
+   "secondOk": 26,
+   "deferred": 4,
+   "seconds": 991,
+   "success": true
+  },
   {
    "at": "2026-12-05T18:05:56Z",
    "egress": "vpn",
@@ -748,43 +780,6 @@
    "skipped": 926,
    "secondOk": 43,
    "seconds": 1500,
-   "success": true
-  },
-  {
-   "at": "2026-12-04T19:06:48Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 61,
-   "failed": 12,
-   "cells": 2556,
-   "priced": 2555,
-   "changes": 149,
-   "errors": [
-    "YVR-SIN-J 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-SGN-J 20d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-TYO-J 14d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-SIN-J 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-TPE-J 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-BKK-Y 21d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "YVR-DAD-J 19d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "YVR-SHA-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-OSA-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-OSA-J 15d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "YVR-CAN-J 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-CAN-J 14d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 100,
-    "kept": 48,
-    "failed": 37,
-    "routes": 1280
-   },
-   "due": 1145,
-   "pages": 6,
-   "pauses": 6,
-   "skipped": 1072,
-   "secondOk": 15,
-   "seconds": 1572,
    "success": true
   }
  ]
