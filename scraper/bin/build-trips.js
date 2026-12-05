@@ -796,6 +796,31 @@ async function main() {
     if (arg('booking-cache')) saveBookings(arg('booking-cache'), bookings);
   })().catch((e) => console.log(`booking pages beside the scrape: ${e.message}`));
   console.log(`search cache: ${searches.cache.size} under ${SEARCH_HOURS} h old, ${searches.stale.size} up to ${STALE_DAYS} days, ${[...searches.lands.values()].filter((d) => d > 0).length} flights landing a day or more on`);
+  // Beside the scrape, unless WARM_PLAN=1: no plan and no walk, only the last build's queue past the
+  // search runner's head, WARM_PREFETCH_PAGES pages at a time until the deadline. Planning and its
+  // walk made 11-109 searches a run (10-90% of cells not walked by the deadline) plus ~40 ahead of
+  // the plan, for ~10 GB beside the scrape's Chrome: at the window's 182 days they were killed every
+  // run (OOM, cgroup or V8 heap, Dec 4 5:05-8:05 pm). The build walks every cell after the scrape.
+  if (warm && details0 && process.env.WARM_PLAN !== '1') {
+    const list = (searches.last?.all ?? []).slice(RUNNER_REACH);
+    const workers = Number(process.env.WARM_PREFETCH_PAGES ?? PAGES.warm);
+    let st = null;
+    if (list.length && workers > 0) {
+      const b = await openBrowserThread({ lean: true });
+      try {
+        searches.cache.homes = config.origins;
+        const a = prefetch(searches.cache, list, (q, o) => b.shoppingResults(q, o), { pages: PAGES.warm, workers, deadline: warm });
+        await a.done;
+        st = a.st;
+      } finally { await b.close(); }
+    }
+    await saveSearches(arg('search-cache'), searches, generatedAt);
+    await warmBooking;
+    const se = Number(process.env.SCRAPE_UNTIL) * 1000;
+    console.log(`checks beside the scrape: ${st ? `${st.made} searches past the runner's head (${st.started - st.made} started that came to nothing: ${st.empty} empty, ${st.failed} failed; ${st.skipped} of ${st.entries} already made), ${st.keys.size} cache keys added, ${workers} pages at a time in ${Math.round(st.ms / 1000)} s` : 'no searches (no queue past the runner\'s head)'}; done ${Math.round((Date.now() - t0) / 1000)} s in, ${Math.round((Date.now() - warm) / 1000)} s past their deadline${se ? `, ${Math.round((Date.now() - se) / 1000)} s past the scrape's` : ''}`);
+    lap('checks beside the scrape done');
+    return;
+  }
   const now = Date.now();
   const load = () => ({ dataDir, now, checked: checked(), lands: searches.lands });
   let fares = loadFares(dataDir, config, load());
