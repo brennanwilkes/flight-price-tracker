@@ -4,7 +4,67 @@ Goal: every board cell and every filter-view ticket proven against a real flight
 booking page, with a recheck soon after its listed price moves. Two runners only (two IPs); no
 more runners or VPN configs. Times are Vancouver (UTC−7).
 
-## Check-in (written Nov 19, 10 am; read this first)
+## Check-in (Dec 5, 2 pm; read this first, the Nov 19 one below is history)
+
+`node scripts/run-stats.mjs 12`. Live since Dec 5 noon:
+- **Walk holds:** the trip a cell showed last build ranks 3% better (`STICK`), and dates already searched rank 1% better (`STICK_CACHED`).
+- **Held flights:** a ticket's last outbound costs 3% less in the flight choice, and its last return stays while it connects no worse (`derived/shown-trips.json.gz`).
+- **Checks beside the scrape:** prefetch only.
+
+Measured (the 12:05 pm build, the first with `STICK_CACHED`; the 1:05 pm build, the first with the holds, against the builds before):
+
+| Per build | Before (Dec 4-5) | 12:05 pm | 1:05 pm |
+|---|---|---|---|
+| Cells moved to another trip | ~239k | 239k | 143k (242k kept the shown trip; 11.7k of those over a trip 1.3% cheaper, median) |
+| Walk time | ~980 s | 979 s | 716 s |
+| Flips in the booking queue (board / filters) | 251-279 / 363-395 | 241 / 363 | 213 / 255 |
+| New tickets in the booking queue (board / filters) | ~1,800-2,100 / ~3,200-4,200 | 1,814 / 3,219 | 1,964 / 3,137 |
+| New search lookups | 3,263-4,366 | 2,785 | 2,986 |
+| Search backlog after the build | 8,536-9,755 | 8,283 | 7,794 (first fall) |
+
+- The holds work on cells, but booking churn barely moved.
+  - **Flips:** the ones left are all "not planned now". The last trip isn't a candidate this build at all, so a stronger hold won't keep it, and `STICK` stays 3%.
+  - **Where churn comes from:** other dates on the route (~1,500 a build), board↔filter tier moves (~1,170, which cost no page), and other outbound flights on the same dates (~970). The last group is Google listing other flights, not our pick.
+- **Booking today:** every due ticket is checked each run (0-33 left), at ~4,360 pages a run. The filter order already fits capacity: listed price moved, then never checked, then oldest check.
+- **Via-only searches:** a 72 h rule wouldn't save anything. The search runner already starts ~980 board refreshes a run against ~15 via refreshes.
+
+Sale catch now: share booking-checked within 6 h / 12 h, the 1:05 pm build (the 12 runs before, in brackets):
+
+| | board | filters |
+|---|---|---|
+| YVR J | 96 / 98 (81-98 / 94-100) | 86 / 93 (58-86 / 83-94) |
+| YVR Y | 95 / 99 (80-95 / 90-99) | 86 / 93 (72-86 / 84-93) |
+| YYJ J | 68 / 95 (61-71 / 90-96) | 60 / 91 (46-60 / 84-93) |
+| YYJ Y | 60 / 91 (42-60 / 78-96) | 57 / 88 (44-61 / 77-93) |
+
+Projections. These are estimates: demand scales with departure days (60 of 182 have fares, +1 a day). Measured churn is unchanged, so the drop I estimated for the holds is not counted.
+
+| Per run | Now (60 d) | ~Dec 26 (~81 d, ×1.35) | Full window (182 d, ~Apr 2027, ×3.03) |
+|---|---|---|---|
+| Booking pages due | ~4,620 | ~6,200 | ~14,000 |
+| Booking capacity | ~4,400-4,600 | same | same |
+| Searches to keep 24/48 h fresh | ~920 | ~1,240 | ~2,790 |
+| Search supply | runner ~1,360, plus the build's ~560 plain and ~280 browser pages, plus ~300 beside the scrape | same | same |
+| Booking queue cap (20,000) left out | ~2,500 | ~7,000 | ~52,600 |
+
+Expected catch within 6 h / 12 h:
+
+| | ~Dec 26 | Full window |
+|---|---|---|
+| Board YVR | ~90-95 / 95+ | ~85-95 / 95, if the board fits (board alone ~3,500 pages a run) |
+| Board YYJ | ~60-70 / 90 | ~50-65 / 80-90 |
+| Filters YVR | ~65-80 / 85-90 | ~15-25 / 25-40 (48 h ~70-85) |
+| Filters YYJ | ~45-55 / 75-85 | below that, and most fall outside the queue cap |
+
+- **Searches:** stay ahead until ~100 days. Then the board refresh stretches toward ~30-40 h, and a 20%+ sale that Google lists still shows at the next search of its date.
+
+Open levers at the full window, biggest first:
+1. **Queue cap.** The board alone (~25k tickets at 182 days) passes the 20,000 cap. This is the build's memory and size limit, and filters outside it are never booking-checked.
+2. **Unplanned flips.** Keep last build's shown trip as a candidate while its fares still exist. Worth ~400 tickets a build, ~10% of churn.
+3. **Search waste.** ~14.5k plain searches a day are fresh for dates the next build didn't use ("route used, other dates"), plus ~5k full lists where the plain form was used.
+4. **Booking pace: not a lever.** The 1.1 s floor (`--gap-min`, sweep.yml) is Google's hourly per-IP limit. One IP was rejected after ~1,100 pages at 1.2 a second (Dec 4). So ~4,400-4,600 pages a run is the ceiling for two IPs, and every booking saving has to come from fewer tickets due.
+
+## Check-in (written Nov 19, 10 am; history)
 
 `node scripts/run-stats.mjs 24` (Vancouver time). Its "Agency-only sale caught" table is the
 goal metric: per group, the share of board (b:) and filters (f:) itineraries booking-checked
