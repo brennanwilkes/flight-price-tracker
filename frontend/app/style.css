@@ -392,7 +392,10 @@ main h3:first-child { margin-top: 8px; }
 .legend { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 .legend button { width: 100%; display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 8px;
   border-radius: 7px; background: var(--cell); border: 1px solid var(--line); color: var(--text); font: 500 11px var(--mono); cursor: pointer; text-align: left; }
-.legend i { width: 10px; height: 10px; border-radius: 3px; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.legend i.dot { border-radius: 0; height: 2px; background: repeating-linear-gradient(90deg, var(--c) 0 2px, transparent 2px 4px); }
+.legend-head { margin: 12px 0 0; color: var(--muted); font: 500 11px var(--mono); }
+.legend-head + .legend { margin-top: 6px; }
 .legend span { overflow-wrap: anywhere; } /* whole route names, wrapping */
 @media (max-width: 520px) { .legend { grid-template-columns: 1fr; } }
 .legend b { font-weight: 700; }

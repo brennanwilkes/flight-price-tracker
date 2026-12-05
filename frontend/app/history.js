@@ -1,9 +1,9 @@
 // History tab: the board's top routes over time, from derived/history-days-<HOME>.json (each
 // cell's daily low, from the build's derived/history/*.csv: a row whenever a cell's total changes).
 // Business and economy sit an order of magnitude apart, so each class
-// gets its own charts (one axis each): the MAX_SERIES long-haul pairs (in, out) with the lowest
-// prices ever recorded, and beside it the MAX_SERIES cheapest on the board now (a pair can be in
-// both), one line per pair, its rows with throw-ins folded in (the
+// gets its own chart (one axis each): the MAX_SERIES long-haul pairs (in, out) with the lowest
+// prices ever recorded and the MAX_SERIES cheapest on the board now, together (a pair in both is
+// one line), one line per pair, its rows with throw-ins folded in (the
 // cheapest at each moment; a price holds until the next change). Drawn one point a day, the
 // day's low (local days): hourly changes made the lines unreadable. History is kept per
 // route overall (the board's own cells), so the month filter picks the routes, not the values;
@@ -12,7 +12,7 @@
 import { rowName } from './cities.js';
 
 const CHART_JS = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
-const MAX_SERIES = 5; // lines per chart (the palette holds 8; each chart's legend names its own)
+const MAX_SERIES = 5; // pairs per list; a chart holds both lists, up to 10 lines
 const CLASSES = [['hybrid', 'Business'], ['economy', 'Economy']];
 // Fixed y ranges, so the axis holds still as lines are shown and hidden; a price outside runs
 // along the edge, dashed.
@@ -114,17 +114,24 @@ export async function renderHistory(el, base, home, view, priority = 'hybrid', l
       if (x.trip && (!p.trip || x.trip.total < p.trip.total)) { p.trip = x.trip; p.tripOf = x.r; }
     }
     const all = [...pairs.values()];
-    const ever = all.sort((a, b) => a.low - b.low).slice(0, MAX_SERIES).map((p) => ({ ...p, shown: p.low }));
-    const now = all.filter((p) => p.trip).sort((a, b) => a.trip.total - b.trip.total).slice(0, MAX_SERIES).map((p) => ({ ...p, shown: p.trip.total }));
-    return [{ id: `${cls}-ever`, cls, name: `${name} · cheapest ever`, top: ever }, { id: `${cls}-now`, cls, name: `${name} · cheapest now`, top: now }];
-  }).flat();
-  el.innerHTML = picks.map(({ id, name, top }) => `
+    // One chart: the union of both lists, one line per pair (a pair in both is one line, named in
+    // both legend groups).
+    const ever = all.sort((a, b) => a.low - b.low).slice(0, MAX_SERIES);
+    const now = all.filter((p) => p.trip).sort((a, b) => a.trip.total - b.trip.total).slice(0, MAX_SERIES);
+    const top = [...new Set([...ever, ...now])];
+    const groups = [['cheapest ever', ever.map((p) => [top.indexOf(p), p.low])], ['cheapest now', now.map((p) => [top.indexOf(p), p.trip.total])]];
+    return { id: cls, cls, name, top, groups };
+  });
+  // Up to 10 lines on 8 hues: lines 9 and 10 take hues 1 and 2, dotted (line and swatch).
+  const hue = (i) => `--s${(i % 8) + 1}`;
+  el.innerHTML = picks.map(({ id, name, top, groups }) => `
     <section class="panel chart">
       <h3>${name}</h3>
       ${top.length ? `<div class="chart-box"><canvas data-panel="${id}" role="img" aria-label="${name}: price over time, ${top.length} routes"></canvas></div>
-      <ol class="legend">${top.map(({ r, shown }, i) => `
-        <li><button type="button" data-panel="${id}" data-i="${i}" aria-pressed="true"><i style="background: var(--s${i + 1})"></i><span>${esc(rowName(r))}</span><b>${money(shown)}</b></button></li>`).join('')}
-      </ol>` : `<p class="note">${view.via ? 'No history for these via cities.' : 'No history yet.'}</p>`}
+      ${groups.map(([head, items]) => `<h4 class="legend-head">${head}</h4>
+      <ol class="legend">${items.map(([i, price]) => `
+        <li><button type="button" data-panel="${id}" data-i="${i}" aria-pressed="true"><i class="${i >= 8 ? 'dot' : ''}" style="--c: var(${hue(i)})"></i><span>${esc(rowName(top[i].r))}</span><b>${money(price)}</b></button></li>`).join('')}
+      </ol>`).join('')}` : `<p class="note">${view.via ? 'No history for these via cities.' : 'No history yet.'}</p>`}
     </section>`).join('');
 
   for (const c of charts.splice(0)) c.destroy();
@@ -145,9 +152,9 @@ export async function renderHistory(el, base, home, view, priority = 'hybrid', l
       data: {
         datasets: top.map(({ r, trip, tripOf }, i) => ({
           label: rowName(r), route: { trip, tripOf }, data: days[i].map((v, j) => ({ x: times[j], y: clip(v.y), price: v.y, who: v.who })),
-          cubicInterpolationMode: 'monotone', borderColor: tok(`--s${i + 1}`), borderWidth: 2,
+          cubicInterpolationMode: 'monotone', borderColor: tok(hue(i)), borderWidth: 2, borderDash: i >= 8 ? [2, 3] : [],
           segment: { borderDash: (ctx) => (days[i][ctx.p1DataIndex].held || clip(days[i][ctx.p0DataIndex].y) !== days[i][ctx.p0DataIndex].y ? [4, 4] : undefined) },
-          pointRadius: 0, pointHoverRadius: 5, pointHoverBackgroundColor: tok(`--s${i + 1}`), pointHoverBorderColor: tok('--panel'), pointHoverBorderWidth: 2,
+          pointRadius: 0, pointHoverRadius: 5, pointHoverBackgroundColor: tok(hue(i)), pointHoverBorderColor: tok('--panel'), pointHoverBorderWidth: 2,
         })),
       },
       options: {
@@ -213,14 +220,13 @@ export async function renderHistory(el, base, home, view, priority = 'hybrid', l
   // A legend entry shows only its line; tapping it again while it's alone brings the rest back.
   for (const b of el.querySelectorAll('.legend button')) {
     b.addEventListener('click', () => {
+      // A line can be named in both groups: its buttons move together.
       const chart = charts.find((c) => c.canvas.dataset.panel === b.dataset.panel);
-      const all = [...b.closest('.legend').querySelectorAll('button')];
-      const alone = all.every((x) => (x.getAttribute('aria-pressed') === 'true') === (x === b));
-      for (const x of all) {
-        const on = alone || x === b;
-        chart.setDatasetVisibility(Number(x.dataset.i), on);
-        x.setAttribute('aria-pressed', String(on));
-      }
+      const me = Number(b.dataset.i);
+      const n = chart.data.datasets.length;
+      const alone = Array.from({ length: n }, (_, i) => chart.isDatasetVisible(i) === (i === me)).every(Boolean);
+      for (let i = 0; i < n; i++) chart.setDatasetVisibility(i, alone || i === me);
+      for (const x of b.closest('.panel').querySelectorAll('.legend button')) x.setAttribute('aria-pressed', String(alone || Number(x.dataset.i) === me));
       chart.update();
     });
   }
