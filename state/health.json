@@ -1,7 +1,40 @@
 {
- "consecutiveFailures": 1,
+ "consecutiveFailures": 2,
  "lastSuccess": "2026-12-05T05:06:26Z",
  "runs": [
+  {
+   "at": "2026-12-05T07:06:01Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 0,
+   "failed": 6,
+   "cells": 0,
+   "priced": 0,
+   "changes": 0,
+   "errors": [
+    "CJU-CTS-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Jeju-si CJU Sapporo CTS Filters All filter",
+    "YVR-CEB-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Cebu City CEB Filters Al",
+    "YVR-TYO-Y 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Tokyo NRT HND Filters All",
+    "YVR-TYO-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Tokyo NRT HND Filters Al",
+    "YVR-DPS-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Denpasar DPS Filters All",
+    "YVR-TYO-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Tokyo NRT HND Filters All"
+   ],
+   "controlTries": 4,
+   "network": {
+    "checked": 100,
+    "kept": 35,
+    "failed": 13,
+    "routes": 1276
+   },
+   "due": 759,
+   "pages": 6,
+   "tries": 18,
+   "pauses": 3,
+   "pausedMs": 840000,
+   "skipped": 753,
+   "seconds": 1556,
+   "success": false
+  },
   {
    "at": "2026-12-05T06:06:06Z",
    "egress": "vpn",
@@ -756,45 +789,6 @@
    "skipped": 1114,
    "secondOk": 5,
    "seconds": 1576,
-   "success": false
-  },
-  {
-   "at": "2026-12-04T07:05:55Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 30,
-   "failed": 13,
-   "cells": 1721,
-   "priced": 1618,
-   "changes": 556,
-   "errors": [
-    "YVR-TYO-Y 16d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "DPS-KUL-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "CXR-TPE-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "DPS-LGK-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "DLI-KUL-Y-OW: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "DLI-DPS-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "DPS-MFM-Y-OW: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "DPS-TPE-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "FUK-BJS-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "DPS-PEN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "FUK-BKK-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "FUK-CAN-Y-OW: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "DPS-MPH-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Denpasar DPS Caticlan MPH · Kalibo KLO Fil"
-   ],
-   "controlTries": 2,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 1093,
-   "pages": 6,
-   "pauses": 8,
-   "skipped": 1050,
-   "secondOk": 7,
-   "seconds": 1634,
    "success": false
   }
  ]
