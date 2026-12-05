@@ -120,7 +120,9 @@ class Pacer {
     else if (cpu > o.hardCpu) why = 'cpu';
     if (why) return this._backoff(why) ? `back off: ${why}` : `signal: ${why}`;
     if (this.cooldown > 0) { this.cooldown--; return 'cooldown'; }
-    const ok = n >= o.minPages && (errRate ?? w.errors / n) < o.errLimit / 4 && cpu < o.maxCpu && heldMs < 0.1 * dt
+    // Speeds up under half the error limit (a quarter held the search runner at its 3 s ceiling all
+    // run on its ~10% of queries Google rejects at any pace, Dec 4 4:05 pm).
+    const ok = n >= o.minPages && (errRate ?? w.errors / n) < o.errLimit / 2 && cpu < o.maxCpu && heldMs < 0.1 * dt
       && (!judged || this.base == null || med <= o.slowHold * this.base) && (w.replies < 10 || w.rejects / w.replies < o.rejectLimit / 2);
     if (!ok) return 'hold';
     // Rate under 80% of 1/gap: the slots, not the gap, hold it down.
@@ -170,10 +172,10 @@ function cpuMeter(os = require('node:os')) {
 }
 
 /** Pacer options from the runner's argv: --gap-min, --gap-max, --slots-max, --max-cpu (defaults per runner). */
-function pacerOpts(arg, { gap, slots, maxSlots, minGap = 400, maxGap = 3000 }, cpus = require('node:os').cpus().length) {
+function pacerOpts(arg, { gap, slots, maxSlots, minGap = 400, maxGap = 3000, errLimit = DEFAULTS.errLimit }, cpus = require('node:os').cpus().length) {
   return {
     gap, slots, maxSlots: Number(arg('slots-max', maxSlots)), minGap: Number(arg('gap-min', minGap)), maxGap: Number(arg('gap-max', maxGap)),
-    maxCpu: Number(arg('max-cpu', 0.75 * cpus)), hardCpu: 0.93 * cpus,
+    maxCpu: Number(arg('max-cpu', 0.75 * cpus)), hardCpu: 0.93 * cpus, errLimit: Number(arg('err-limit', errLimit)),
   };
 }
 

@@ -37,7 +37,9 @@ const pct = (a, q) => (a.length ? `${(a.toSorted((x, y) => x - y)[Math.floor(q *
   // up to --slots-max slots unless --adapt 0 (fixed).
   const gapStart = Number(arg('gap', 1500));
   const slotsStart = Number(arg('pages', 3));
-  const pacer = new Pacer(arg('adapt', '1') !== '0' ? pacerOpts(arg, { gap: gapStart, slots: slotsStart, maxSlots: 14 }) : { gap: gapStart, minGap: gapStart, maxGap: gapStart, slots: slotsStart, maxSlots: slotsStart });
+  // Error limit 40%: ~10% of searches are rejected (GetShoppingResults, per query) whatever the pace:
+  // 10-12% at a 3 s gap, 6-9% at 1.7-2.3 s (Dec 4 4:05 pm); 19% in a run of 1,364 at the old fixed pace.
+  const pacer = new Pacer(arg('adapt', '1') !== '0' ? pacerOpts(arg, { gap: gapStart, slots: slotsStart, maxSlots: 14, errLimit: 0.4 }) : { gap: gapStart, minGap: gapStart, maxGap: gapStart, slots: slotsStart, maxSlots: slotsStart });
   const slots = pacer.maxSlots;
   const sessionMax = Number(arg('session-pages', 300));
   const out = arg('out');

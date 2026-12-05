@@ -41,10 +41,12 @@ jobs:
       # logged OOM kill of the build, not a runner that stops answering (run_sweep.sh build).
       BUILD_MEM_MAX: 13G
       # The checks beside the scrape share the machine with the scrape's Chrome: their own scope (with
-      # any Chrome they start) and a heap under it (run_sweep.sh warm). Planning peaked at RSS 3.95 GB
-      # after the Dec 4 cuts; killed here, only the checks are lost, not the runner and the hour.
-      WARM_MEM_MAX: 8G
-      WARM_HEAP_MB: 5632
+      # any Chrome they start) and a heap under it (run_sweep.sh warm); killed here, only the checks are
+      # lost, not the runner and the hour. In CI planning ends at heap 4.6 GB, RSS 7.45 GB (852k trips,
+      # Dec 4 23:31Z): 8G with their Chrome was OOM-killed at 22:05Z and 23:05Z. The rest of the machine:
+      # the scrape's Chrome peaked at ~4.2 GB beside ~0.4 GB of runner, 15.7 GB in all.
+      WARM_MEM_MAX: 10G
+      WARM_HEAP_MB: 6656
       PHASE_FILE: ${{ github.workspace }}/.phase
       # Real Chrome (the runner image has it), not Playwright's bundled Chromium: only a real Chrome
       # that doesn't say it's automated is shown every seller's price (2026-11-11: Trip.com $2,785
@@ -180,7 +182,7 @@ jobs:
           warm=$!
           rc=0
           scripts/run_sweep.sh scrape "${args[@]}" 2>&1 | tee sweep.log || rc=$?
-          wait "$warm" || echo "checks beside the scrape failed (exit $?)"
+          wait "$warm" || { echo "checks beside the scrape failed (exit $?); their last lines:"; tail -5 warm.log; }
           sed 's/^/[checks] /' warm.log | tee -a sweep.log | grep -E 'planned|details|beside|search|rror' || true
           exit "$rc"
 

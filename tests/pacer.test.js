@@ -87,6 +87,14 @@ test('a few errors in a small window are judged over the last 40 pages (search, 
   assert.strictEqual(p.stat.backoffs.errors, undefined);
 });
 
+test('a steady ~13% of rejected searches under a 40% limit still speeds up (search, Dec 4 4:05 pm)', () => {
+  const { p, step } = rig({ errLimit: 0.4 });
+  const go = () => { for (let i = 0; i < 2; i++) p.record({ ok: false, ms: 9000 }); return step({}, 13); };
+  for (let i = 0; i < 3; i++) go();
+  assert.match(go(), /shorter gap|add slot/);
+  assert.strictEqual(p.stat.backoffs.errors, undefined);
+});
+
 test('one quick window does not make normal pages "slow" (search pages, Dec 4)', () => {
   const { p, step } = rig();
   for (let i = 0; i < 6; i++) step({}, 12, 8000); // normal: 8 s pages
