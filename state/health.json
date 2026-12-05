@@ -1,7 +1,40 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-05T16:06:35Z",
+ "lastSuccess": "2026-12-05T17:06:21Z",
  "runs": [
+  {
+   "at": "2026-12-05T17:06:21Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 306,
+   "failed": 0,
+   "cells": 14423,
+   "priced": 14377,
+   "changes": 1457,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 468,
+   "pages": 6,
+   "tries": 371,
+   "blocks": {
+    "graph": 63,
+    "page": 0,
+    "firstAfterS": 20,
+    "firstAfterTries": 5
+   },
+   "pauses": 3,
+   "pausedMs": 360000,
+   "skipped": 157,
+   "secondOk": 55,
+   "deferred": 5,
+   "seconds": 1344,
+   "success": true
+  },
   {
    "at": "2026-12-05T16:06:35Z",
    "egress": "vpn",
@@ -754,33 +787,6 @@
    "secondOk": 3,
    "seconds": 1519,
    "success": false
-  },
-  {
-   "at": "2026-12-04T17:05:57Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 203,
-   "failed": 3,
-   "cells": 10403,
-   "priced": 10218,
-   "changes": 5850,
-   "errors": [
-    "YVR-HKG-Y 14d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "ICN-GUM-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "HKG-GUM-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 100,
-    "kept": 60,
-    "failed": 7,
-    "routes": 1281
-   },
-   "due": 1161,
-   "pages": 6,
-   "skipped": 955,
-   "secondOk": 17,
-   "seconds": 1333,
-   "success": true
   }
  ]
 }
