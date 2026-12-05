@@ -87,6 +87,8 @@ const STAND_TRIES = 2 * TRIES; // candidates walked for a proven trip to show wh
 // and its own searches: Dec 5); the sales worth catching are 20%+ (Brennan: up to 5% is fine).
 // The walk also stops once nothing left can beat a proven shown trip: fewer checks.
 const STICK = Number(process.env.STICK ?? 0.03);
+// An unsearched candidate is walked only if it ranks CACHED better than the searched ones (verify).
+const CACHED = Number(process.env.STICK_CACHED ?? 0.01);
 const SHOWN_FILE = 'shown-trips.json.gz';
 const tripKey = (t) => t.tickets.map(fareKey).join(' ');
 function loadShown(dataDir) {
@@ -226,8 +228,11 @@ function searchWaste(at, used, now) {
   let fresh = 0, unused = 0;
   for (const [k, when] of at) {
     if (now - Date.parse(when) >= searchHours(k) * 3600e3) continue;
+    // One browser page keeps the search's two keys (its list as both, details.js plainThenPage):
+    // counted once, as pages. Counted per key, 13k a build showed as "other form used" (Dec 5).
+    if (k.startsWith('full ') && at.get(base(k)) === when) continue;
     fresh++;
-    if (used.has(k)) continue;
+    if (used.has(k) || (at.get(`full ${k}`) === when && used.has(`full ${k}`))) continue;
     unused++;
     const q = JSON.parse(base(k));
     const kind = k.startsWith('full ') ? 'full' : q.after ? 'window' : q.selected ? 'return' : 'plain';
@@ -487,13 +492,23 @@ function breathe() {
 
 async function verify(byHome, trips, { cache, browser, listed, deadline, pages, warm = false, shown = null }) {
   const t0 = Date.now();
-  const st = { cells: 0, cut: 0, replaced: 0, unresolved: 0, unknown: 0, searches: 0, failed: 0, late: 0, none: 0, stay: 0, detailsMs: 0, standIn: 0, standInNone: 0, standInOver: [], kept: 0, held: 0, heldBy: [], shownCands: 0 };
+  const st = { cells: 0, cut: 0, replaced: 0, unresolved: 0, unknown: 0, searches: 0, failed: 0, late: 0, none: 0, stay: 0, detailsMs: 0, standIn: 0, standInNone: 0, standInOver: [], kept: 0, held: 0, heldBy: [], stopped: 0 };
   // A shown trip ranks STICK of its total better (STICK): walked earlier, and kept over a trip
   // that beats it by less. Memoized beside the trip (a key on it would be written out with it).
+  // A trip whose searches are all made (fresh or stale) ranks CACHED of its total better: an
+  // unsearched date is walked (searched) only if it ranks more than that better. ~30k searches a
+  // day went to dates the next build didn't use (search waste: route used, other dates, Dec 5).
+  // Both are memoized (the walk asks millions of times); the rank itself is live (a checked trip's
+  // total moves to its listed price).
   const memo = new WeakMap();
-  const isShown = (t) => { if (!shown) return false; let v = memo.get(t); if (v === undefined) memo.set(t, (v = shown.has(tripKey(t)))); return v; };
-  const rk = (t) => rankOf(t) - (isShown(t) ? STICK * t.total : 0);
-  const byRk = (list) => (shown ? list.slice().sort((a, b) => rk(a) - rk(b)) : list);
+  const bonus = (t) => {
+    let v = memo.get(t);
+    if (v === undefined) memo.set(t, (v = (shown?.has(tripKey(t)) ? STICK : 0) + (CACHED && searched(cache, t) ? CACHED : 0)));
+    return v;
+  };
+  const isShown = (t) => !!shown && shown.has(tripKey(t));
+  const rk = (t) => rankOf(t) - bonus(t) * t.total;
+  const byRk = (list) => list.slice().sort((a, b) => rk(a) - rk(b));
   const cellsOf = (r, base) => CLASSES.filter((c) => r[c]).flatMap((cls) => {
     const all = byRk(r.cands[cls]);
     return [
@@ -527,6 +542,8 @@ async function verify(byHome, trips, { cache, browser, listed, deadline, pages, 
       p.cand = overall(next, trips, p.month);
       return true;
     }
+    // Telemetry: walks the holds ended (the next candidate ranked better unheld, not held).
+    if (next && p.i < TRIES && p.best && rankOf(next) < rankOf(p.best)) st.stopped++;
     // The best's return isn't searched yet (a new outbound: the search takes a run or two, and
     // its cell was hidden meanwhile: 286-870 cells, Nov 16). The walk goes on for the best trip
     // that is proven already, to show until then: only candidates whose searches are all made
@@ -909,7 +926,7 @@ async function main() {
         console.log(`details round ${details.rounds}: ${s.cells} cells${s.cut ? ` (${s.cut} not walked, past the deadline)` : ''},${s.replaced} moved to another trip (connects, or cheaper as listed), ${s.unresolved} with none that connects, ${s.unknown} hidden with no flights checked; ${s.searches} searches${s.late ? ` (${s.late} skipped, out of time)` : ''}, ${s.none} flights not listed yet, ${s.stay} trips with a short Hoi An stay; ${moved.length} fares listed at a new price; ${s.ms}ms (checks ${Math.round(s.detailsMs / 1000)} s, event loop delay ${s.lag}, long-haul caps ${Math.round(s.fastMs / 1000)} s, past the search deadline ${Math.round(Math.max(0, Date.now() - session.deadline) / 1000)} s)`);
         const over = s.standInOver.toSorted((a, b) => a - b);
         console.log(`details round ${details.rounds}, cells whose best trip's return isn't searched yet: ${s.standIn} show their best proven trip meanwhile${over.length ? ` (over the best's unproven price: ${(100 * over[Math.floor(over.length / 2)]).toFixed(1)}% median, ${(100 * over.at(-1)).toFixed(1)}% most)` : ''}, ${s.standInNone} had one picked that didn't prove; the rest stay hidden (priced as listed: return not searched)`);
-        if (session.shown) { const by = s.heldBy.toSorted((a, b) => a - b); console.log(`details round ${details.rounds}, shown trips held: ${s.kept} cells kept the trip shown before, ${s.held} of them over a cheaper connecting trip${by.length ? ` (cheaper by ${(100 * by[Math.floor(by.length / 2)]).toFixed(1)}% median, ${(100 * by.at(-1)).toFixed(1)}% most)` : ''}`); }
+        { const by = s.heldBy.toSorted((a, b) => a - b); console.log(`details round ${details.rounds}, holds: ${s.stopped} walks ended early (the next candidate ranked better unheld: shown ${(100 * STICK).toFixed(0)}%, searched ${(100 * CACHED).toFixed(0)}%); ${s.kept} cells kept the trip shown before, ${s.held} of them over a cheaper connecting trip${by.length ? ` (cheaper by ${(100 * by[Math.floor(by.length / 2)]).toFixed(1)}% median, ${(100 * by.at(-1)).toFixed(1)}% most)` : ''}`); }
         if (warm || !moved.length || details.rounds >= ROUNDS || Date.now() > session.deadline) break;
         // Planning again takes about as long as the last pass (~11 min a pass at the window's full
         // 182 days, Dec 4 projection): started too near the deadline it would run the build past the
