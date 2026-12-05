@@ -822,6 +822,10 @@ async function main() {
   lap(`${trips.length} trips planned (planning ${Math.round(planMs[0] / 1000)} s)`);
   let { vias, byHome } = viewsOf(trips);
   lap(`rows for ${vias.length} vias`);
+  // Beside the scrape the walk runs once and never plans again: the fares go before its Chrome
+  // opens. Held, node sat at RSS 7.8 GB after planning and the walk's Chrome took the 10G scope
+  // over it (OOM-killed 24 min in, 6:05 pm Vancouver, Dec 4).
+  if (warm) { fares = null; await new Promise((r) => setTimeout(r, 0)); lap('details beside the scrape: fares let go'); }
   let details = null;
   if (details0) {
     // Searches whose page inlines no results are asked again in a real page (gflights/flights.js).
@@ -839,7 +843,7 @@ async function main() {
         const s = await verify(byHome, trips, session);
         details = { ...s, rounds: details.rounds + 1, browser: details.browser, searches: details.searches + s.searches, failed: details.failed + s.failed, late: details.late + s.late, ms: details.ms + s.ms };
         // Fares listed at another price than they were planned at: plan again with what's listed.
-        const moved = [...session.listed].filter(([k, p]) => { const was = fareOf(fares, k); return was != null && Math.abs(p - was) > Math.max(2, was * 0.01); });
+        const moved = warm ? [] : [...session.listed].filter(([k, p]) => { const was = fareOf(fares, k); return was != null && Math.abs(p - was) > Math.max(2, was * 0.01); });
         for (const [k, price] of session.listed) checkedLog[k] = { price, at: generatedAt, searched: session.listed.at?.get(k) ?? generatedAt };
         session.listed.clear();
         session.listed.at?.clear();
