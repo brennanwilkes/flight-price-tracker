@@ -1,7 +1,37 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-05T11:06:11Z",
+ "lastSuccess": "2026-12-05T12:06:33Z",
  "runs": [
+  {
+   "at": "2026-12-05T12:06:33Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 319,
+   "failed": 0,
+   "cells": 17233,
+   "priced": 16285,
+   "changes": 8871,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 822,
+   "pages": 6,
+   "tries": 333,
+   "blocks": {
+    "graph": 14,
+    "page": 0,
+    "firstAfterS": 30,
+    "firstAfterTries": 10
+   },
+   "skipped": 503,
+   "secondOk": 14,
+   "seconds": 1300,
+   "success": true
+  },
   {
    "at": "2026-12-05T11:06:11Z",
    "egress": "vpn",
