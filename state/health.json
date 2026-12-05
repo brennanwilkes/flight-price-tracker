@@ -1,7 +1,39 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-05T17:06:21Z",
+ "lastSuccess": "2026-12-05T18:05:56Z",
  "runs": [
+  {
+   "at": "2026-12-05T18:05:56Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 132,
+   "failed": 0,
+   "cells": 7042,
+   "priced": 6725,
+   "changes": 5016,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 197,
+   "pages": 3,
+   "tries": 148,
+   "blocks": {
+    "graph": 16,
+    "page": 0,
+    "firstAfterS": 102,
+    "firstAfterTries": 14
+   },
+   "pauses": 2,
+   "pausedMs": 360000,
+   "skipped": 65,
+   "secondOk": 16,
+   "seconds": 1344,
+   "success": true
+  },
   {
    "at": "2026-12-05T17:06:21Z",
    "egress": "vpn",
@@ -754,39 +786,6 @@
    "secondOk": 15,
    "seconds": 1572,
    "success": true
-  },
-  {
-   "at": "2026-12-04T18:06:32Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 11,
-   "failed": 7,
-   "cells": 468,
-   "priced": 463,
-   "changes": 92,
-   "errors": [
-    "YVR-TPE-Y 15d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-HAN-Y 19d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-TPE-Y 16d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "DAD-YYJ-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "HAN-YYJ-Y-OW: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "YYJ-DAD-Y 21d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "YYJ-CAN-Y 20d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address"
-   ],
-   "controlTries": 3,
-   "network": {
-    "checked": 100,
-    "kept": 40,
-    "failed": 44,
-    "routes": 1281
-   },
-   "due": 1073,
-   "pages": 6,
-   "pauses": 5,
-   "skipped": 1055,
-   "secondOk": 3,
-   "seconds": 1519,
-   "success": false
   }
  ]
 }
