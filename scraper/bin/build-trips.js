@@ -75,6 +75,8 @@ const { markLows, cellTrips } = require('../src/trips/lows');
 const { turnover } = require('../src/trips/turnover');
 const { applyMulti, multiCache, multiSaving } = require('../src/trips/multi');
 const { buildTripsThreaded } = require('../src/trips/threads');
+// Planning threads: every CPU unless PLAN_THREADS (the checks beside the scrape plan on 2, for memory).
+const PLAN_THREADS = Number(process.env.PLAN_THREADS) || undefined;
 
 const CLASSES = ['hybrid', 'economy'];
 const TRIES = 10;
@@ -815,7 +817,7 @@ async function main() {
     } catch (e) { console.log(`searches ahead of the plan: not started (${e.message})`); }
   }
   const planT0 = Date.now(); // telemetry: planning time against the walk's budget (details round line)
-  let trips = await buildTripsThreaded(fares, load());
+  let trips = await buildTripsThreaded(fares, load(), PLAN_THREADS);
   const planMs = [Date.now() - planT0];
   lap(`${trips.length} trips planned (planning ${Math.round(planMs[0] / 1000)} s)`);
   let { vias, byHome } = viewsOf(trips);
@@ -862,7 +864,7 @@ async function main() {
         // The last round's trips and rows out first: planning holds a whole second set otherwise.
         trips = null; byHome = null; vias = null;
         const replanT0 = Date.now();
-        trips = await buildTripsThreaded(fares, load());
+        trips = await buildTripsThreaded(fares, load(), PLAN_THREADS);
         planMs.push(Date.now() - replanT0);
         ({ vias, byHome } = viewsOf(trips));
         lap(`planned again (planning ${Math.round(planMs.at(-1) / 1000)} s)`);
