@@ -825,7 +825,9 @@ async function main() {
   // Beside the scrape the walk runs once and never plans again: the fares go before its Chrome
   // opens. Held, node sat at RSS 7.8 GB after planning and the walk's Chrome took the 10G scope
   // over it (OOM-killed 24 min in, 6:05 pm Vancouver, Dec 4).
-  if (warm) { fares = null; await new Promise((r) => setTimeout(r, 0)); lap('details beside the scrape: fares let go'); }
+  // A full collection then (--expose-gc, run_sweep.sh warm): without it the heap kept climbing,
+  // 4.5 -> 5.2 GB with the fares let go (7:05 pm), and the lap shows what the walk really starts on.
+  if (warm) { fares = null; await new Promise((r) => setTimeout(r, 0)); global.gc?.(); lap('details beside the scrape: fares let go'); }
   let details = null;
   if (details0) {
     // Searches whose page inlines no results are asked again in a real page (gflights/flights.js).

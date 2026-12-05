@@ -131,7 +131,7 @@ if [[ "${1:-}" == warm ]]; then
 	# Beside the scrape's Chrome (peak 7.9 GB, Dec 4 2:05 pm; MemAvailable fell to 2.1 GB of 16 here):
 	# its own cap (WARM_MEM_MAX) and a V8 heap under it, so it collects before the cgroup kills it.
 	mem_cap "${WARM_MEM_MAX:-}" "$WARM_DIR" "checks beside the scrape"
-	[[ ${#cap[@]} -gt 0 && -n "${WARM_HEAP_MB:-}" ]] && export NODE_OPTIONS="--max-old-space-size=$WARM_HEAP_MB"
+	[[ ${#cap[@]} -gt 0 && -n "${WARM_HEAP_MB:-}" ]] && export NODE_OPTIONS="--max-old-space-size=$WARM_HEAP_MB --expose-gc"
 	# Planning on 2 threads, not 4: each loads its own fares (heap 0.5-0.8 GB), beside the main
 	# process's 5 GB and this scope's Chrome; on 4 the scope was OOM-killed a few seconds into
 	# planning even at 10G (Dec 4 5:05 pm). The searches ahead of the plan run the whole time.
