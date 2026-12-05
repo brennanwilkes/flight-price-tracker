@@ -81,6 +81,17 @@ const PLAN_THREADS = Number(process.env.PLAN_THREADS) || undefined;
 const CLASSES = ['hybrid', 'economy'];
 const TRIES = 10;
 const STAND_TRIES = 2 * TRIES; // candidates walked for a proven trip to show while the best's return is searched (verify)
+// A trip the last build showed keeps its cell unless another is more than STICK of its price
+// cheaper (verify: its rank less STICK × its total). Unheld, a cell flipped between trips within
+// 1% of each other (~750 queued tickets a build left for a near-twin, each new one a booking page
+// and its own searches: Dec 5); the sales worth catching are 20%+ (Brennan: up to 5% is fine).
+// The walk also stops once nothing left can beat a proven shown trip: fewer checks.
+const STICK = Number(process.env.STICK ?? 0.03);
+const SHOWN_FILE = 'shown-trips.json.gz';
+const tripKey = (t) => t.tickets.map(fareKey).join(' ');
+function loadShown(dataDir) {
+  try { return new Set(JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dataDir, 'derived', SHOWN_FILE))))); } catch { return null; }
+}
 const FAST_PRIO = 100 * TRIES; // after every rank's searches (ranks 0-9)
 const MAX_FILE_BYTES = 95e6; // GitHub refuses a pushed file over 100 MB
 const THROW_INS = 4; // rows per crossing and class besides the one with its cheapest
@@ -474,20 +485,29 @@ function breathe() {
   return (turn ??= new Promise((r) => setImmediate(() => { turn = null; breath = Date.now(); r(); })));
 }
 
-async function verify(byHome, trips, { cache, browser, listed, deadline, pages, warm = false }) {
+async function verify(byHome, trips, { cache, browser, listed, deadline, pages, warm = false, shown = null }) {
   const t0 = Date.now();
-  const st = { cells: 0, cut: 0, replaced: 0, unresolved: 0, unknown: 0, searches: 0, failed: 0, late: 0, none: 0, stay: 0, detailsMs: 0, standIn: 0, standInNone: 0, standInOver: [] };
-  const cellsOf = (r, base) => CLASSES.filter((c) => r[c]).flatMap((cls) => [
-    { rank: base + (r.top?.[cls] ? 0 : r.city?.[cls] ? 1 : 2), cls, cands: r.cands[cls], cand: r[cls], put: (t) => { r[cls] = t; } },
-    ...Object.entries(r.months).filter(([, m]) => m[cls]).map(([month, m]) => {
-      const cands = r.cands[cls].filter((t) => t.depart.startsWith(month));
-      return { rank: base + (r.top?.[cls] ? 3 : 4), cls, month, cands, cand: overall(cands[0], trips, month), put: (t) => { m[cls] = t; } };
-    }),
-    ...Object.entries(r.bands ?? {}).filter(([, b]) => b[cls]).map(([band, b]) => {
-      const cands = r.cands[cls].filter((t) => bandOf(t.days) === Number(band));
-      return { rank: base + 4, cls, cands, cand: overall(cands[0], trips), put: (t) => { b[cls] = t; } };
-    }),
-  ]);
+  const st = { cells: 0, cut: 0, replaced: 0, unresolved: 0, unknown: 0, searches: 0, failed: 0, late: 0, none: 0, stay: 0, detailsMs: 0, standIn: 0, standInNone: 0, standInOver: [], kept: 0, held: 0, heldBy: [], shownCands: 0 };
+  // A shown trip ranks STICK of its total better (STICK): walked earlier, and kept over a trip
+  // that beats it by less. Memoized beside the trip (a key on it would be written out with it).
+  const memo = new WeakMap();
+  const isShown = (t) => { if (!shown) return false; let v = memo.get(t); if (v === undefined) memo.set(t, (v = shown.has(tripKey(t)))); return v; };
+  const rk = (t) => rankOf(t) - (isShown(t) ? STICK * t.total : 0);
+  const byRk = (list) => (shown ? list.slice().sort((a, b) => rk(a) - rk(b)) : list);
+  const cellsOf = (r, base) => CLASSES.filter((c) => r[c]).flatMap((cls) => {
+    const all = byRk(r.cands[cls]);
+    return [
+      { rank: base + (r.top?.[cls] ? 0 : r.city?.[cls] ? 1 : 2), cls, cands: all, cand: all[0] === r.cands[cls][0] ? r[cls] : overall(all[0], trips), put: (t) => { r[cls] = t; } },
+      ...Object.entries(r.months).filter(([, m]) => m[cls]).map(([month, m]) => {
+        const cands = all.filter((t) => t.depart.startsWith(month));
+        return { rank: base + (r.top?.[cls] ? 3 : 4), cls, month, cands, cand: overall(cands[0], trips, month), put: (t) => { m[cls] = t; } };
+      }),
+      ...Object.entries(r.bands ?? {}).filter(([, b]) => b[cls]).map(([band, b]) => {
+        const cands = all.filter((t) => bandOf(t.days) === Number(band));
+        return { rank: base + 4, cls, cands, cand: overall(cands[0], trips), put: (t) => { b[cls] = t; } };
+      }),
+    ];
+  });
   const cells = [...byHome].flatMap(([view, rows]) => rows.flatMap((r) => cellsOf(r, view.endsWith('|') ? 0 : 5)))
     .map((p) => ({ ...p, i: 0, best: null, first: null }));
   st.cells = cells.length;
@@ -498,12 +518,12 @@ async function verify(byHome, trips, { cache, browser, listed, deadline, pages, 
     p.first ??= p.cand;
     if (p.cand.connects) (p.checked ??= []).push(p.cand);
     if (p.cand.connects === null) p.unknown = true;
-    if (p.cand.connects && !(p.best && rankOf(p.best) <= rankOf(p.cand))) p.best = p.cand;
+    if (p.cand.connects && !(p.best && rk(p.best) <= rk(p.cand))) p.best = p.cand;
     // The best whose returns are searched already: it can be shown this build.
-    if (p.cand.connects && returnsReady(cache, p.cand) && !(p.shown && rankOf(p.shown) <= rankOf(p.cand))) p.shown = p.cand;
+    if (p.cand.connects && returnsReady(cache, p.cand) && !(p.shown && rk(p.shown) <= rk(p.cand))) p.shown = p.cand;
     let next = p.cands[++p.i];
     // conn is only known once checked: a candidate's rank can only rise from its builder rank.
-    if (next && p.i < TRIES && !(p.best && rankOf(next) >= rankOf(p.best))) {
+    if (next && p.i < TRIES && !(p.best && rk(next) >= rk(p.best))) {
       p.cand = overall(next, trips, p.month);
       return true;
     }
@@ -512,7 +532,7 @@ async function verify(byHome, trips, { cache, browser, listed, deadline, pages, 
     // that is proven already, to show until then: only candidates whose searches are all made
     // (no search added), up to STAND_TRIES.
     if (p.best && p.shown !== p.best) {
-      for (; next && p.i < STAND_TRIES && !(p.shown && rankOf(next) >= rankOf(p.shown)); next = p.cands[++p.i]) {
+      for (; next && p.i < STAND_TRIES && !(p.shown && rk(next) >= rk(p.shown)); next = p.cands[++p.i]) {
         const cand = overall(next, trips, p.month);
         if (!searched(cache, cand)) continue;
         p.cand = cand;
@@ -528,6 +548,13 @@ async function verify(byHome, trips, { cache, browser, listed, deadline, pages, 
     // (interleaved, they took ~1,000 returns a build from via cells: 2026-11-09, hidden 1.4k → 2.1k).
     if (p.best && p.rank < 5 && !warm) { const best = p.best; backs.push(backs.at(-1).then(() => fastOf({ ...p, best }, cache, FAST_PRIO + p.rank))); }
     p.put(p.best);
+    // Telemetry: cells kept on the trip shown before, and those held over a connecting trip that
+    // ranks better unheld (by how much, of the shown trip's total).
+    if (p.best && isShown(p.best)) {
+      st.kept++;
+      const beat = (p.checked ?? []).filter((c) => c !== p.best && rankOf(c) < rankOf(p.best));
+      if (beat.length) { st.held++; st.heldBy.push(1 - Math.min(...beat.map((c) => c.total)) / p.best.total); }
+    }
     if (!p.best) st[p.unknown ? 'unknown' : 'unresolved']++;
     else if (p.best !== p.first) st.replaced++;
     return false;
@@ -863,7 +890,8 @@ async function main() {
       console.log(`searches ahead of the plan: ${a.made} made in the ${Math.round((Date.now() - planT0) / 1000)} s of planning (${a.started - a.made} started that came to nothing: ${a.empty} empty, ${a.failed} failed; ${a.skipped} of the ${a.entries} queued behind the runner's head already made), ${a.keys.size} cache keys added`);
     }
     searches.cache.homes = config.origins; // telemetry (details.js returnMiss)
-    const session = { cache: searches.cache, browser: (q, opts) => { details.browser++; return chrome.shoppingResults(q, opts); }, listed: new Map(), deadline: warm ?? deadline - DETAILS_RESERVE, pages: warm ? PAGES.warm : PAGES.build, warm: !!warm };
+    const session = { cache: searches.cache, browser: (q, opts) => { details.browser++; return chrome.shoppingResults(q, opts); }, listed: new Map(), deadline: warm ?? deadline - DETAILS_RESERVE, pages: warm ? PAGES.warm : PAGES.build, warm: !!warm, shown: loadShown(dataDir) };
+    console.log(`shown trips: ${session.shown ? `${session.shown.size} from the last build, held unless beaten by over ${(100 * STICK).toFixed(0)}%` : "none from the last build (first build with them): no cell held"}`);
     details = { browser: 0, rounds: 0, searches: 0, failed: 0, late: 0, ms: 0 };
     try {
       for (;;) {
@@ -878,6 +906,7 @@ async function main() {
         console.log(`details round ${details.rounds}: ${s.cells} cells${s.cut ? ` (${s.cut} not walked, past the deadline)` : ''},${s.replaced} moved to another trip (connects, or cheaper as listed), ${s.unresolved} with none that connects, ${s.unknown} hidden with no flights checked; ${s.searches} searches${s.late ? ` (${s.late} skipped, out of time)` : ''}, ${s.none} flights not listed yet, ${s.stay} trips with a short Hoi An stay; ${moved.length} fares listed at a new price; ${s.ms}ms (checks ${Math.round(s.detailsMs / 1000)} s, event loop delay ${s.lag}, long-haul caps ${Math.round(s.fastMs / 1000)} s, past the search deadline ${Math.round(Math.max(0, Date.now() - session.deadline) / 1000)} s)`);
         const over = s.standInOver.toSorted((a, b) => a - b);
         console.log(`details round ${details.rounds}, cells whose best trip's return isn't searched yet: ${s.standIn} show their best proven trip meanwhile${over.length ? ` (over the best's unproven price: ${(100 * over[Math.floor(over.length / 2)]).toFixed(1)}% median, ${(100 * over.at(-1)).toFixed(1)}% most)` : ''}, ${s.standInNone} had one picked that didn't prove; the rest stay hidden (priced as listed: return not searched)`);
+        if (session.shown) { const by = s.heldBy.toSorted((a, b) => a - b); console.log(`details round ${details.rounds}, shown trips held: ${s.kept} cells kept the trip shown before, ${s.held} of them over a cheaper connecting trip${by.length ? ` (cheaper by ${(100 * by[Math.floor(by.length / 2)]).toFixed(1)}% median, ${(100 * by.at(-1)).toFixed(1)}% most)` : ''}`); }
         if (warm || !moved.length || details.rounds >= ROUNDS || Date.now() > session.deadline) break;
         // Planning again takes about as long as the last pass (~11 min a pass at the window's full
         // 182 days, Dec 4 projection): started too near the deadline it would run the build past the
@@ -1164,6 +1193,15 @@ async function main() {
   // Via views first: every view is marked against the lows before this build, then the main ones record.
   for (const [v, rows] of Object.entries(views(false))) markLows(dataDir, { [v.split('|')[0]]: rows }, generatedAt, { record: false });
   markLows(dataDir, Object.fromEntries(Object.entries(views(true)).map(([v, rows]) => [v.slice(0, -1), rows])), generatedAt);
+  // Every trip shown (any view, cell, month, band, cap), for the next build's walk (STICK).
+  try {
+    const keys = new Set();
+    const add = (t) => { if (!t?.tickets) return; keys.add(tripKey(t)); for (const f of Object.values(t.fast ?? {})) if (f?.tickets) keys.add(tripKey(f)); };
+    for (const rows of byHome.values()) for (const r of rows) for (const cls of CLASSES) { add(r[cls]); for (const m of [...Object.values(r.months ?? {}), ...Object.values(r.bands ?? {})]) add(m[cls]); }
+    fs.mkdirSync(path.join(dataDir, 'derived'), { recursive: true });
+    fs.writeFileSync(path.join(dataDir, 'derived', SHOWN_FILE), zlib.gzipSync(JSON.stringify([...keys])));
+    console.log(`shown trips: ${keys.size} kept for the next build's walk`);
+  } catch (e) { console.log(`shown trips: not kept (${e.message})`); }
   fs.rmSync(path.join(dataDir, 'derived', 'via'), { recursive: true, force: true });
   fs.mkdirSync(path.join(dataDir, 'derived', 'via'), { recursive: true });
   for (const [view, rows] of byHome) {
