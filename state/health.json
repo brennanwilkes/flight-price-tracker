@@ -1,7 +1,41 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-05T03:06:09Z",
+ "lastSuccess": "2026-12-05T04:06:33Z",
  "runs": [
+  {
+   "at": "2026-12-05T04:06:33Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 43,
+   "failed": 0,
+   "cells": 1940,
+   "priced": 1939,
+   "changes": 214,
+   "errors": [],
+   "controlTries": 3,
+   "network": {
+    "checked": 100,
+    "kept": 39,
+    "failed": 44,
+    "routes": 1276
+   },
+   "due": 503,
+   "pages": 6,
+   "tries": 112,
+   "blocks": {
+    "graph": 35,
+    "page": 34,
+    "firstAfterS": 449,
+    "firstAfterTries": 6
+   },
+   "pauses": 8,
+   "pausedMs": 960000,
+   "skipped": 442,
+   "secondOk": 13,
+   "deferred": 18,
+   "seconds": 1558,
+   "success": true
+  },
   {
    "at": "2026-12-05T03:06:09Z",
    "egress": "vpn",
@@ -759,39 +793,6 @@
    "skipped": 837,
    "secondOk": 16,
    "seconds": 1512,
-   "success": true
-  },
-  {
-   "at": "2026-12-04T04:06:11Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 197,
-   "failed": 8,
-   "cells": 9637,
-   "priced": 9437,
-   "changes": 7146,
-   "errors": [
-    "CNX-HAN-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-TPE-Y 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SGN-BKK-Y 9d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SGN-DAD-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SYX-OKA-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SGN-KUL-Y 3d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SGN-KUL-Y 10d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YYJ-OSA-Y 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Osaka KIX ITM Filters All "
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 1174,
-   "pages": 6,
-   "pauses": 4,
-   "skipped": 969,
-   "secondOk": 28,
-   "seconds": 1485,
    "success": true
   }
  ]
