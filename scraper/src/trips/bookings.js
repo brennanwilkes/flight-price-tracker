@@ -398,4 +398,4 @@ function againLine(s) {
   return `; rechecked ${n} (median ${h.toFixed(0)} h on): ${Object.entries(s.again).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${v} ${k}`).join(', ')}${s.quietDrop ? `; biggest drop with the listed price unmoved ${s.quietDrop.what}` : ''}`;
 }
 
-module.exports = { loadBookings, saveBookings, applyBookings, stripBookings, bookingCandidates, bookingPass, passLine, dueWhy, dueLine, listedOf, keyOf, boardHold, freshLine, BOARD_HOURS, FILTER_HOURS, BOOKING_HOURS };
+module.exports = { loadBookings, saveBookings, applyBookings, stripBookings, bookingCandidates, bookingPass, passLine, dueWhy, dueLine, listedOf, keyOf, legsKey, boardHold, freshLine, BOARD_HOURS, FILTER_HOURS, BOOKING_HOURS };

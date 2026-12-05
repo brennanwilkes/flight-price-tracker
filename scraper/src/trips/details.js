@@ -37,9 +37,18 @@ const viewOf = (p) => { const x = p % RETURN_PRIO; return x < 50 ? 0 : x < 100 ?
 // Lists served from cache.stale: their flights and times hold, their prices are only a hint.
 const STALE = new WeakSet();
 // Booking-page prices (bookings.js), applied to every search's rows as they come in (useBookings).
-const { applyBookings } = require('./bookings');
+const { applyBookings, legsKey } = require('./bookings');
 let bookings = null;
 const useBookings = (map) => { bookings = map; };
+// The flights the last build showed for each ticket ("<fareKey>|out" / "|back" → legsKey), held
+// unless another option is more than `stick` of its price cheaper (useHeld; build-trips.js STICK).
+// The booking page's key is the flights: an outbound swapped for a near-twin was a new booking page
+// and a new return search (320 board and 744 filter tickets a build, Dec 5).
+let held = null;
+let stick = 0;
+const useHeld = (map, s) => { held = map; stick = s; };
+const heldKey = (f) => held?.get(`${fareKey(f.ticket)}|${f.dir}`);
+const isHeld = (f, o) => { const k = heldKey(f); return !!k && !!o.legs && legsKey(o.legs) === k; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SLOW_PAGE_MS = 60_000; // retries and full lists: some searches (YYJ business returns) take Google > 30 s
 
@@ -107,13 +116,14 @@ function plan(flights, lists, stay = null) {
   };
   for (const [i, f] of flights.entries()) {
     const opts = lists[i];
+    const hk = heldKey(f); // the flights shown before for this ticket and way, if any
     if (opts.error || !opts.length) { close(i); picks[i] = opts.error ? null : { miss: 'none' }; continue; }
     const next = [];
     for (const o of opts.slice().sort((a, b) => a.price - b.price || a.min - b.min)) {
       let best = null;
       if (layer) for (const p of layer) if (fits(stay, i, p.o, o) && (!best || p.cost < best.cost)) best = p;
       if (layer && !best) continue;
-      next.push({ o, cost: (best?.cost ?? 0) + priceOf(f, o) + connPen(f, o), prev: best });
+      next.push({ o, cost: (best?.cost ?? 0) + priceOf(f, o) * (hk && o.legs && legsKey(o.legs) === hk ? 1 - stick : 1) + connPen(f, o), prev: best });
     }
     if (!next.length) { close(i); picks[i] = { miss: 'connection' }; continue; }
     layer = next;
@@ -599,7 +609,11 @@ function settle(trip, flights, lists, chosen) {
       const [prev, next] = [chosen[i - 1], chosen[i + 1]].map((p) => (p?.legs ? p : null));
       const ok = lists[i].filter((o) => (!prev || fits(trip.stay, i, prev, o)) && (!next || fits(trip.stay, i + 1, o, next)));
       const same = ok.filter((o) => o.airlines.some((a) => airlines.includes(a)));
-      pick = { ...(same.length ? same : ok).slice().sort((a, b) => connPen(f, a) - connPen(f, b) || a.price - b.price)[0], likely: true };
+      const pool = same.length ? same : ok;
+      const top = pool.slice().sort((a, b) => connPen(f, a) - connPen(f, b) || a.price - b.price)[0];
+      // The return shown before, while it connects no worse (useHeld).
+      const was = top && pool.find((o) => isHeld(f, o));
+      pick = { ...(was && connPen(f, was) <= connPen(f, top) ? was : top), likely: true };
     }
     picks.push(pick);
     conn += connPen(f, pick);
@@ -767,4 +781,4 @@ function prefetch(cache, entries, browser, { pages, workers = 2, deadline = Infi
   return { st, done, stop: () => { st.stopped = true; } };
 }
 
-module.exports = { viewOf, useBookings, listedPrice, listedOnly, unlistedWhy, addDetails, prefetch, returnsDone, returnsFor, returnsReady, searched, flightsOf, capped, longestOf, slots, Late, STALE };
+module.exports = { viewOf, useBookings, useHeld, plan, listedPrice, listedOnly, unlistedWhy, addDetails, prefetch, returnsDone, returnsFor, returnsReady, searched, flightsOf, capped, longestOf, slots, Late, STALE };

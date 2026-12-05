@@ -62,8 +62,8 @@ const { graphTickets, searchTies, TRIED_HOURS } = require('../src/trips/ties');
 const { similarCount, scoreOf, rowId, bandOf } = require('../../frontend/app/build.js');
 const { CITIES, airportsOf, isPacific } = require('../../frontend/app/cities.js');
 const { recordHistory, valuesAt, keyOf, writeHistoryDays } = require('../src/trips/history');
-const { viewOf, addDetails, prefetch, returnsDone, returnsFor, returnsReady, searched, capped, longestOf, listedOnly, unlistedWhy, useBookings } = require('../src/trips/details');
-const { loadBookings, saveBookings, applyBookings, stripBookings, bookingCandidates, bookingPass, passLine, listedOf, keyOf: bookingKey, boardHold, BOOKING_HOURS } = require('../src/trips/bookings');
+const { viewOf, addDetails, prefetch, returnsDone, returnsFor, returnsReady, searched, capped, longestOf, listedOnly, unlistedWhy, useBookings, useHeld } = require('../src/trips/details');
+const { loadBookings, saveBookings, applyBookings, stripBookings, bookingCandidates, bookingPass, passLine, listedOf, keyOf: bookingKey, legsKey, boardHold, BOOKING_HOURS } = require('../src/trips/bookings');
 const { inCabin, bookingUrl, canary } = require('../src/gflights/booking');
 const { openBrowserThread } = require('../src/gflights/browser-thread');
 const { monitorEventLoopDelay } = require('node:perf_hooks');
@@ -90,7 +90,7 @@ const STICK = Number(process.env.STICK ?? 0.03);
 const SHOWN_FILE = 'shown-trips.json.gz';
 const tripKey = (t) => t.tickets.map(fareKey).join(' ');
 function loadShown(dataDir) {
-  try { return new Set(JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dataDir, 'derived', SHOWN_FILE))))); } catch { return null; }
+  try { const d = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dataDir, 'derived', SHOWN_FILE)))); return { trips: new Set(d.trips ?? []), flights: new Map(Object.entries(d.flights ?? {})) }; } catch { return null; }
 }
 const FAST_PRIO = 100 * TRIES; // after every rank's searches (ranks 0-9)
 const MAX_FILE_BYTES = 95e6; // GitHub refuses a pushed file over 100 MB
@@ -890,8 +890,11 @@ async function main() {
       console.log(`searches ahead of the plan: ${a.made} made in the ${Math.round((Date.now() - planT0) / 1000)} s of planning (${a.started - a.made} started that came to nothing: ${a.empty} empty, ${a.failed} failed; ${a.skipped} of the ${a.entries} queued behind the runner's head already made), ${a.keys.size} cache keys added`);
     }
     searches.cache.homes = config.origins; // telemetry (details.js returnMiss)
-    const session = { cache: searches.cache, browser: (q, opts) => { details.browser++; return chrome.shoppingResults(q, opts); }, listed: new Map(), deadline: warm ?? deadline - DETAILS_RESERVE, pages: warm ? PAGES.warm : PAGES.build, warm: !!warm, shown: loadShown(dataDir) };
-    console.log(`shown trips: ${session.shown ? `${session.shown.size} from the last build, held unless beaten by over ${(100 * STICK).toFixed(0)}%` : "none from the last build (first build with them): no cell held"}`);
+    const session = { cache: searches.cache, browser: (q, opts) => { details.browser++; return chrome.shoppingResults(q, opts); }, listed: new Map(), deadline: warm ?? deadline - DETAILS_RESERVE, pages: warm ? PAGES.warm : PAGES.build, warm: !!warm, shown: null };
+    const prevShown = loadShown(dataDir);
+    session.shown = prevShown?.trips ?? null;
+    useHeld(prevShown?.flights ?? null, STICK);
+    console.log(`shown trips: ${prevShown ? `${prevShown.trips.size} trips and ${prevShown.flights.size} tickets' flights from the last build, held unless beaten by over ${(100 * STICK).toFixed(0)}%` : "none from the last build (first build with them): none held"}`);
     details = { browser: 0, rounds: 0, searches: 0, failed: 0, late: 0, ms: 0 };
     try {
       for (;;) {
@@ -1196,11 +1199,17 @@ async function main() {
   // Every trip shown (any view, cell, month, band, cap), for the next build's walk (STICK).
   try {
     const keys = new Set();
-    const add = (t) => { if (!t?.tickets) return; keys.add(tripKey(t)); for (const f of Object.values(t.fast ?? {})) if (f?.tickets) keys.add(tripKey(f)); };
-    for (const rows of byHome.values()) for (const r of rows) for (const cls of CLASSES) { add(r[cls]); for (const m of [...Object.values(r.months ?? {}), ...Object.values(r.bands ?? {})]) add(m[cls]); }
+    const flights = {}; // "<fareKey>|out" / "|back" → legsKey (details.js useHeld); the board's views first
+    const one = (t) => {
+      keys.add(tripKey(t));
+      for (const x of t.tickets) for (const dir of ['out', 'back']) { const legs = x.flights?.[dir]?.legs; if (legs?.length) flights[`${fareKey(x)}|${dir}`] ??= legsKey(legs); }
+    };
+    const add = (t) => { if (!t?.tickets) return; one(t); for (const f of Object.values(t.fast ?? {})) if (f?.tickets) one(f); };
+    const order = [...byHome].sort(([a], [b]) => b.endsWith('|') - a.endsWith('|'));
+    for (const [, rows] of order) for (const r of rows) for (const cls of CLASSES) { add(r[cls]); for (const m of [...Object.values(r.months ?? {}), ...Object.values(r.bands ?? {})]) add(m[cls]); }
     fs.mkdirSync(path.join(dataDir, 'derived'), { recursive: true });
-    fs.writeFileSync(path.join(dataDir, 'derived', SHOWN_FILE), zlib.gzipSync(JSON.stringify([...keys])));
-    console.log(`shown trips: ${keys.size} kept for the next build's walk`);
+    fs.writeFileSync(path.join(dataDir, 'derived', SHOWN_FILE), zlib.gzipSync(JSON.stringify({ trips: [...keys], flights })));
+    console.log(`shown trips: ${keys.size} trips and ${Object.keys(flights).length} tickets' flights kept for the next build's walk`);
   } catch (e) { console.log(`shown trips: not kept (${e.message})`); }
   fs.rmSync(path.join(dataDir, 'derived', 'via'), { recursive: true, force: true });
   fs.mkdirSync(path.join(dataDir, 'derived', 'via'), { recursive: true });
