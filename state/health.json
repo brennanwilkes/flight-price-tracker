@@ -1,7 +1,40 @@
 {
- "consecutiveFailures": 2,
- "lastSuccess": "2026-12-05T05:06:26Z",
+ "consecutiveFailures": 0,
+ "lastSuccess": "2026-12-05T08:06:32Z",
  "runs": [
+  {
+   "at": "2026-12-05T08:06:32Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 148,
+   "failed": 0,
+   "cells": 6776,
+   "priced": 6756,
+   "changes": 1425,
+   "errors": [],
+   "network": {
+    "checked": 59,
+    "kept": 19,
+    "failed": 1,
+    "routes": 1277
+   },
+   "due": 835,
+   "pages": 6,
+   "tries": 201,
+   "blocks": {
+    "graph": 51,
+    "page": 0,
+    "firstAfterS": 364,
+    "firstAfterTries": 18
+   },
+   "pauses": 5,
+   "pausedMs": 600000,
+   "skipped": 678,
+   "secondOk": 34,
+   "deferred": 9,
+   "seconds": 1526,
+   "success": true
+  },
   {
    "at": "2026-12-05T07:06:01Z",
    "egress": "vpn",
@@ -750,46 +783,6 @@
    "secondOk": 1,
    "seconds": 1520,
    "success": true
-  },
-  {
-   "at": "2026-12-04T08:06:09Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 16,
-   "failed": 14,
-   "cells": 676,
-   "priced": 676,
-   "changes": 51,
-   "errors": [
-    "YVR-SGN-J 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-HAN-Y 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-DAD-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Da Nang DAD Filters All f",
-    "YVR-SGN-J 14d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "YVR-SGN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-ICN-Y 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-SGN-Y 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-SGN-Y 17d: no Price graph button after 3 loads; page says:  About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? IP address",
-    "YVR-ICN-Y 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-HKG-J 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-ICN-J 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-ICN-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-ICN-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "TPE-YVR-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Taipei City TPE Vancouver YVR Filters All "
-   ],
-   "controlTries": 4,
-   "network": {
-    "checked": 100,
-    "kept": 85,
-    "failed": 15,
-    "routes": 1287
-   },
-   "due": 1144,
-   "pages": 6,
-   "pauses": 5,
-   "skipped": 1114,
-   "secondOk": 5,
-   "seconds": 1576,
-   "success": false
   }
  ]
 }
