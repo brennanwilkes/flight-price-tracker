@@ -1,7 +1,48 @@
 {
- "consecutiveFailures": 0,
+ "consecutiveFailures": 1,
  "lastSuccess": "2026-12-05T05:06:26Z",
  "runs": [
+  {
+   "at": "2026-12-05T06:06:06Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 10,
+   "failed": 6,
+   "cells": 429,
+   "priced": 429,
+   "changes": 12,
+   "errors": [
+    "YVR-ICN-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Seoul ICN Filters All fi",
+    "YVR-TYO-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Tokyo NRT HND Filters Al",
+    "YVR-DAD-Y 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Da Nang DAD Filters All f",
+    "YVR-CAN-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Guangzhou CAN Filters Al",
+    "YVR-TPE-J 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Taipei City TPE Filters ",
+    "YVR-HKG-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Hong Kong HKG Filters All"
+   ],
+   "controlTries": 2,
+   "network": {
+    "checked": 100,
+    "kept": 12,
+    "failed": 4,
+    "routes": 1277
+   },
+   "due": 668,
+   "pages": 6,
+   "tries": 36,
+   "blocks": {
+    "graph": 11,
+    "page": 0,
+    "firstAfterS": 705,
+    "firstAfterTries": 6
+   },
+   "pauses": 5,
+   "pausedMs": 720000,
+   "skipped": 651,
+   "secondOk": 2,
+   "deferred": 1,
+   "seconds": 1614,
+   "success": false
+  },
   {
    "at": "2026-12-05T05:06:26Z",
    "egress": "vpn",
@@ -755,38 +796,6 @@
    "secondOk": 7,
    "seconds": 1634,
    "success": false
-  },
-  {
-   "at": "2026-12-04T06:05:51Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 185,
-   "failed": 7,
-   "cells": 9321,
-   "priced": 9093,
-   "changes": 6291,
-   "errors": [
-    "HUI-SHA-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "JKT-DAD-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SGN-HKT-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SGN-KBV-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SGN-MNL-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "SGN-OKA-Y-OW: scroll 1: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "DAD-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Nang DAD Hue HUI Filters All filters St"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1287
-   },
-   "due": 863,
-   "pages": 6,
-   "pauses": 4,
-   "skipped": 671,
-   "secondOk": 19,
-   "seconds": 1545,
-   "success": true
   }
  ]
 }
