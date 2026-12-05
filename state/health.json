@@ -1,7 +1,38 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-05T15:06:14Z",
+ "lastSuccess": "2026-12-05T16:06:35Z",
  "runs": [
+  {
+   "at": "2026-12-05T16:06:35Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 140,
+   "failed": 0,
+   "cells": 7533,
+   "priced": 5913,
+   "changes": 3689,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 236,
+   "pages": 3,
+   "tries": 143,
+   "blocks": {
+    "graph": 3,
+    "page": 0,
+    "firstAfterS": 21,
+    "firstAfterTries": 3
+   },
+   "skipped": 95,
+   "deferred": 1,
+   "secondOk": 1,
+   "seconds": 1252,
+   "success": true
+  },
   {
    "at": "2026-12-05T15:06:14Z",
    "egress": "vpn",
@@ -749,39 +780,6 @@
    "skipped": 955,
    "secondOk": 17,
    "seconds": 1333,
-   "success": true
-  },
-  {
-   "at": "2026-12-04T16:06:37Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 88,
-   "failed": 8,
-   "cells": 3794,
-   "priced": 3728,
-   "changes": 488,
-   "errors": [
-    "YVR-MNL-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-HKG-Y 21d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-BKK-Y-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-KUL-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-KUL-Y 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-BKK-J 17d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-TYO-J-OW: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms",
-    "YVR-HAN-J 18d: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
-   ],
-   "network": {
-    "checked": 100,
-    "kept": 70,
-    "failed": 15,
-    "routes": 1282
-   },
-   "due": 1233,
-   "pages": 6,
-   "pauses": 6,
-   "skipped": 1137,
-   "secondOk": 2,
-   "seconds": 1538,
    "success": true
   }
  ]
