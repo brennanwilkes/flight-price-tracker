@@ -12,7 +12,7 @@
 import { rowName } from './cities.js';
 
 const CHART_JS = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
-const MAX_SERIES = 5; // pairs per list; a chart holds both lists, up to 10 lines
+const MAX_SERIES = 6; // pairs per list; a chart holds both lists, up to 12 lines
 const CLASSES = [['hybrid', 'Business'], ['economy', 'Economy']];
 // Fixed y ranges, so the axis holds still as lines are shown and hidden; a price outside runs
 // along the edge, dashed.
@@ -122,7 +122,7 @@ export async function renderHistory(el, base, home, view, priority = 'hybrid', l
     const groups = [['cheapest ever', ever.map((p) => [top.indexOf(p), p.low])], ['cheapest now', now.map((p) => [top.indexOf(p), p.trip.total])]];
     return { id: cls, cls, name, top, groups };
   });
-  // Up to 10 lines on 8 hues: lines 9 and 10 take hues 1 and 2, dotted (line and swatch).
+  // Up to 12 lines on 8 hues: lines 9-12 take hues 1-4, dotted (line and swatch).
   const hue = (i) => `--s${(i % 8) + 1}`;
   el.innerHTML = picks.map(({ id, name, top, groups }) => `
     <section class="panel chart">
