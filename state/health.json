@@ -1,7 +1,41 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-06T00:06:33Z",
+ "lastSuccess": "2026-12-06T01:06:00Z",
  "runs": [
+  {
+   "at": "2026-12-06T01:06:00Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 236,
+   "failed": 0,
+   "cells": 10997,
+   "priced": 10989,
+   "changes": 338,
+   "errors": [],
+   "controlTries": 3,
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 420,
+   "pages": 6,
+   "tries": 319,
+   "blocks": {
+    "graph": 83,
+    "page": 0,
+    "firstAfterS": 224,
+    "firstAfterTries": 5
+   },
+   "pauses": 6,
+   "pausedMs": 720000,
+   "skipped": 162,
+   "deferred": 22,
+   "secondOk": 38,
+   "seconds": 1559,
+   "success": true
+  },
   {
    "at": "2026-12-06T00:06:33Z",
    "egress": "vpn",
@@ -743,45 +777,6 @@
    "secondOk": 41,
    "deferred": 5,
    "seconds": 1479,
-   "success": true
-  },
-  {
-   "at": "2026-12-05T01:05:46Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 191,
-   "failed": 4,
-   "cells": 9885,
-   "priced": 9428,
-   "changes": 3958,
-   "errors": [
-    "CXR-PQC-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Nha Trang CXR Phú Quốc PQC Filters All fil",
-    "PQC-CXR-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Phú Quốc PQC Nha Trang CXR Filters All fil",
-    "PQC-KBV-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Phú Quốc PQC Krabi KBV Filters All filters",
-    "SYX-BWN-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Sanya SYX · Haikou HAK Bandar Seri Begawan"
-   ],
-   "controlTries": 2,
-   "network": {
-    "checked": 100,
-    "kept": 48,
-    "failed": 3,
-    "routes": 1277
-   },
-   "due": 686,
-   "pages": 6,
-   "tries": 216,
-   "blocks": {
-    "graph": 17,
-    "page": 0,
-    "firstAfterS": 430,
-    "firstAfterTries": 47
-   },
-   "pauses": 2,
-   "pausedMs": 240000,
-   "skipped": 489,
-   "secondOk": 13,
-   "deferred": 2,
-   "seconds": 1432,
    "success": true
   }
  ]
