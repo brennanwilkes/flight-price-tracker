@@ -1,7 +1,42 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-06T03:05:55Z",
+ "lastSuccess": "2026-12-06T04:06:29Z",
  "runs": [
+  {
+   "at": "2026-12-06T04:06:29Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 351,
+   "failed": 1,
+   "cells": 17085,
+   "priced": 15263,
+   "changes": 1574,
+   "errors": [
+    "HUI-PQC-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Phú Quốc PQC Filters All filters S"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 518,
+   "pages": 6,
+   "tries": 419,
+   "blocks": {
+    "graph": 66,
+    "page": 0,
+    "firstAfterS": 21,
+    "firstAfterTries": 6
+   },
+   "pauses": 4,
+   "pausedMs": 480000,
+   "skipped": 165,
+   "secondOk": 64,
+   "deferred": 1,
+   "seconds": 1406,
+   "success": true
+  },
   {
    "at": "2026-12-06T03:05:55Z",
    "egress": "vpn",
@@ -725,40 +760,6 @@
    "secondOk": 19,
    "deferred": 19,
    "seconds": 1583,
-   "success": true
-  },
-  {
-   "at": "2026-12-05T04:06:33Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 43,
-   "failed": 0,
-   "cells": 1940,
-   "priced": 1939,
-   "changes": 214,
-   "errors": [],
-   "controlTries": 3,
-   "network": {
-    "checked": 100,
-    "kept": 39,
-    "failed": 44,
-    "routes": 1276
-   },
-   "due": 503,
-   "pages": 6,
-   "tries": 112,
-   "blocks": {
-    "graph": 35,
-    "page": 34,
-    "firstAfterS": 449,
-    "firstAfterTries": 6
-   },
-   "pauses": 8,
-   "pausedMs": 960000,
-   "skipped": 442,
-   "secondOk": 13,
-   "deferred": 18,
-   "seconds": 1558,
    "success": true
   }
  ]
