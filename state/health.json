@@ -1,7 +1,43 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-06T20:05:57Z",
+ "lastSuccess": "2026-12-06T21:06:29Z",
  "runs": [
+  {
+   "at": "2026-12-06T21:06:29Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 163,
+   "failed": 1,
+   "cells": 9769,
+   "priced": 9381,
+   "changes": 2495,
+   "errors": [
+    "BWN-JOG-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Bandar Seri Begawan BWN Yogyakarta YIA Fil"
+   ],
+   "controlTries": 2,
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 637,
+   "pages": 6,
+   "tries": 220,
+   "blocks": {
+    "graph": 42,
+    "page": 14,
+    "firstAfterS": 83,
+    "firstAfterTries": 6
+   },
+   "pauses": 7,
+   "pausedMs": 840000,
+   "skipped": 464,
+   "secondOk": 34,
+   "deferred": 9,
+   "seconds": 1603,
+   "success": true
+  },
   {
    "at": "2026-12-06T20:05:57Z",
    "egress": "vpn",
@@ -730,39 +766,6 @@
    "secondOk": 24,
    "deferred": 17,
    "seconds": 1223,
-   "success": true
-  },
-  {
-   "at": "2026-12-05T21:05:50Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 35,
-   "failed": 0,
-   "cells": 1523,
-   "priced": 1522,
-   "changes": 51,
-   "errors": [],
-   "controlTries": 2,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 37,
-   "pages": 3,
-   "tries": 52,
-   "blocks": {
-    "graph": 17,
-    "page": 0,
-    "firstAfterS": 87,
-    "firstAfterTries": 3
-   },
-   "pauses": 2,
-   "pausedMs": 240000,
-   "secondOk": 13,
-   "deferred": 2,
-   "seconds": 443,
    "success": true
   }
  ]
