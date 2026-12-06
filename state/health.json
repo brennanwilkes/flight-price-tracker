@@ -1,7 +1,40 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-06T05:06:28Z",
+ "lastSuccess": "2026-12-06T06:05:56Z",
  "runs": [
+  {
+   "at": "2026-12-06T06:05:56Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 37,
+   "failed": 0,
+   "cells": 1728,
+   "priced": 1664,
+   "changes": 118,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 109,
+   "pages": 3,
+   "tries": 81,
+   "blocks": {
+    "graph": 44,
+    "page": 0,
+    "firstAfterS": 18,
+    "firstAfterTries": 2
+   },
+   "pauses": 8,
+   "pausedMs": 1200000,
+   "skipped": 66,
+   "secondOk": 19,
+   "deferred": 6,
+   "seconds": 1513,
+   "success": true
+  },
   {
    "at": "2026-12-06T05:06:28Z",
    "egress": "vpn",
@@ -719,47 +752,6 @@
    "pausedMs": 840000,
    "skipped": 753,
    "seconds": 1556,
-   "success": false
-  },
-  {
-   "at": "2026-12-05T06:06:06Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 10,
-   "failed": 6,
-   "cells": 429,
-   "priced": 429,
-   "changes": 12,
-   "errors": [
-    "YVR-ICN-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Seoul ICN Filters All fi",
-    "YVR-TYO-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Tokyo NRT HND Filters Al",
-    "YVR-DAD-Y 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Da Nang DAD Filters All f",
-    "YVR-CAN-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Guangzhou CAN Filters Al",
-    "YVR-TPE-J 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Taipei City TPE Filters ",
-    "YVR-HKG-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Hong Kong HKG Filters All"
-   ],
-   "controlTries": 2,
-   "network": {
-    "checked": 100,
-    "kept": 12,
-    "failed": 4,
-    "routes": 1277
-   },
-   "due": 668,
-   "pages": 6,
-   "tries": 36,
-   "blocks": {
-    "graph": 11,
-    "page": 0,
-    "firstAfterS": 705,
-    "firstAfterTries": 6
-   },
-   "pauses": 5,
-   "pausedMs": 720000,
-   "skipped": 651,
-   "secondOk": 2,
-   "deferred": 1,
-   "seconds": 1614,
    "success": false
   }
  ]
