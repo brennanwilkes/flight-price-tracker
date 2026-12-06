@@ -1,7 +1,44 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-06T17:06:17Z",
+ "lastSuccess": "2026-12-06T18:06:02Z",
  "runs": [
+  {
+   "at": "2026-12-06T18:06:02Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 221,
+   "failed": 4,
+   "cells": 11380,
+   "priced": 7919,
+   "changes": 4830,
+   "errors": [
+    "HUI-SYX-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Sanya SYX · Haikou HAK Filters All",
+    "DAD-HUI-Y 2d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Da Nang DAD Hue HUI Filters All filters",
+    "DAD-HUI-Y 5d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Da Nang DAD Hue HUI Filters All filters",
+    "DAD-HUI-Y 6d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Da Nang DAD Hue HUI Filters All filters"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 656,
+   "pages": 6,
+   "tries": 275,
+   "blocks": {
+    "graph": 50,
+    "page": 0,
+    "firstAfterS": 34,
+    "firstAfterTries": 17
+   },
+   "pauses": 5,
+   "pausedMs": 600000,
+   "skipped": 431,
+   "secondOk": 46,
+   "seconds": 1546,
+   "success": true
+  },
   {
    "at": "2026-12-06T17:06:17Z",
    "egress": "vpn",
@@ -729,38 +766,6 @@
    "secondOk": 26,
    "deferred": 4,
    "seconds": 991,
-   "success": true
-  },
-  {
-   "at": "2026-12-05T18:05:56Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 132,
-   "failed": 0,
-   "cells": 7042,
-   "priced": 6725,
-   "changes": 5016,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 197,
-   "pages": 3,
-   "tries": 148,
-   "blocks": {
-    "graph": 16,
-    "page": 0,
-    "firstAfterS": 102,
-    "firstAfterTries": 14
-   },
-   "pauses": 2,
-   "pausedMs": 360000,
-   "skipped": 65,
-   "secondOk": 16,
-   "seconds": 1344,
    "success": true
   }
  ]
