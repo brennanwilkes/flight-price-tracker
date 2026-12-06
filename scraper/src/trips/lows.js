@@ -115,11 +115,13 @@ function prune(ledger, today) {
 }
 
 /**
- * Mark every cell of the given rows ({ home: rows }) with `low` ({ any?: { total, depart, ret },
- * same?: { total, at } }: the lows before this build), then record the overall cells' prices
- * (`record` false: only mark, e.g. the via views, whose cells the main view already has).
+ * Mark every cell of each pass's rows ({ home: rows }) with `low` ({ any?: { total, depart, ret },
+ * same?: { total, at } }: the lows before this build), then record the overall cells' prices of
+ * the passes with `record` (the via views only mark: the main view already has their cells).
+ * passes: [[rowsByHome, { record }], …]. The ledgers and the price history are read once for all
+ * of them (read per view, 48 views took ~8 min a build past its deadline, Dec 6).
  */
-function markLows(dataDir, rowsByHome, at, { record: save = true } = {}) {
+function markLows(dataDir, passes, at) {
   const file = path.join(dataDir, 'state', 'lows.json');
   const ticketFile = path.join(dataDir, 'state', 'ticket-lows.json');
   const lowsRead = {}, ticketsRead = {};
@@ -131,32 +133,43 @@ function markLows(dataDir, rowsByHome, at, { record: save = true } = {}) {
   // The route's any-dates low also counts its price history from before the ledger (History tab):
   // its dates aren't known, and aren't shown.
   const ever = lowestEver(dataDir);
+  // An entry's cheapest dates, once per entry: nothing is recorded until every pass is marked.
+  const bests = new Map();
+  const lowOfEntry = (entry, dates) => {
+    if (!entry) return null;
+    if (!bests.has(entry)) bests.set(entry, lowIn(entry, '')?.any ?? null);
+    const any = bests.get(entry);
+    return any && { any, ...(entry[dates] ? { same: entry[dates] } : {}) };
+  };
   const lowOf = (route, trip) => {
-    const low = lowIn(ledger[route], `${trip.depart},${trip.ret}`);
+    const low = lowOfEntry(ledger[route], `${trip.depart},${trip.ret}`);
     const hist = ever.get(route);
     if (!low) return hist == null ? null : { any: { total: hist } };
     const [depart, ret] = low.any.dates.split(',');
     return { ...low, any: hist < low.any.total ? { total: hist } : { total: low.any.total, depart, ret } };
   };
   const record = [];
-  for (const [home, rows] of Object.entries(rowsByHome)) {
-    for (const r of rows) {
-      for (const cls of ['hybrid', 'economy']) {
-        const route = routeOf(home, cls, r);
-        for (const trip of cellTrips(r, cls)) {
-          const low = lowOf(route, trip);
-          if (low) trip.low = low;
-          for (const t of trip.tickets ?? []) {
-            const tl = lowIn(tickets[ticketRoute(t)], ticketDates(t));
-            if (tl) t.low = tl;
-            const was = priceAt(prices[ticketRoute(t)]?.[ticketDates(t)], dayAgo);
-            if (was != null && was !== t.price) t.was = was;
+  for (const [rowsByHome, { record: save = true } = {}] of passes) {
+    for (const [home, rows] of Object.entries(rowsByHome)) {
+      for (const r of rows) {
+        for (const cls of ['hybrid', 'economy']) {
+          const route = routeOf(home, cls, r);
+          for (const trip of cellTrips(r, cls)) {
+            const low = lowOf(route, trip);
+            if (low) trip.low = low;
+            for (const t of trip.tickets ?? []) {
+              const tl = lowOfEntry(tickets[ticketRoute(t)], ticketDates(t));
+              if (tl) t.low = tl;
+              const was = priceAt(prices[ticketRoute(t)]?.[ticketDates(t)], dayAgo);
+              if (was != null && was !== t.price) t.was = was;
+            }
           }
+          if (save && r[cls]?.connects === true) record.push([route, r[cls]]);
         }
-        if (save && r[cls]?.connects === true) record.push([route, r[cls]]);
       }
     }
   }
+  if (!passes.some(([, o]) => o?.record ?? true)) return;
   for (const [route, trip] of record) {
     keepLow(ledger, route, `${trip.depart},${trip.ret}`, trip.total, at);
     for (const t of trip.tickets ?? []) {
@@ -166,7 +179,6 @@ function markLows(dataDir, rowsByHome, at, { record: save = true } = {}) {
       if (series.at(-1)?.[1] !== t.price) series.push([at, t.price]);
     }
   }
-  if (!save) return;
   prune(ledger, at.slice(0, 10));
   prune(tickets, at.slice(0, 10));
   const lowsWrite = {}, ticketsWrite = {};

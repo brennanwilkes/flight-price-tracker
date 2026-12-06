@@ -195,11 +195,14 @@ test('lowest ever: the ledger marks any-date and same-date lows, and only record
   ] });
   const row = (trip) => ({ in: 'MNL', out: 'MNL', hybrid: trip, economy: null, months: {} });
   const at = '2026-11-01T00:00:00Z';
-  markLows(dir, { YVR: [row(cell(4000, '2027-09-01'))] }, at);
-  markLows(dir, { YVR: [row(cell(3900, '2027-09-05'))] }, at);
-  markLows(dir, { YVR: [row(cell(3000, '2027-09-09', false))] }, at); // not checked: not recorded
+  markLows(dir, [[{ YVR: [row(cell(4000, '2027-09-01'))] }]], at);
+  markLows(dir, [[{ YVR: [row(cell(3900, '2027-09-05'))] }]], at);
+  markLows(dir, [[{ YVR: [row(cell(3000, '2027-09-09', false))] }]], at); // not checked: not recorded
   const r = row(cell(4100, '2027-09-01'));
-  markLows(dir, { YVR: [r] }, at, { record: false });
+  const r2 = row(cell(4200, '2027-09-01'));
+  // A marking-only pass and a recording pass in one call: both are marked against the lows before it.
+  markLows(dir, [[{ YVR: [r] }, { record: false }], [{ YVR: [r2] }, { record: true }]], at);
+  assert.deepStrictEqual(r2.hybrid.low, r.hybrid.low);
   assert.deepStrictEqual(r.hybrid.low, { any: { total: 3900, depart: '2027-09-05', ret: '2027-09-19' }, same: { total: 4000, at } });
   // Per ticket: the long return went up on these dates (it moved the total); the hop didn't.
   assert.deepStrictEqual(r.hybrid.tickets[0].low, { any: { total: 3700, dates: '2027-09-05,2027-09-19' }, same: { total: 3800, at } });
@@ -272,7 +275,7 @@ test('ticket ▲/▼: its price 24 h before, from state/ticket-prices.json', () 
   const cell = (price) => ({ total: price, depart: '2027-09-01', ret: '2027-09-15', connects: true, tickets: [
     { kind: 'ow', cabin: 'Y', from: 'YVR', to: 'MNL', date: '2027-09-01', price },
   ] });
-  const run = (price, at) => { const r = { in: 'MNL', out: 'MNL', hybrid: cell(price), economy: null, months: {} }; markLows(dir, { YVR: [r] }, at); return r.hybrid.tickets[0].was; };
+  const run = (price, at) => { const r = { in: 'MNL', out: 'MNL', hybrid: cell(price), economy: null, months: {} }; markLows(dir, [[{ YVR: [r] }]], at); return r.hybrid.tickets[0].was; };
   assert.strictEqual(run(1200, '2026-11-01T00:00:00Z'), undefined);
   assert.strictEqual(run(1250, '2026-11-01T12:00:00Z'), undefined); // nothing a day old yet
   assert.strictEqual(run(1231, '2026-11-02T06:00:00Z'), 1200); // in force 24 h before: the first price

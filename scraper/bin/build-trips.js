@@ -1211,8 +1211,11 @@ async function main() {
   lap('stay ranges');
   const views = (main) => Object.fromEntries([...byHome].filter(([v]) => v.endsWith('|') === main).map(([v, rows]) => [v, rows]));
   // Via views first: every view is marked against the lows before this build, then the main ones record.
-  for (const [v, rows] of Object.entries(views(false))) markLows(dataDir, { [v.split('|')[0]]: rows }, generatedAt, { record: false });
-  markLows(dataDir, Object.fromEntries(Object.entries(views(true)).map(([v, rows]) => [v.slice(0, -1), rows])), generatedAt);
+  markLows(dataDir, [
+    ...Object.entries(views(false)).map(([v, rows]) => [{ [v.split('|')[0]]: rows }, { record: false }]),
+    [Object.fromEntries(Object.entries(views(true)).map(([v, rows]) => [v.slice(0, -1), rows])), { record: true }],
+  ], generatedAt);
+  lap('lows marked');
   // Every trip shown (any view, cell, month, band, cap), for the next build's walk (STICK).
   try {
     const keys = new Set();
