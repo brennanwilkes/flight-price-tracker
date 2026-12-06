@@ -1,7 +1,23 @@
 {
- "consecutiveFailures": 0,
+ "consecutiveFailures": 1,
  "lastSuccess": "2026-12-06T01:06:00Z",
  "runs": [
+  {
+   "at": "2026-12-06T02:06:11Z",
+   "egress": "vpn",
+   "control": 0,
+   "ok": 0,
+   "failed": 0,
+   "cells": 0,
+   "priced": 0,
+   "changes": 0,
+   "errors": [
+    "control: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "controlTries": 6,
+   "seconds": 950,
+   "success": false
+  },
   {
    "at": "2026-12-06T01:06:00Z",
    "egress": "vpn",
@@ -742,41 +758,6 @@
    "secondOk": 28,
    "deferred": 12,
    "seconds": 1524,
-   "success": true
-  },
-  {
-   "at": "2026-12-05T02:06:25Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 164,
-   "failed": 1,
-   "cells": 7885,
-   "priced": 7443,
-   "changes": 2553,
-   "errors": [
-    "DLI-SYX-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Lat DLI Sanya SYX · Haikou HAK Filters "
-   ],
-   "network": {
-    "checked": 100,
-    "kept": 51,
-    "failed": 1,
-    "routes": 1277
-   },
-   "due": 534,
-   "pages": 6,
-   "tries": 217,
-   "blocks": {
-    "graph": 52,
-    "page": 0,
-    "firstAfterS": 185,
-    "firstAfterTries": 6
-   },
-   "pauses": 5,
-   "pausedMs": 600000,
-   "skipped": 364,
-   "secondOk": 41,
-   "deferred": 5,
-   "seconds": 1479,
    "success": true
   }
  ]
