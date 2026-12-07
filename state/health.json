@@ -1,7 +1,41 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-07T17:06:02Z",
+ "lastSuccess": "2026-12-07T18:07:00Z",
  "runs": [
+  {
+   "at": "2026-12-07T18:07:00Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 51,
+   "failed": 0,
+   "cells": 2440,
+   "priced": 2440,
+   "changes": 261,
+   "errors": [],
+   "controlTries": 5,
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 1511,
+   "pages": 6,
+   "tries": 112,
+   "blocks": {
+    "graph": 61,
+    "page": 0,
+    "firstAfterS": 650,
+    "firstAfterTries": 9
+   },
+   "pauses": 7,
+   "pausedMs": 840000,
+   "skipped": 1439,
+   "secondOk": 8,
+   "deferred": 21,
+   "seconds": 1620,
+   "success": true
+  },
   {
    "at": "2026-12-07T17:06:02Z",
    "egress": "vpn",
@@ -775,43 +809,6 @@
    "skipped": 321,
    "secondOk": 3,
    "seconds": 1253,
-   "success": true
-  },
-  {
-   "at": "2026-12-06T18:06:02Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 221,
-   "failed": 4,
-   "cells": 11380,
-   "priced": 7919,
-   "changes": 4830,
-   "errors": [
-    "HUI-SYX-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Sanya SYX · Haikou HAK Filters All",
-    "DAD-HUI-Y 2d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Da Nang DAD Hue HUI Filters All filters",
-    "DAD-HUI-Y 5d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Da Nang DAD Hue HUI Filters All filters",
-    "DAD-HUI-Y 6d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Da Nang DAD Hue HUI Filters All filters"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 656,
-   "pages": 6,
-   "tries": 275,
-   "blocks": {
-    "graph": 50,
-    "page": 0,
-    "firstAfterS": 34,
-    "firstAfterTries": 17
-   },
-   "pauses": 5,
-   "pausedMs": 600000,
-   "skipped": 431,
-   "secondOk": 46,
-   "seconds": 1546,
    "success": true
   }
  ]
