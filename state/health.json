@@ -1,7 +1,44 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-07T03:06:08Z",
+ "lastSuccess": "2026-12-07T04:06:33Z",
  "runs": [
+  {
+   "at": "2026-12-07T04:06:33Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 296,
+   "failed": 3,
+   "cells": 14800,
+   "priced": 12811,
+   "changes": 8469,
+   "errors": [
+    "DAD-HUI-Y 9d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Da Nang DAD Hue HUI Filters All filters",
+    "DLI-HUI-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Da Lat DLI Hue HUI Filters All filters ",
+    "DLI-HUI-Y 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Da Lat DLI Hue HUI Filters All filters "
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 746,
+   "pages": 6,
+   "tries": 325,
+   "blocks": {
+    "graph": 23,
+    "page": 0,
+    "firstAfterS": 73,
+    "firstAfterTries": 37
+   },
+   "pauses": 3,
+   "pausedMs": 360000,
+   "skipped": 446,
+   "deferred": 1,
+   "secondOk": 21,
+   "seconds": 1431,
+   "success": true
+  },
   {
    "at": "2026-12-07T03:06:08Z",
    "egress": "vpn",
@@ -749,41 +786,6 @@
    "skipped": 82,
    "secondOk": 10,
    "seconds": 1313,
-   "success": true
-  },
-  {
-   "at": "2026-12-06T04:06:29Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 351,
-   "failed": 1,
-   "cells": 17085,
-   "priced": 15263,
-   "changes": 1574,
-   "errors": [
-    "HUI-PQC-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Phú Quốc PQC Filters All filters S"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 518,
-   "pages": 6,
-   "tries": 419,
-   "blocks": {
-    "graph": 66,
-    "page": 0,
-    "firstAfterS": 21,
-    "firstAfterTries": 6
-   },
-   "pauses": 4,
-   "pausedMs": 480000,
-   "skipped": 165,
-   "secondOk": 64,
-   "deferred": 1,
-   "seconds": 1406,
    "success": true
   }
  ]
