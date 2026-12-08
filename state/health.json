@@ -1,7 +1,40 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-08T08:05:57Z",
+ "lastSuccess": "2026-12-08T09:06:19Z",
  "runs": [
+  {
+   "at": "2026-12-08T09:06:19Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 148,
+   "failed": 0,
+   "cells": 7643,
+   "priced": 7508,
+   "changes": 4140,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 1347,
+   "pages": 6,
+   "tries": 211,
+   "blocks": {
+    "graph": 63,
+    "page": 0,
+    "firstAfterS": 19,
+    "firstAfterTries": 9
+   },
+   "pauses": 8,
+   "pausedMs": 960000,
+   "skipped": 1188,
+   "secondOk": 11,
+   "deferred": 11,
+   "seconds": 1571,
+   "success": true
+  },
   {
    "at": "2026-12-08T08:05:57Z",
    "egress": "vpn",
@@ -769,45 +802,6 @@
    "secondOk": 2,
    "deferred": 8,
    "seconds": 1526,
-   "success": true
-  },
-  {
-   "at": "2026-12-07T09:06:32Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 199,
-   "failed": 4,
-   "cells": 10910,
-   "priced": 10318,
-   "changes": 4409,
-   "errors": [
-    "YYJ-SHA-Y 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Shanghai PVG SHA Filters A",
-    "SGN-JOG-Y 10d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Ho Chi Minh City SGN Yogyakarta YIA Fil",
-    "MPH-HAN-Y 6d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Caticlan MPH · Kalibo KLO Hanoi HAN Fil",
-    "SGN-JOG-Y 13d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Ho Chi Minh City SGN Yogyakarta YIA Fil"
-   ],
-   "controlTries": 3,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 456,
-   "pages": 6,
-   "tries": 252,
-   "blocks": {
-    "graph": 44,
-    "page": 0,
-    "firstAfterS": 227,
-    "firstAfterTries": 16
-   },
-   "pauses": 5,
-   "pausedMs": 600000,
-   "skipped": 249,
-   "secondOk": 28,
-   "deferred": 4,
-   "seconds": 1605,
    "success": true
   }
  ]
