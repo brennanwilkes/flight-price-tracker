@@ -1,7 +1,44 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-07T23:06:33Z",
+ "lastSuccess": "2026-12-08T00:06:49Z",
  "runs": [
+  {
+   "at": "2026-12-08T00:06:49Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 260,
+   "failed": 3,
+   "cells": 14236,
+   "priced": 12360,
+   "changes": 6958,
+   "errors": [
+    "CXR-DLI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Nha Trang CXR Da Lat DLI Filters All filte",
+    "KBV-JOG-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Krabi KBV Yogyakarta YIA Filters All filte",
+    "PQC-LGK-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Phú Quốc PQC Langkawi LGK Filters All filt"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 1727,
+   "pages": 6,
+   "tries": 314,
+   "blocks": {
+    "graph": 48,
+    "page": 0,
+    "firstAfterS": 31,
+    "firstAfterTries": 7
+   },
+   "pauses": 4,
+   "pausedMs": 480000,
+   "skipped": 1462,
+   "secondOk": 44,
+   "deferred": 2,
+   "seconds": 1474,
+   "success": true
+  },
   {
    "at": "2026-12-07T23:06:33Z",
    "egress": "vpn",
@@ -779,39 +816,6 @@
    "skipped": 708,
    "secondOk": 49,
    "seconds": 1401,
-   "success": true
-  },
-  {
-   "at": "2026-12-07T00:06:05Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 198,
-   "failed": 0,
-   "cells": 9935,
-   "priced": 9525,
-   "changes": 7180,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 725,
-   "pages": 6,
-   "tries": 241,
-   "blocks": {
-    "graph": 36,
-    "page": 0,
-    "firstAfterS": 26,
-    "firstAfterTries": 7
-   },
-   "pauses": 5,
-   "pausedMs": 720000,
-   "skipped": 521,
-   "secondOk": 3,
-   "deferred": 6,
-   "seconds": 1609,
    "success": true
   }
  ]
