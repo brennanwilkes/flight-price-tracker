@@ -1,7 +1,42 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-08T19:06:37Z",
+ "lastSuccess": "2026-12-08T20:06:08Z",
  "runs": [
+  {
+   "at": "2026-12-08T20:06:08Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 181,
+   "failed": 1,
+   "cells": 9490,
+   "priced": 9384,
+   "changes": 2334,
+   "errors": [
+    "YYJ-JKT-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Jakarta CGK Filters All f"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 1151,
+   "pages": 6,
+   "tries": 248,
+   "blocks": {
+    "graph": 66,
+    "page": 0,
+    "firstAfterS": 115,
+    "firstAfterTries": 35
+   },
+   "pauses": 7,
+   "pausedMs": 840000,
+   "skipped": 959,
+   "secondOk": 15,
+   "deferred": 10,
+   "seconds": 1540,
+   "success": true
+  },
   {
    "at": "2026-12-08T19:06:37Z",
    "egress": "vpn",
@@ -772,39 +807,6 @@
    "secondOk": 25,
    "deferred": 9,
    "seconds": 1349,
-   "success": true
-  },
-  {
-   "at": "2026-12-07T20:06:35Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 212,
-   "failed": 0,
-   "cells": 10957,
-   "priced": 10185,
-   "changes": 3674,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 1843,
-   "pages": 6,
-   "tries": 255,
-   "blocks": {
-    "graph": 43,
-    "page": 0,
-    "firstAfterS": 20,
-    "firstAfterTries": 6
-   },
-   "pauses": 5,
-   "pausedMs": 600000,
-   "skipped": 1622,
-   "secondOk": 25,
-   "deferred": 9,
-   "seconds": 1346,
    "success": true
   }
  ]
