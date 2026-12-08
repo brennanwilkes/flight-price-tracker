@@ -1,7 +1,40 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-08T07:06:01Z",
+ "lastSuccess": "2026-12-08T08:05:57Z",
  "runs": [
+  {
+   "at": "2026-12-08T08:05:57Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 63,
+   "failed": 0,
+   "cells": 3139,
+   "priced": 3136,
+   "changes": 599,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 1176,
+   "pages": 6,
+   "tries": 132,
+   "blocks": {
+    "graph": 69,
+    "page": 0,
+    "firstAfterS": 20,
+    "firstAfterTries": 7
+   },
+   "pauses": 9,
+   "pausedMs": 1320000,
+   "skipped": 1098,
+   "deferred": 15,
+   "secondOk": 31,
+   "seconds": 1523,
+   "success": true
+  },
   {
    "at": "2026-12-08T07:06:01Z",
    "egress": "vpn",
@@ -775,43 +808,6 @@
    "secondOk": 28,
    "deferred": 4,
    "seconds": 1605,
-   "success": true
-  },
-  {
-   "at": "2026-12-07T08:06:06Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 212,
-   "failed": 3,
-   "cells": 10311,
-   "priced": 10304,
-   "changes": 1484,
-   "errors": [
-    "YVR-OSA-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Osaka KIX ITM Filters Al",
-    "YVR-BKK-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Bangkok BKK DMK Filters ",
-    "YVR-TYO-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Tokyo NRT HND Filters Al"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 509,
-   "pages": 6,
-   "tries": 287,
-   "blocks": {
-    "graph": 65,
-    "page": 0,
-    "firstAfterS": 35,
-    "firstAfterTries": 13
-   },
-   "pauses": 5,
-   "pausedMs": 600000,
-   "skipped": 285,
-   "secondOk": 24,
-   "deferred": 9,
-   "seconds": 1540,
    "success": true
   }
  ]
