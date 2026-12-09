@@ -1,7 +1,23 @@
 {
- "consecutiveFailures": 0,
+ "consecutiveFailures": 1,
  "lastSuccess": "2026-12-09T09:06:28Z",
  "runs": [
+  {
+   "at": "2026-12-09T10:06:39Z",
+   "egress": "vpn",
+   "control": 0,
+   "ok": 0,
+   "failed": 0,
+   "cells": 0,
+   "priced": 0,
+   "changes": 0,
+   "errors": [
+    "control: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "controlTries": 6,
+   "seconds": 971,
+   "success": false
+  },
   {
    "at": "2026-12-09T09:06:28Z",
    "egress": "vpn",
@@ -764,47 +780,6 @@
    "skipped": 907,
    "secondOk": 5,
    "seconds": 1296,
-   "success": true
-  },
-  {
-   "at": "2026-12-08T10:06:41Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 190,
-   "failed": 6,
-   "cells": 9875,
-   "priced": 9646,
-   "changes": 3478,
-   "errors": [
-    "YVR-DAD-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All ",
-    "YVR-OSA-J 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Osaka KIX ITM Filters Al",
-    "YVR-SHA-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Shanghai PVG SHA Filters",
-    "YVR-SHA-J 20d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Shanghai PVG SHA Filters",
-    "YVR-OSA-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Osaka KIX ITM Filters Al",
-    "YVR-SHA-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Shanghai PVG SHA Filters"
-   ],
-   "controlTries": 2,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 1343,
-   "pages": 6,
-   "tries": 267,
-   "blocks": {
-    "graph": 69,
-    "page": 0,
-    "firstAfterS": 94,
-    "firstAfterTries": 6
-   },
-   "pauses": 7,
-   "pausedMs": 840000,
-   "skipped": 1141,
-   "deferred": 6,
-   "secondOk": 2,
-   "seconds": 1582,
    "success": true
   }
  ]
