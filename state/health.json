@@ -1,7 +1,47 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-09T07:06:44Z",
+ "lastSuccess": "2026-12-09T08:06:56Z",
  "runs": [
+  {
+   "at": "2026-12-09T08:06:56Z",
+   "egress": "direct",
+   "control": 7,
+   "ok": 32,
+   "failed": 6,
+   "cells": 1762,
+   "priced": 1762,
+   "changes": 490,
+   "errors": [
+    "YVR-DAD-J-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Business Vancouver YVR Da Nang DAD Filters All fil",
+    "YVR-TYO-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Tokyo NRT HND Filters Al",
+    "DAD-YVR-J-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Business Da Nang DAD Vancouver YVR Filters All fil",
+    "YVR-HAN-J 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Hanoi HAN Filters All fi",
+    "YVR-BKK-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Bangkok BKK DMK Filters A",
+    "YVR-DPS-J-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Business Vancouver YVR Denpasar DPS Filters All fi"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 1446,
+   "pages": 6,
+   "tries": 77,
+   "blocks": {
+    "graph": 17,
+    "page": 0,
+    "firstAfterS": 51,
+    "firstAfterTries": 8
+   },
+   "pauses": 6,
+   "pausedMs": 1200000,
+   "skipped": 1407,
+   "secondOk": 1,
+   "deferred": 1,
+   "seconds": 1837,
+   "success": true
+  },
   {
    "at": "2026-12-09T07:06:44Z",
    "egress": "vpn",
@@ -764,39 +804,6 @@
    "secondOk": 11,
    "deferred": 11,
    "seconds": 1571,
-   "success": true
-  },
-  {
-   "at": "2026-12-08T08:05:57Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 63,
-   "failed": 0,
-   "cells": 3139,
-   "priced": 3136,
-   "changes": 599,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 1176,
-   "pages": 6,
-   "tries": 132,
-   "blocks": {
-    "graph": 69,
-    "page": 0,
-    "firstAfterS": 20,
-    "firstAfterTries": 7
-   },
-   "pauses": 9,
-   "pausedMs": 1320000,
-   "skipped": 1098,
-   "deferred": 15,
-   "secondOk": 31,
-   "seconds": 1523,
    "success": true
   }
  ]
