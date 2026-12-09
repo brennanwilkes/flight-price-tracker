@@ -1,7 +1,39 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-09T16:06:16Z",
+ "lastSuccess": "2026-12-09T17:07:02Z",
  "runs": [
+  {
+   "at": "2026-12-09T17:07:02Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 234,
+   "failed": 0,
+   "cells": 12738,
+   "priced": 12497,
+   "changes": 6717,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 1472,
+   "pages": 6,
+   "tries": 267,
+   "blocks": {
+    "graph": 33,
+    "page": 0,
+    "firstAfterS": 64,
+    "firstAfterTries": 36
+   },
+   "pauses": 4,
+   "pausedMs": 480000,
+   "skipped": 1238,
+   "secondOk": 33,
+   "seconds": 1368,
+   "success": true
+  },
   {
    "at": "2026-12-09T16:06:16Z",
    "egress": "vpn",
@@ -750,42 +782,6 @@
    "secondOk": 4,
    "deferred": 13,
    "seconds": 1516,
-   "success": true
-  },
-  {
-   "at": "2026-12-08T17:06:10Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 237,
-   "failed": 1,
-   "cells": 11762,
-   "priced": 11709,
-   "changes": 3173,
-   "errors": [
-    "YYJ-SHA-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Shanghai PVG SHA Filters "
-   ],
-   "controlTries": 2,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 1355,
-   "pages": 6,
-   "tries": 273,
-   "blocks": {
-    "graph": 33,
-    "page": 0,
-    "firstAfterS": 94,
-    "firstAfterTries": 8
-   },
-   "pauses": 3,
-   "pausedMs": 360000,
-   "skipped": 1108,
-   "secondOk": 11,
-   "deferred": 9,
-   "seconds": 1600,
    "success": true
   }
  ]
