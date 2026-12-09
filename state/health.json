@@ -1,7 +1,42 @@
 {
- "consecutiveFailures": 1,
- "lastSuccess": "2026-12-09T09:06:28Z",
+ "consecutiveFailures": 0,
+ "lastSuccess": "2026-12-09T11:06:33Z",
  "runs": [
+  {
+   "at": "2026-12-09T11:06:33Z",
+   "egress": "direct",
+   "control": 7,
+   "ok": 127,
+   "failed": 1,
+   "cells": 6374,
+   "priced": 6360,
+   "changes": 1041,
+   "errors": [
+    "YVR-DAD-J 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All "
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 1748,
+   "pages": 6,
+   "tries": 205,
+   "blocks": {
+    "graph": 71,
+    "page": 0,
+    "firstAfterS": 20,
+    "firstAfterTries": 9
+   },
+   "pauses": 7,
+   "pausedMs": 840000,
+   "skipped": 1601,
+   "secondOk": 26,
+   "deferred": 19,
+   "seconds": 1532,
+   "success": true
+  },
   {
    "at": "2026-12-09T10:06:39Z",
    "egress": "vpn",
@@ -750,36 +785,6 @@
    "skipped": 943,
    "secondOk": 47,
    "seconds": 1361,
-   "success": true
-  },
-  {
-   "at": "2026-12-08T11:06:06Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 264,
-   "failed": 0,
-   "cells": 14418,
-   "priced": 14286,
-   "changes": 7622,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 1171,
-   "pages": 6,
-   "tries": 269,
-   "blocks": {
-    "graph": 5,
-    "page": 0,
-    "firstAfterS": 73,
-    "firstAfterTries": 30
-   },
-   "skipped": 907,
-   "secondOk": 5,
-   "seconds": 1296,
    "success": true
   }
  ]
