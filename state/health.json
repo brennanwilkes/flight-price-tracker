@@ -1,7 +1,43 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-10T21:06:00Z",
+ "lastSuccess": "2026-12-10T22:06:07Z",
  "runs": [
+  {
+   "at": "2026-12-10T22:06:07Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 253,
+   "failed": 3,
+   "cells": 13603,
+   "priced": 13416,
+   "changes": 5974,
+   "errors": [
+    "HUI-PQC-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Phú Quốc PQC Filters All filters S",
+    "HUI-SYX-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Sanya SYX · Haikou HAK Filters All",
+    "BWN-JOG-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Bandar Seri Begawan BWN Yogyakarta YIA Fil"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 346,
+   "pages": 3,
+   "tries": 263,
+   "blocks": {
+    "graph": 4,
+    "page": 0,
+    "firstAfterS": 121,
+    "firstAfterTries": 58
+   },
+   "pauses": 2,
+   "pausedMs": 240000,
+   "skipped": 90,
+   "secondOk": 4,
+   "seconds": 1447,
+   "success": true
+  },
   {
    "at": "2026-12-10T21:06:00Z",
    "egress": "vpn",
@@ -757,36 +793,6 @@
    "secondOk": 28,
    "deferred": 15,
    "seconds": 1528,
-   "success": true
-  },
-  {
-   "at": "2026-12-09T22:06:29Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 246,
-   "failed": 0,
-   "cells": 13533,
-   "priced": 13332,
-   "changes": 11213,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 1062,
-   "pages": 6,
-   "tries": 249,
-   "blocks": {
-    "graph": 3,
-    "page": 0,
-    "firstAfterS": 68,
-    "firstAfterTries": 32
-   },
-   "skipped": 816,
-   "secondOk": 3,
-   "seconds": 1268,
    "success": true
   }
  ]
