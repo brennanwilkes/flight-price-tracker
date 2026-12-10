@@ -1,7 +1,41 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-10T05:06:30Z",
+ "lastSuccess": "2026-12-10T06:06:26Z",
  "runs": [
+  {
+   "at": "2026-12-10T06:06:26Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 44,
+   "failed": 0,
+   "cells": 2581,
+   "priced": 2100,
+   "changes": 1420,
+   "errors": [],
+   "controlTries": 2,
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 833,
+   "pages": 6,
+   "tries": 107,
+   "blocks": {
+    "graph": 63,
+    "page": 0,
+    "firstAfterS": 96,
+    "firstAfterTries": 9
+   },
+   "pauses": 9,
+   "pausedMs": 1200000,
+   "skipped": 775,
+   "deferred": 14,
+   "secondOk": 22,
+   "seconds": 1515,
+   "success": true
+  },
   {
    "at": "2026-12-10T05:06:30Z",
    "egress": "vpn",
@@ -743,42 +777,6 @@
    "secondOk": 6,
    "deferred": 8,
    "seconds": 1591,
-   "success": true
-  },
-  {
-   "at": "2026-12-09T06:06:02Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 163,
-   "failed": 1,
-   "cells": 9537,
-   "priced": 8831,
-   "changes": 5526,
-   "errors": [
-    "YYJ-HKG-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Hong Kong HKG Filters All "
-   ],
-   "controlTries": 2,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 1639,
-   "pages": 6,
-   "tries": 242,
-   "blocks": {
-    "graph": 78,
-    "page": 0,
-    "firstAfterS": 108,
-    "firstAfterTries": 10
-   },
-   "pauses": 5,
-   "pausedMs": 600000,
-   "skipped": 1461,
-   "secondOk": 38,
-   "deferred": 14,
-   "seconds": 1531,
    "success": true
   }
  ]
