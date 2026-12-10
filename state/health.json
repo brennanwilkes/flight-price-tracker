@@ -1,7 +1,41 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-09T23:06:07Z",
+ "lastSuccess": "2026-12-10T00:06:01Z",
  "runs": [
+  {
+   "at": "2026-12-10T00:06:01Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 351,
+   "failed": 2,
+   "cells": 19172,
+   "priced": 18536,
+   "changes": 12043,
+   "errors": [
+    "PQC-HUI-Y 11d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Phú Quốc PQC Hue HUI Filters All filter",
+    "HUI-DLI-Y 7d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Da Lat DLI Filters All filters "
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 853,
+   "pages": 6,
+   "tries": 396,
+   "blocks": {
+    "graph": 41,
+    "page": 0,
+    "firstAfterS": 26,
+    "firstAfterTries": 9
+   },
+   "skipped": 498,
+   "secondOk": 37,
+   "deferred": 2,
+   "seconds": 1537,
+   "success": true
+  },
   {
    "at": "2026-12-09T23:06:07Z",
    "egress": "vpn",
@@ -739,40 +773,6 @@
    "secondOk": 11,
    "deferred": 20,
    "seconds": 1741,
-   "success": true
-  },
-  {
-   "at": "2026-12-09T00:06:00Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 80,
-   "failed": 0,
-   "cells": 4070,
-   "priced": 4058,
-   "changes": 1257,
-   "errors": [],
-   "controlTries": 2,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 1794,
-   "pages": 6,
-   "tries": 136,
-   "blocks": {
-    "graph": 56,
-    "page": 0,
-    "firstAfterS": 97,
-    "firstAfterTries": 6
-   },
-   "pauses": 9,
-   "pausedMs": 1080000,
-   "skipped": 1703,
-   "secondOk": 24,
-   "deferred": 11,
-   "seconds": 1533,
    "success": true
   }
  ]
