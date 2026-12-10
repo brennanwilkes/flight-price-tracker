@@ -1,7 +1,40 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-10T06:06:26Z",
+ "lastSuccess": "2026-12-10T07:06:52Z",
  "runs": [
+  {
+   "at": "2026-12-10T07:06:52Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 98,
+   "failed": 0,
+   "cells": 5214,
+   "priced": 5213,
+   "changes": 922,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 882,
+   "pages": 6,
+   "tries": 188,
+   "blocks": {
+    "graph": 90,
+    "page": 0,
+    "firstAfterS": 24,
+    "firstAfterTries": 5
+   },
+   "pauses": 9,
+   "pausedMs": 1200000,
+   "skipped": 766,
+   "deferred": 18,
+   "secondOk": 54,
+   "seconds": 1460,
+   "success": true
+  },
   {
    "at": "2026-12-10T06:06:26Z",
    "egress": "vpn",
@@ -736,47 +769,6 @@
    "secondOk": 1,
    "deferred": 1,
    "seconds": 1837,
-   "success": true
-  },
-  {
-   "at": "2026-12-09T07:06:44Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 175,
-   "failed": 7,
-   "cells": 9048,
-   "priced": 9023,
-   "changes": 3704,
-   "errors": [
-    "YVR-TYO-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Tokyo NRT HND Filters All",
-    "YVR-SGN-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Ho Chi Minh City SGN Fil",
-    "YVR-DAD-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Da Nang DAD Filters All ",
-    "YVR-BKK-J 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Vancouver YVR Bangkok BKK DMK Filters ",
-    "YVR-OSA-Y 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Osaka KIX ITM Filters All",
-    "YVR-SHA-Y 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Vancouver YVR Shanghai PVG SHA Filters ",
-    "YYJ-BKK-Y 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Bangkok BKK DMK Filters Al"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 1624,
-   "pages": 6,
-   "tries": 248,
-   "blocks": {
-    "graph": 63,
-    "page": 0,
-    "firstAfterS": 22,
-    "firstAfterTries": 6
-   },
-   "pauses": 7,
-   "pausedMs": 840000,
-   "skipped": 1434,
-   "secondOk": 6,
-   "deferred": 8,
-   "seconds": 1591,
    "success": true
   }
  ]
