@@ -35,8 +35,13 @@ const rows = runs.map((r) => {
     if (text) fs.writeFileSync(f, text);
   }
   if (!fs.existsSync(f)) return null;
+  const raw = fs.readFileSync(f, 'utf8');
   // Strip the "job\tstep\ttimestamp " prefix of each line.
-  const log = fs.readFileSync(f, 'utf8').split('\n').map((l) => l.replace(/^[^\t]*\t[^\t]*\t\S+ /, '')).join('\n');
+  const log = raw.split('\n').map((l) => l.replace(/^[^\t]*\t[^\t]*\t\S+ /, '')).join('\n');
+  // Minutes from the sweep job's start to the build's publish (the job's limit is 58).
+  const tsOf = (re) => { const x = raw.match(re); return x ? Date.parse(x[1]) : null; };
+  const jobStart = tsOf(/^sweep\t[^\t]*\t﻿?(\S+Z) /m), published = tsOf(/^sweep\t[^\t]*\t(\S+Z) Pages deploy dispatched/m);
+  const where = m(log, /priced as listed: \d+ cells hidden.*?where: ([^\n]*)/)?.[1] ?? '';
   const g = (re, i = 1) => num(m(log, re)?.[i]);
   // Summed over the booking runners (jobs `booking`, `booking2` from Nov 18).
   const sum = (re) => { const v = [...log.matchAll(new RegExp(re, 'g'))].map((x) => num(x[1])); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
@@ -53,6 +58,13 @@ const rows = runs.map((r) => {
     searched: g(/(\d+) of \d+ searched in/), lost: g(/more flights \{[^}]*"lost":(\d+)/),
     backlog: g(/search queue: \d+ browser searches for the search runner \((\d+) left/),
     hidden: g(/priced as listed: (\d+) cells hidden/),
+    hiddenBoard: where ? [...where.matchAll(/board [a-z]+ (\d+)/g)].reduce((a, x) => a + +x[1], 0) : null,
+    // Build timing, to see slow runners and the walk's growth: planning, the details walk, the
+    // multi-city pass (it fills the time left to the deadline), the whole build, the publish minute.
+    planS: g(/planning (\d+) s\)/), walkS: g(/walked \d+ of \d+ cells in (\d+) s/), walkCells: g(/walked (\d+) of/),
+    multiS: (() => { const v = g(/multi-city: .*?; (\d+)ms/); return v == null ? null : Math.round(v / 1000); })(),
+    buildS: (() => { const v = g(/departure days in (\d+)ms/); return v == null ? null : Math.round(v / 1000); })(),
+    publishMin: jobStart && published ? Math.round((published - jobStart) / 6e3) / 10 : null,
     used: g(/search demand: (\d+) searches used/), needSearch: g(/that takes (\d+) a run/),
     neverSearched: g(/search demand: .*?(\d+) never searched/),
     // The window's fill (build log `scaling:`) and the queue's per-day demand, and what the booking
@@ -102,6 +114,14 @@ for (const r of rows) {
   console.log(`${r.when} booking ${r.pace.booking.map(cell).join('  ||  ') || '-'}   search ${r.pace.search.map(cell).join('') || '-'}`);
 }
 
+// Build timing: a slow runner shows as planning and walk both up (Dec 11 1:05 am: 295 s / 1051 s,
+// published 52.8 min in against the job's 58).
+console.log('\nBuild timing (s; published = minutes from the sweep job\'s start, limit 58):');
+console.log('run          planning   walk  cells   multi  build  published  hidden board/via');
+for (const r of rows) {
+  console.log(`${r.when} ${pad(r.planS, 8)} ${pad(r.walkS, 6)} ${pad(r.walkCells, 6)} ${pad(r.multiS, 7)} ${pad(r.buildS, 6)} ${pad(r.publishMin, 10)}  ${r.hiddenBoard ?? '-'}/${r.hidden != null && r.hiddenBoard != null ? r.hidden - r.hiddenBoard : '-'}`);
+}
+
 // Least-squares slope per run of a series (nulls skipped), and the run count to reach `target`.
 function trend(key) {
   const pts = rows.map((r, i) => [i, r[key]]).filter(([, v]) => v != null);
@@ -124,7 +144,12 @@ if (ff) console.log(`  filters fresh: ${ff.last} of ${fN}, ${ff.slope >= 0 ? '+'
 const bl = trend('backlog');
 if (bl) console.log(`  search backlog: ${bl.last}, ${bl.slope >= 0 ? '+' : ''}${bl.slope.toFixed(0)} a run → ${bl.slope < 0 ? `drained in ~${Math.ceil(bl.last / -bl.slope)} runs (${eta(Math.ceil(bl.last / -bl.slope))})` : 'not draining'}`);
 const hd = trend('hidden');
-if (hd) console.log(`  hidden board cells: ${hd.last}, ${hd.slope >= 0 ? '+' : ''}${hd.slope.toFixed(0)} a run → ${hd.slope < 0 ? `0 in ~${Math.ceil(hd.last / -hd.slope)} runs (${eta(Math.ceil(hd.last / -hd.slope))})` : 'not falling'}`);
+if (hd) console.log(`  hidden cells (board and via): ${hd.last},${hd.slope >= 0 ? '+' : ''}${hd.slope.toFixed(0)} a run → ${hd.slope < 0 ? `0 in ~${Math.ceil(hd.last / -hd.slope)} runs (${eta(Math.ceil(hd.last / -hd.slope))})` : 'not falling'}`);
+
+const hb = trend('hiddenBoard');
+if (hb) console.log(`  hidden board cells: ${hb.last}, ${hb.slope >= 0 ? '+' : ''}${hb.slope.toFixed(1)} a run`);
+const pm = trend('publishMin');
+if (pm) console.log(`  publish minute: ${pm.last} (slowest ${Math.max(...rows.map((r) => r.publishMin ?? 0))}), ${pm.slope >= 0 ? '+' : ''}${pm.slope.toFixed(2)} a run`);
 
 console.log('\nCapacity (averages over these runs):');
 const bookingPages = avg('boardDone') + (avg('tiesPages') ?? 0) + (avg('filtersDone') ?? 0);
