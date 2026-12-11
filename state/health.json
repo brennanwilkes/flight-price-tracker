@@ -1,7 +1,37 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-11T04:06:49Z",
+ "lastSuccess": "2026-12-11T05:06:35Z",
  "runs": [
+  {
+   "at": "2026-12-11T05:06:35Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 395,
+   "failed": 0,
+   "cells": 21185,
+   "priced": 18614,
+   "changes": 10842,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 428,
+   "pages": 6,
+   "tries": 399,
+   "blocks": {
+    "graph": 4,
+    "page": 0,
+    "firstAfterS": 704,
+    "firstAfterTries": 245
+   },
+   "skipped": 33,
+   "secondOk": 4,
+   "seconds": 1268,
+   "success": true
+  },
   {
    "at": "2026-12-11T04:06:49Z",
    "egress": "vpn",
@@ -771,43 +801,6 @@
    "deferred": 14,
    "secondOk": 22,
    "seconds": 1515,
-   "success": true
-  },
-  {
-   "at": "2026-12-10T05:06:30Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 251,
-   "failed": 3,
-   "cells": 14057,
-   "priced": 13689,
-   "changes": 6640,
-   "errors": [
-    "YYJ-HNL-J 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Honolulu HNL Filters All ",
-    "YYJ-HNL-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Honolulu HNL Filters All ",
-    "YYJ-GUM-Y 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Victoria YYJ Guam GUM Filters All filte"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 840,
-   "pages": 6,
-   "tries": 305,
-   "blocks": {
-    "graph": 49,
-    "page": 0,
-    "firstAfterS": 61,
-    "firstAfterTries": 38
-   },
-   "pauses": 5,
-   "pausedMs": 600000,
-   "skipped": 570,
-   "secondOk": 16,
-   "deferred": 16,
-   "seconds": 1591,
    "success": true
   }
  ]
