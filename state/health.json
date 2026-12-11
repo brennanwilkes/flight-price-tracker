@@ -1,7 +1,40 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-10T23:06:25Z",
+ "lastSuccess": "2026-12-11T00:06:04Z",
  "runs": [
+  {
+   "at": "2026-12-11T00:06:04Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 133,
+   "failed": 0,
+   "cells": 6866,
+   "priced": 6799,
+   "changes": 1017,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 388,
+   "pages": 3,
+   "tries": 204,
+   "blocks": {
+    "graph": 71,
+    "page": 0,
+    "firstAfterS": 23,
+    "firstAfterTries": 3
+   },
+   "pauses": 8,
+   "pausedMs": 960000,
+   "skipped": 241,
+   "deferred": 14,
+   "secondOk": 13,
+   "seconds": 1581,
+   "success": true
+  },
   {
    "at": "2026-12-10T23:06:25Z",
    "egress": "vpn",
@@ -755,40 +788,6 @@
    "secondOk": 6,
    "deferred": 14,
    "seconds": 1516,
-   "success": true
-  },
-  {
-   "at": "2026-12-10T00:06:01Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 351,
-   "failed": 2,
-   "cells": 19172,
-   "priced": 18536,
-   "changes": 12043,
-   "errors": [
-    "PQC-HUI-Y 11d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Phú Quốc PQC Hue HUI Filters All filter",
-    "HUI-DLI-Y 7d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Da Lat DLI Filters All filters "
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 853,
-   "pages": 6,
-   "tries": 396,
-   "blocks": {
-    "graph": 41,
-    "page": 0,
-    "firstAfterS": 26,
-    "firstAfterTries": 9
-   },
-   "skipped": 498,
-   "secondOk": 37,
-   "deferred": 2,
-   "seconds": 1537,
    "success": true
   }
  ]
