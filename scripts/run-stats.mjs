@@ -116,7 +116,7 @@ for (const r of rows) {
 
 // Build timing: a slow runner shows as planning and walk both up (Dec 11 1:05 am: 295 s / 1051 s,
 // published 52.8 min in against the job's 58).
-console.log('\nBuild timing (s; published = minutes from the sweep job\'s start, limit 58):');
+console.log('\nBuild timing (s; published = minutes from the sweep job\'s start, limit 62):');
 console.log('run          planning   walk  cells   multi  build  published  hidden board/via');
 for (const r of rows) {
   console.log(`${r.when} ${pad(r.planS, 8)} ${pad(r.walkS, 6)} ${pad(r.walkCells, 6)} ${pad(r.multiS, 7)} ${pad(r.buildS, 6)} ${pad(r.publishMin, 10)}  ${r.hiddenBoard ?? '-'}/${r.hidden != null && r.hiddenBoard != null ? r.hidden - r.hiddenBoard : '-'}`);
