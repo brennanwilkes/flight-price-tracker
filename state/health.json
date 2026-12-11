@@ -1,7 +1,39 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-11T21:06:02Z",
+ "lastSuccess": "2026-12-11T22:06:05Z",
  "runs": [
+  {
+   "at": "2026-12-11T22:06:05Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 348,
+   "failed": 0,
+   "cells": 18247,
+   "priced": 18192,
+   "changes": 3139,
+   "errors": [],
+   "network": {
+    "checked": 77,
+    "kept": 55,
+    "failed": 4,
+    "routes": 1293
+   },
+   "due": 534,
+   "pages": 6,
+   "tries": 361,
+   "blocks": {
+    "graph": 13,
+    "page": 0,
+    "firstAfterS": 154,
+    "firstAfterTries": 47
+   },
+   "pauses": 1,
+   "pausedMs": 120000,
+   "skipped": 186,
+   "secondOk": 13,
+   "seconds": 1301,
+   "success": true
+  },
   {
    "at": "2026-12-11T21:06:02Z",
    "egress": "vpn",
@@ -720,42 +752,6 @@
    },
    "secondOk": 13,
    "seconds": 818,
-   "success": true
-  },
-  {
-   "at": "2026-12-10T22:06:07Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 253,
-   "failed": 3,
-   "cells": 13603,
-   "priced": 13416,
-   "changes": 5974,
-   "errors": [
-    "HUI-PQC-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Phú Quốc PQC Filters All filters S",
-    "HUI-SYX-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Sanya SYX · Haikou HAK Filters All",
-    "BWN-JOG-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Bandar Seri Begawan BWN Yogyakarta YIA Fil"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 346,
-   "pages": 3,
-   "tries": 263,
-   "blocks": {
-    "graph": 4,
-    "page": 0,
-    "firstAfterS": 121,
-    "firstAfterTries": 58
-   },
-   "pauses": 2,
-   "pausedMs": 240000,
-   "skipped": 90,
-   "secondOk": 4,
-   "seconds": 1447,
    "success": true
   }
  ]
