@@ -146,7 +146,10 @@ function multiSaving(cache, trip, homes) {
 async function applyMulti(dataDir, cells, homes, browser, { budget = 80, selfBudget = 30, now = Date.now(), until = Infinity } = {}) {
   const file = path.join(dataDir, 'state', 'multi.json');
   const cache = multiCache(dataDir, now);
-  const stats = { searched: 0, failed: 0, merged: 0 };
+  // why: failures by reason; priced/cheaper: searched groupings with a price, and those under the
+  // tickets they'd replace (199 builds to Dec 11: 5,340 searched, 1,457 failed, none merged).
+  const stats = { searched: 0, failed: 0, merged: 0, why: {}, priced: 0, cheaper: 0 };
+  const fail = (e) => { stats.failed++; const k = String(e?.message ?? e).replace(/\d+/g, 'N').slice(0, 50); stats.why[k] = (stats.why[k] ?? 0) + 1; };
   const todo = new Map(); // key → grouping, in the cells' order
   const selfs = new Map(); // self-transfers: a budget of their own
   if (browser) {
@@ -166,7 +169,7 @@ async function applyMulti(dataDir, cells, homes, browser, { budget = 80, selfBud
       try {
         const opts = (await browser(queryOf(g), { timeout: 60_000 })).flatMap(parseResults);
         cache[keyOf(g)] = { price: opts.length ? Math.min(...opts.map((o) => o.price)) : null, at: new Date(now).toISOString() };
-      } catch { stats.failed++; }
+      } catch (e) { fail(e); }
     }
   }));
   // The cheapest a grouping lists is for Google's choice of flights, not the trip's: a winning
@@ -180,7 +183,9 @@ async function applyMulti(dataDir, cells, homes, browser, { budget = 80, selfBud
       if (price == null || g.replace.some((i) => !trip.tickets[i])) continue;
       const sum = g.replace.reduce((s, i) => s + trip.tickets[i].price, 0);
       const shown = shownFlights(trip, g);
-      if (!wins(g, price, sum) || !shown) continue;
+      stats.priced++;
+      if (wins(g, price, sum)) stats.cheaper++;
+      if (!wins(g, price, sum) || !shown) { if (wins(g, price, sum)) stats.noShown = (stats.noShown ?? 0) + 1; continue; }
       const k = proofKey(g, shown);
       if (!(k in cache) && browser && proofs.length < budget + selfBudget && !proofs.some((p) => p.k === k)) proofs.push({ k, g, shown });
     }
@@ -196,7 +201,7 @@ async function applyMulti(dataDir, cells, homes, browser, { budget = 80, selfBud
         const opts = (await browser(q, { timeout: 60_000 })).flatMap(parseResults);
         const row = opts.find((o) => codes(o) === codes(shown.at(-1)));
         cache[k] = { price: row?.price ?? null, at: new Date(now).toISOString() };
-      } catch { stats.failed++; }
+      } catch (e) { fail(e); }
     }
   }));
   for (const trip of cells) {
