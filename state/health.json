@@ -1,7 +1,43 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-11T03:06:46Z",
+ "lastSuccess": "2026-12-11T04:06:49Z",
  "runs": [
+  {
+   "at": "2026-12-11T04:06:49Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 233,
+   "failed": 1,
+   "cells": 12122,
+   "priced": 11567,
+   "changes": 4598,
+   "errors": [
+    "YYJ-BJS-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Beijing PEK PKX Filters A"
+   ],
+   "controlTries": 2,
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 421,
+   "pages": 6,
+   "tries": 269,
+   "blocks": {
+    "graph": 34,
+    "page": 0,
+    "firstAfterS": 98,
+    "firstAfterTries": 7
+   },
+   "pauses": 4,
+   "pausedMs": 480000,
+   "skipped": 177,
+   "deferred": 10,
+   "secondOk": 14,
+   "seconds": 1436,
+   "success": true
+  },
   {
    "at": "2026-12-11T03:06:46Z",
    "egress": "vpn",
@@ -772,38 +808,6 @@
    "secondOk": 16,
    "deferred": 16,
    "seconds": 1591,
-   "success": true
-  },
-  {
-   "at": "2026-12-10T04:05:58Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 233,
-   "failed": 0,
-   "cells": 12183,
-   "priced": 12110,
-   "changes": 2719,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 777,
-   "pages": 6,
-   "tries": 307,
-   "blocks": {
-    "graph": 74,
-    "page": 0,
-    "firstAfterS": 13,
-    "firstAfterTries": 7
-   },
-   "pauses": 7,
-   "pausedMs": 840000,
-   "skipped": 544,
-   "secondOk": 74,
-   "seconds": 1324,
    "success": true
   }
  ]
