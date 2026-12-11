@@ -1,7 +1,28 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-11T06:06:53Z",
+ "lastSuccess": "2026-12-11T07:06:10Z",
  "runs": [
+  {
+   "at": "2026-12-11T07:06:10Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 0,
+   "failed": 0,
+   "cells": 0,
+   "priced": 0,
+   "changes": 0,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1278
+   },
+   "due": 0,
+   "pages": 3,
+   "seconds": 5,
+   "success": true
+  },
   {
    "at": "2026-12-11T06:06:53Z",
    "egress": "vpn",
