@@ -1146,7 +1146,7 @@ async function main() {
   // the build ~1 min): 2026-11-12 02:05 to 16:05, from 14 min on, it ran the build ~7 min past it and
   // every job into its limit, the alerts and the queue's save never run.
   const m = await multiPass(dataDir, byHome, fares, !process.argv.includes('--no-details') && Date.now() < deadline - MULTI_RESERVE, deadline - MULTI_STOP);
-  console.log(`multi-city: ${m.searched} searched (${m.failed} failed), ${m.proofs ?? 0} searched again with the trip's flights chosen, ${m.merged} trips on one ticket (${m.self ?? 0} self-transfers joined); ${m.ms}ms`);
+  console.log(`multi-city: ${m.searched} searched (${m.failed} failed), ${m.proofs ?? 0} searched again with the trip's flights chosen (${m.proven ?? 0} listed them),${m.merged} trips on one ticket (${m.self ?? 0} self-transfers joined); ${m.ms}ms`);
   if (m.why) console.log(`multi-city outcomes: ${m.priced} groupings priced, ${m.cheaper} cheaper than their tickets (${m.noShown ?? 0} without the trip's flights to prove); failures: ${Object.entries(m.why).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n}× ${k}`).join('; ') || 'none'}`);
   if (details) details.multi = m;
   const unlisted = dropUnlisted(byHome);

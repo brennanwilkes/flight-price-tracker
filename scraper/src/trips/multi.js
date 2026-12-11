@@ -161,6 +161,43 @@ async function applyMulti(dataDir, cells, homes, browser, { budget = 80, selfBud
     }
   }
   const ask = [...todo.values(), ...[...selfs.values()].filter((g) => !todo.has(keyOf(g)))];
+  // The cheapest a grouping lists is for Google's choice of flights, not the trip's: a winning
+  // grouping is searched again with the trip's flights chosen on every leg but the last (tfs
+  // segment field 4, as for a round trip's return), and the last leg's rows priced as the whole
+  // ticket. Merged only at the row for the trip's own last flight; else the separate tickets stay.
+  // Proofs of the winners already cached run first: run after the fresh searches, they never got
+  // time (Dec 11 1 pm build: 454 groupings priced, 302 cheaper, 0 proofs searched before `until`).
+  const prove = async (count) => {
+    const proofs = [];
+    for (const trip of cells) {
+      for (const g of groupsOf(trip, homes).reverse()) {
+        const price = cache[keyOf(g)]?.price;
+        if (price == null || g.replace.some((i) => !trip.tickets[i])) continue;
+        const sum = g.replace.reduce((s, i) => s + trip.tickets[i].price, 0);
+        const shown = shownFlights(trip, g);
+        if (count) { stats.priced++; if (wins(g, price, sum)) stats.cheaper++; }
+        if (!wins(g, price, sum) || !shown) { if (count && wins(g, price, sum)) stats.noShown = (stats.noShown ?? 0) + 1; continue; }
+        const k = proofKey(g, shown);
+        if (!(k in cache) && browser && proofs.length < budget + selfBudget && !proofs.some((p) => p.k === k)) proofs.push({ k, g, shown });
+      }
+    }
+    let next = 0;
+    await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+      while (next < proofs.length && Date.now() < until) {
+        const { k, g, shown } = proofs[next++];
+        stats.proofs = (stats.proofs ?? 0) + 1;
+        try {
+          const q = queryOf(g);
+          q.legs = q.legs.map((l, i) => (i < shown.length - 1 ? { ...l, selected: selectedOf(shown[i]) } : l));
+          const opts = (await browser(q, { timeout: 60_000 })).flatMap(parseResults);
+          const row = opts.find((o) => codes(o) === codes(shown.at(-1)));
+          cache[k] = { price: row?.price ?? null, at: new Date(now).toISOString() };
+          if (row) stats.proven = (stats.proven ?? 0) + 1;
+        } catch (e) { fail(e); }
+      }
+    }));
+  };
+  await prove(false);
   let next = 0;
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
     while (next < ask.length && Date.now() < until) {
@@ -172,38 +209,7 @@ async function applyMulti(dataDir, cells, homes, browser, { budget = 80, selfBud
       } catch (e) { fail(e); }
     }
   }));
-  // The cheapest a grouping lists is for Google's choice of flights, not the trip's: a winning
-  // grouping is searched again with the trip's flights chosen on every leg but the last (tfs
-  // segment field 4, as for a round trip's return), and the last leg's rows priced as the whole
-  // ticket. Merged only at the row for the trip's own last flight; else the separate tickets stay.
-  const proofs = [];
-  for (const trip of cells) {
-    for (const g of groupsOf(trip, homes).reverse()) {
-      const price = cache[keyOf(g)]?.price;
-      if (price == null || g.replace.some((i) => !trip.tickets[i])) continue;
-      const sum = g.replace.reduce((s, i) => s + trip.tickets[i].price, 0);
-      const shown = shownFlights(trip, g);
-      stats.priced++;
-      if (wins(g, price, sum)) stats.cheaper++;
-      if (!wins(g, price, sum) || !shown) { if (wins(g, price, sum)) stats.noShown = (stats.noShown ?? 0) + 1; continue; }
-      const k = proofKey(g, shown);
-      if (!(k in cache) && browser && proofs.length < budget + selfBudget && !proofs.some((p) => p.k === k)) proofs.push({ k, g, shown });
-    }
-  }
-  next = 0;
-  await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
-    while (next < proofs.length && Date.now() < until) {
-      const { k, g, shown } = proofs[next++];
-      stats.proofs = (stats.proofs ?? 0) + 1;
-      try {
-        const q = queryOf(g);
-        q.legs = q.legs.map((l, i) => (i < shown.length - 1 ? { ...l, selected: selectedOf(shown[i]) } : l));
-        const opts = (await browser(q, { timeout: 60_000 })).flatMap(parseResults);
-        const row = opts.find((o) => codes(o) === codes(shown.at(-1)));
-        cache[k] = { price: row?.price ?? null, at: new Date(now).toISOString() };
-      } catch (e) { fail(e); }
-    }
-  }));
+  await prove(true);
   for (const trip of cells) {
     // Whole trip first: when both win, it's the one that replaces the most.
     for (const g of groupsOf(trip, homes).reverse()) {
