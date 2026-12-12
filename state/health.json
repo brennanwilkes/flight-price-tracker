@@ -1,7 +1,52 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-12T15:06:30Z",
+ "lastSuccess": "2026-12-12T16:06:33Z",
  "runs": [
+  {
+   "at": "2026-12-12T16:06:33Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 126,
+   "failed": 12,
+   "cells": 6636,
+   "priced": 6579,
+   "changes": 2190,
+   "errors": [
+    "SYX-HUI-Y 5d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Hue HUI Filters ",
+    "SYX-HUI-Y 6d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Hue HUI Filters ",
+    "SYX-HUI-Y 7d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Hue HUI Filters ",
+    "SYX-HUI-Y 8d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Hue HUI Filters ",
+    "SYX-HUI-Y 9d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Hue HUI Filters ",
+    "SYX-HUI-Y 10d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Hue HUI Filters ",
+    "SYX-HUI-Y 11d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Hue HUI Filters ",
+    "SYX-HUI-Y 12d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Hue HUI Filters ",
+    "SYX-HUI-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Hue HUI Filters ",
+    "SYX-HUI-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Hue HUI Filters ",
+    "SYX-HUI-Y 16d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Hue HUI Filters ",
+    "SYX-HUI-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Hue HUI Filters "
+   ],
+   "network": {
+    "checked": 2,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1295
+   },
+   "due": 1080,
+   "pages": 6,
+   "tries": 160,
+   "blocks": {
+    "graph": 7,
+    "page": 0,
+    "firstAfterS": 70,
+    "firstAfterTries": 8
+   },
+   "pauses": 5,
+   "pausedMs": 840000,
+   "skipped": 942,
+   "secondOk": 7,
+   "seconds": 1723,
+   "success": true
+  },
   {
    "at": "2026-12-12T15:06:30Z",
    "egress": "vpn",
@@ -749,36 +794,6 @@
    "skipped": 76,
    "secondOk": 26,
    "seconds": 1446,
-   "success": true
-  },
-  {
-   "at": "2026-12-11T16:06:29Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 130,
-   "failed": 0,
-   "cells": 7991,
-   "priced": 7669,
-   "changes": 4463,
-   "errors": [],
-   "network": {
-    "checked": 100,
-    "kept": 58,
-    "failed": 32,
-    "routes": 1284
-   },
-   "due": 136,
-   "pages": 3,
-   "tries": 131,
-   "blocks": {
-    "graph": 1,
-    "page": 0,
-    "firstAfterS": 1088,
-    "firstAfterTries": 113
-   },
-   "skipped": 6,
-   "secondOk": 1,
-   "seconds": 1237,
    "success": true
   }
  ]
