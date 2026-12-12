@@ -1,7 +1,44 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-12T07:06:47Z",
+ "lastSuccess": "2026-12-12T08:06:01Z",
  "runs": [
+  {
+   "at": "2026-12-12T08:06:01Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 322,
+   "failed": 4,
+   "cells": 18000,
+   "priced": 17756,
+   "changes": 7485,
+   "errors": [
+    "DLI-CNX-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Lat DLI Chiang Mai CNX Filters All filt",
+    "DLI-BKI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Lat DLI Kota Kinabalu BKI Filters All f",
+    "DLI-CXR-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Lat DLI Nha Trang CXR Filters All filte",
+    "DLI-PQC-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Lat DLI Phú Quốc PQC Filters All filter"
+   ],
+   "network": {
+    "checked": 100,
+    "kept": 11,
+    "failed": 43,
+    "routes": 1296
+   },
+   "due": 748,
+   "pages": 6,
+   "tries": 334,
+   "blocks": {
+    "graph": 4,
+    "page": 0,
+    "firstAfterS": 700,
+    "firstAfterTries": 199
+   },
+   "skipped": 422,
+   "secondOk": 4,
+   "pauses": 1,
+   "pausedMs": 120000,
+   "seconds": 1353,
+   "success": true
+  },
   {
    "at": "2026-12-12T07:06:47Z",
    "egress": "vpn",
@@ -737,37 +774,6 @@
    "skipped": 102,
    "secondOk": 8,
    "seconds": 1279,
-   "success": true
-  },
-  {
-   "at": "2026-12-11T08:06:23Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 181,
-   "failed": 0,
-   "cells": 9656,
-   "priced": 9631,
-   "changes": 2436,
-   "errors": [],
-   "network": {
-    "checked": 85,
-    "kept": 84,
-    "failed": 0,
-    "routes": 1277
-   },
-   "due": 181,
-   "pages": 3,
-   "tries": 201,
-   "blocks": {
-    "graph": 20,
-    "page": 0,
-    "firstAfterS": 91,
-    "firstAfterTries": 20
-   },
-   "pauses": 1,
-   "pausedMs": 120000,
-   "secondOk": 20,
-   "seconds": 1079,
    "success": true
   }
  ]
