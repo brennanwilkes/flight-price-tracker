@@ -1,7 +1,43 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-12T03:06:33Z",
+ "lastSuccess": "2026-12-12T04:06:01Z",
  "runs": [
+  {
+   "at": "2026-12-12T04:06:01Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 234,
+   "failed": 1,
+   "cells": 13621,
+   "priced": 11830,
+   "changes": 9025,
+   "errors": [
+    "JOG-PQC-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Yogyakarta YIA Phú Quốc PQC Filters All fi"
+   ],
+   "controlTries": 2,
+   "network": {
+    "checked": 100,
+    "kept": 38,
+    "failed": 21,
+    "routes": 1298
+   },
+   "due": 794,
+   "pages": 6,
+   "tries": 248,
+   "blocks": {
+    "graph": 13,
+    "page": 0,
+    "firstAfterS": 288,
+    "firstAfterTries": 41
+   },
+   "pauses": 1,
+   "pausedMs": 120000,
+   "skipped": 558,
+   "secondOk": 10,
+   "deferred": 1,
+   "seconds": 1354,
+   "success": true
+  },
   {
    "at": "2026-12-12T03:06:33Z",
    "egress": "vpn",
@@ -711,42 +747,6 @@
    "skipped": 33,
    "secondOk": 4,
    "seconds": 1268,
-   "success": true
-  },
-  {
-   "at": "2026-12-11T04:06:49Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 233,
-   "failed": 1,
-   "cells": 12122,
-   "priced": 11567,
-   "changes": 4598,
-   "errors": [
-    "YYJ-BJS-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Business Victoria YYJ Beijing PEK PKX Filters A"
-   ],
-   "controlTries": 2,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 421,
-   "pages": 6,
-   "tries": 269,
-   "blocks": {
-    "graph": 34,
-    "page": 0,
-    "firstAfterS": 98,
-    "firstAfterTries": 7
-   },
-   "pauses": 4,
-   "pausedMs": 480000,
-   "skipped": 177,
-   "deferred": 10,
-   "secondOk": 14,
-   "seconds": 1436,
    "success": true
   }
  ]
