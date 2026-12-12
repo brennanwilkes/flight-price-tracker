@@ -1,7 +1,41 @@
 {
- "consecutiveFailures": 1,
- "lastSuccess": "2026-12-12T11:06:01Z",
+ "consecutiveFailures": 0,
+ "lastSuccess": "2026-12-12T13:06:04Z",
  "runs": [
+  {
+   "at": "2026-12-12T13:06:04Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 43,
+   "failed": 8,
+   "cells": 2193,
+   "priced": 2126,
+   "changes": 110,
+   "errors": [
+    "HUI-SYX-Y 5d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Sanya SYX · Haikou HAK Filters ",
+    "HUI-SYX-Y 7d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Sanya SYX · Haikou HAK Filters ",
+    "HUI-SYX-Y 4d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Sanya SYX · Haikou HAK Filters ",
+    "HUI-SYX-Y 3d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Sanya SYX · Haikou HAK Filters ",
+    "HUI-SYX-Y 6d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Sanya SYX · Haikou HAK Filters ",
+    "HUI-SYX-Y 2d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Sanya SYX · Haikou HAK Filters ",
+    "HUI-SYX-Y 8d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Sanya SYX · Haikou HAK Filters ",
+    "HUI-SYX-Y 9d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Sanya SYX · Haikou HAK Filters "
+   ],
+   "network": {
+    "checked": 7,
+    "kept": 0,
+    "failed": 4,
+    "routes": 1295
+   },
+   "due": 1007,
+   "pages": 6,
+   "tries": 70,
+   "pauses": 4,
+   "pausedMs": 1320000,
+   "skipped": 956,
+   "seconds": 1858,
+   "success": true
+  },
   {
    "at": "2026-12-12T12:06:10Z",
    "egress": "vpn",
@@ -740,37 +774,6 @@
    "secondOk": 22,
    "deferred": 1,
    "seconds": 1330,
-   "success": true
-  },
-  {
-   "at": "2026-12-11T13:06:04Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 121,
-   "failed": 0,
-   "cells": 6362,
-   "priced": 6342,
-   "changes": 1403,
-   "errors": [],
-   "network": {
-    "checked": 2,
-    "kept": 1,
-    "failed": 0,
-    "routes": 1280
-   },
-   "due": 121,
-   "pages": 3,
-   "tries": 142,
-   "blocks": {
-    "graph": 21,
-    "page": 0,
-    "firstAfterS": 27,
-    "firstAfterTries": 9
-   },
-   "pauses": 2,
-   "pausedMs": 240000,
-   "secondOk": 21,
-   "seconds": 766,
    "success": true
   }
  ]
