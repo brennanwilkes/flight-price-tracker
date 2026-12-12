@@ -1,7 +1,39 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-12T10:06:03Z",
+ "lastSuccess": "2026-12-12T11:06:01Z",
  "runs": [
+  {
+   "at": "2026-12-12T11:06:01Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 255,
+   "failed": 1,
+   "cells": 14402,
+   "priced": 14389,
+   "changes": 4011,
+   "errors": [
+    "PQC-DLI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Phú Quốc PQC Da Lat DLI Filters All filter"
+   ],
+   "network": {
+    "checked": 84,
+    "kept": 15,
+    "failed": 34,
+    "routes": 1295
+   },
+   "due": 675,
+   "pages": 6,
+   "tries": 263,
+   "blocks": {
+    "graph": 6,
+    "page": 0,
+    "firstAfterS": 403,
+    "firstAfterTries": 5
+   },
+   "skipped": 419,
+   "secondOk": 6,
+   "seconds": 1359,
+   "success": true
+  },
   {
    "at": "2026-12-12T10:06:03Z",
    "egress": "vpn",
@@ -741,38 +773,6 @@
    "deferred": 9,
    "secondOk": 8,
    "seconds": 1479,
-   "success": true
-  },
-  {
-   "at": "2026-12-11T11:06:08Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 126,
-   "failed": 0,
-   "cells": 6799,
-   "priced": 5104,
-   "changes": 3698,
-   "errors": [],
-   "network": {
-    "checked": 100,
-    "kept": 82,
-    "failed": 3,
-    "routes": 1280
-   },
-   "due": 282,
-   "pages": 3,
-   "tries": 133,
-   "blocks": {
-    "graph": 7,
-    "page": 0,
-    "firstAfterS": 397,
-    "firstAfterTries": 20
-   },
-   "pauses": 2,
-   "pausedMs": 360000,
-   "skipped": 156,
-   "secondOk": 7,
-   "seconds": 1311,
    "success": true
   }
  ]
