@@ -1,7 +1,45 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-12T05:06:45Z",
+ "lastSuccess": "2026-12-12T06:06:13Z",
  "runs": [
+  {
+   "at": "2026-12-12T06:06:13Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 221,
+   "failed": 4,
+   "cells": 12380,
+   "priced": 12296,
+   "changes": 10737,
+   "errors": [
+    "DAD-MPH-Y 4d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Da Nang DAD Caticlan MPH · Kalibo KLO F",
+    "MPH-DAD-Y 8d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Caticlan MPH · Kalibo KLO Da Nang DAD F",
+    "DAD-MFM-Y 13d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Da Nang DAD Macao MFM Filters All filte",
+    "DAD-MFM-Y 8d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Da Nang DAD Macao MFM Filters All filte"
+   ],
+   "network": {
+    "checked": 100,
+    "kept": 27,
+    "failed": 20,
+    "routes": 1296
+   },
+   "due": 988,
+   "pages": 6,
+   "tries": 240,
+   "blocks": {
+    "graph": 14,
+    "page": 0,
+    "firstAfterS": 372,
+    "firstAfterTries": 41
+   },
+   "skipped": 760,
+   "secondOk": 5,
+   "deferred": 3,
+   "pauses": 1,
+   "pausedMs": 120000,
+   "seconds": 1493,
+   "success": true
+  },
   {
    "at": "2026-12-12T05:06:45Z",
    "egress": "vpn",
@@ -721,35 +759,6 @@
    "due": 0,
    "pages": 3,
    "seconds": 5,
-   "success": true
-  },
-  {
-   "at": "2026-12-11T06:06:53Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 198,
-   "failed": 0,
-   "cells": 10903,
-   "priced": 10690,
-   "changes": 5072,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1278
-   },
-   "due": 198,
-   "pages": 3,
-   "tries": 202,
-   "blocks": {
-    "graph": 4,
-    "page": 0,
-    "firstAfterS": 73,
-    "firstAfterTries": 9
-   },
-   "secondOk": 4,
-   "seconds": 921,
    "success": true
   }
  ]
