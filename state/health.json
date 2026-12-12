@@ -1,7 +1,44 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-12T16:06:33Z",
+ "lastSuccess": "2026-12-12T17:06:10Z",
  "runs": [
+  {
+   "at": "2026-12-12T17:06:10Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 285,
+   "failed": 3,
+   "cells": 16195,
+   "priced": 15887,
+   "changes": 5400,
+   "errors": [
+    "SYX-HUI-Y 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Hue HUI Filters ",
+    "SYX-HUI-Y 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Hue HUI Filters ",
+    "SYX-HUI-Y 13d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Hue HUI Filters "
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1295
+   },
+   "due": 964,
+   "pages": 6,
+   "tries": 305,
+   "blocks": {
+    "graph": 12,
+    "page": 0,
+    "firstAfterS": 22,
+    "firstAfterTries": 5
+   },
+   "pauses": 2,
+   "pausedMs": 240000,
+   "skipped": 675,
+   "deferred": 1,
+   "secondOk": 12,
+   "seconds": 1334,
+   "success": true
+  },
   {
    "at": "2026-12-12T16:06:33Z",
    "egress": "vpn",
@@ -762,38 +799,6 @@
    },
    "secondOk": 1,
    "seconds": 877,
-   "success": true
-  },
-  {
-   "at": "2026-12-11T17:06:18Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 288,
-   "failed": 0,
-   "cells": 15540,
-   "priced": 12110,
-   "changes": 3904,
-   "errors": [],
-   "network": {
-    "checked": 100,
-    "kept": 69,
-    "failed": 9,
-    "routes": 1288
-   },
-   "due": 364,
-   "pages": 3,
-   "tries": 314,
-   "blocks": {
-    "graph": 26,
-    "page": 0,
-    "firstAfterS": 202,
-    "firstAfterTries": 14
-   },
-   "pauses": 1,
-   "pausedMs": 120000,
-   "skipped": 76,
-   "secondOk": 26,
-   "seconds": 1446,
    "success": true
   }
  ]
