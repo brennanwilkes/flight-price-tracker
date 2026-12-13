@@ -1,7 +1,39 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-13T07:05:58Z",
+ "lastSuccess": "2026-12-13T08:06:06Z",
  "runs": [
+  {
+   "at": "2026-12-13T08:06:06Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 160,
+   "failed": 0,
+   "cells": 9364,
+   "priced": 9323,
+   "changes": 1253,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1295
+   },
+   "due": 355,
+   "pages": 3,
+   "tries": 197,
+   "blocks": {
+    "graph": 37,
+    "page": 0,
+    "firstAfterS": 20,
+    "firstAfterTries": 3
+   },
+   "pauses": 5,
+   "pausedMs": 600000,
+   "skipped": 195,
+   "secondOk": 37,
+   "seconds": 1299,
+   "success": true
+  },
   {
    "at": "2026-12-13T07:05:58Z",
    "egress": "vpn",
@@ -770,43 +802,6 @@
    "skipped": 403,
    "secondOk": 1,
    "seconds": 1261,
-   "success": true
-  },
-  {
-   "at": "2026-12-12T08:06:01Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 322,
-   "failed": 4,
-   "cells": 18000,
-   "priced": 17756,
-   "changes": 7485,
-   "errors": [
-    "DLI-CNX-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Lat DLI Chiang Mai CNX Filters All filt",
-    "DLI-BKI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Lat DLI Kota Kinabalu BKI Filters All f",
-    "DLI-CXR-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Lat DLI Nha Trang CXR Filters All filte",
-    "DLI-PQC-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Lat DLI Phú Quốc PQC Filters All filter"
-   ],
-   "network": {
-    "checked": 100,
-    "kept": 11,
-    "failed": 43,
-    "routes": 1296
-   },
-   "due": 748,
-   "pages": 6,
-   "tries": 334,
-   "blocks": {
-    "graph": 4,
-    "page": 0,
-    "firstAfterS": 700,
-    "firstAfterTries": 199
-   },
-   "skipped": 422,
-   "secondOk": 4,
-   "pauses": 1,
-   "pausedMs": 120000,
-   "seconds": 1353,
    "success": true
   }
  ]
