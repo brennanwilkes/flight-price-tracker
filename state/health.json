@@ -1,7 +1,41 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-13T03:05:57Z",
+ "lastSuccess": "2026-12-13T04:06:27Z",
  "runs": [
+  {
+   "at": "2026-12-13T04:06:27Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 33,
+   "failed": 0,
+   "cells": 1802,
+   "priced": 1802,
+   "changes": 45,
+   "errors": [],
+   "controlTries": 4,
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1295
+   },
+   "due": 296,
+   "pages": 3,
+   "tries": 78,
+   "blocks": {
+    "graph": 45,
+    "page": 0,
+    "firstAfterS": 396,
+    "firstAfterTries": 2
+   },
+   "pauses": 7,
+   "pausedMs": 960000,
+   "skipped": 248,
+   "secondOk": 15,
+   "deferred": 15,
+   "seconds": 1500,
+   "success": true
+  },
   {
    "at": "2026-12-13T03:05:57Z",
    "egress": "vpn",
@@ -773,42 +807,6 @@
    "secondOk": 39,
    "deferred": 9,
    "seconds": 1415,
-   "success": true
-  },
-  {
-   "at": "2026-12-12T04:06:01Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 234,
-   "failed": 1,
-   "cells": 13621,
-   "priced": 11830,
-   "changes": 9025,
-   "errors": [
-    "JOG-PQC-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Yogyakarta YIA Phú Quốc PQC Filters All fi"
-   ],
-   "controlTries": 2,
-   "network": {
-    "checked": 100,
-    "kept": 38,
-    "failed": 21,
-    "routes": 1298
-   },
-   "due": 794,
-   "pages": 6,
-   "tries": 248,
-   "blocks": {
-    "graph": 13,
-    "page": 0,
-    "firstAfterS": 288,
-    "firstAfterTries": 41
-   },
-   "pauses": 1,
-   "pausedMs": 120000,
-   "skipped": 558,
-   "secondOk": 10,
-   "deferred": 1,
-   "seconds": 1354,
    "success": true
   }
  ]
