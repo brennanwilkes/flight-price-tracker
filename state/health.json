@@ -1,7 +1,41 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-13T02:06:02Z",
+ "lastSuccess": "2026-12-13T03:05:57Z",
  "runs": [
+  {
+   "at": "2026-12-13T03:05:57Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 219,
+   "failed": 1,
+   "cells": 12099,
+   "priced": 11796,
+   "changes": 6478,
+   "errors": [
+    "SYX-HAN-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Sanya SYX · Haikou HAK Hanoi HAN Filter"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1295
+   },
+   "due": 226,
+   "pages": 3,
+   "tries": 262,
+   "blocks": {
+    "graph": 42,
+    "page": 0,
+    "firstAfterS": 16,
+    "firstAfterTries": 6
+   },
+   "pauses": 1,
+   "pausedMs": 120000,
+   "secondOk": 29,
+   "deferred": 6,
+   "seconds": 1356,
+   "success": true
+  },
   {
    "at": "2026-12-13T02:06:02Z",
    "egress": "vpn",
@@ -775,38 +809,6 @@
    "secondOk": 10,
    "deferred": 1,
    "seconds": 1354,
-   "success": true
-  },
-  {
-   "at": "2026-12-12T03:06:33Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 294,
-   "failed": 0,
-   "cells": 16622,
-   "priced": 15095,
-   "changes": 3564,
-   "errors": [],
-   "network": {
-    "checked": 100,
-    "kept": 40,
-    "failed": 27,
-    "routes": 1297
-   },
-   "due": 885,
-   "pages": 6,
-   "tries": 327,
-   "blocks": {
-    "graph": 33,
-    "page": 0,
-    "firstAfterS": 315,
-    "firstAfterTries": 13
-   },
-   "pauses": 2,
-   "pausedMs": 240000,
-   "skipped": 591,
-   "secondOk": 33,
-   "seconds": 1297,
    "success": true
   }
  ]
