@@ -1,7 +1,37 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-13T09:06:25Z",
+ "lastSuccess": "2026-12-13T10:06:06Z",
  "runs": [
+  {
+   "at": "2026-12-13T10:06:06Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 363,
+   "failed": 0,
+   "cells": 20166,
+   "priced": 20109,
+   "changes": 6034,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1295
+   },
+   "due": 420,
+   "pages": 6,
+   "tries": 388,
+   "blocks": {
+    "graph": 24,
+    "page": 0,
+    "firstAfterS": 263,
+    "firstAfterTries": 78
+   },
+   "skipped": 57,
+   "secondOk": 25,
+   "seconds": 1405,
+   "success": true
+  },
   {
    "at": "2026-12-13T09:06:25Z",
    "egress": "vpn",
@@ -762,39 +792,6 @@
    "skipped": 419,
    "secondOk": 6,
    "seconds": 1359,
-   "success": true
-  },
-  {
-   "at": "2026-12-12T10:06:03Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 202,
-   "failed": 2,
-   "cells": 11592,
-   "priced": 11078,
-   "changes": 7354,
-   "errors": [
-    "DLI-LGK-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Lat DLI Langkawi LGK Filters All filter",
-    "DLI-MFM-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Lat DLI Macao MFM Filters All filters S"
-   ],
-   "network": {
-    "checked": 100,
-    "kept": 25,
-    "failed": 38,
-    "routes": 1297
-   },
-   "due": 698,
-   "pages": 6,
-   "tries": 222,
-   "blocks": {
-    "graph": 16,
-    "page": 0,
-    "firstAfterS": 431,
-    "firstAfterTries": 48
-   },
-   "skipped": 494,
-   "secondOk": 16,
-   "seconds": 1518,
    "success": true
   }
  ]
