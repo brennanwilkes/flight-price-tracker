@@ -1,7 +1,39 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-14T21:06:33Z",
+ "lastSuccess": "2026-12-14T22:06:58Z",
  "runs": [
+  {
+   "at": "2026-12-14T22:06:58Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 365,
+   "failed": 1,
+   "cells": 21583,
+   "priced": 19816,
+   "changes": 7716,
+   "errors": [
+    "CXR-KBV-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Nha Trang CXR Krabi KBV Filters All filter"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1295
+   },
+   "due": 909,
+   "pages": 6,
+   "tries": 375,
+   "blocks": {
+    "graph": 8,
+    "page": 0,
+    "firstAfterS": 27,
+    "firstAfterTries": 5
+   },
+   "skipped": 543,
+   "secondOk": 8,
+   "seconds": 1451,
+   "success": true
+  },
   {
    "at": "2026-12-14T21:06:33Z",
    "egress": "vpn",
@@ -757,39 +789,6 @@
    "secondOk": 7,
    "deferred": 15,
    "seconds": 1511,
-   "success": true
-  },
-  {
-   "at": "2026-12-13T22:06:21Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 210,
-   "failed": 0,
-   "cells": 12799,
-   "priced": 11740,
-   "changes": 6291,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1295
-   },
-   "due": 615,
-   "pages": 6,
-   "tries": 230,
-   "blocks": {
-    "graph": 20,
-    "page": 0,
-    "firstAfterS": 29,
-    "firstAfterTries": 10
-   },
-   "pauses": 2,
-   "pausedMs": 240000,
-   "skipped": 404,
-   "deferred": 1,
-   "secondOk": 18,
-   "seconds": 1353,
    "success": true
   }
  ]
