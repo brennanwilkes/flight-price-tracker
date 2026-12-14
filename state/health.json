@@ -1,7 +1,40 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-14T18:06:13Z",
+ "lastSuccess": "2026-12-14T19:06:05Z",
  "runs": [
+  {
+   "at": "2026-12-14T19:06:05Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 359,
+   "failed": 0,
+   "cells": 21622,
+   "priced": 17667,
+   "changes": 8909,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1295
+   },
+   "due": 718,
+   "pages": 6,
+   "tries": 375,
+   "blocks": {
+    "graph": 16,
+    "page": 0,
+    "firstAfterS": 23,
+    "firstAfterTries": 5
+   },
+   "pauses": 1,
+   "pausedMs": 120000,
+   "skipped": 358,
+   "secondOk": 14,
+   "deferred": 1,
+   "seconds": 1301,
+   "success": true
+  },
   {
    "at": "2026-12-14T18:06:13Z",
    "egress": "vpn",
@@ -760,41 +793,6 @@
    "secondOk": 33,
    "deferred": 1,
    "seconds": 1430,
-   "success": true
-  },
-  {
-   "at": "2026-12-13T19:06:03Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 165,
-   "failed": 1,
-   "cells": 9957,
-   "priced": 9253,
-   "changes": 630,
-   "errors": [
-    "GUM-YYJ-J-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Business Guam GUM Victoria YYJ Filters All filters"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1295
-   },
-   "due": 334,
-   "pages": 3,
-   "tries": 203,
-   "blocks": {
-    "graph": 37,
-    "page": 0,
-    "firstAfterS": 98,
-    "firstAfterTries": 30
-   },
-   "pauses": 4,
-   "pausedMs": 480000,
-   "skipped": 157,
-   "secondOk": 8,
-   "deferred": 11,
-   "seconds": 1551,
    "success": true
   }
  ]
