@@ -1,7 +1,40 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-14T01:06:35Z",
+ "lastSuccess": "2026-12-14T02:06:33Z",
  "runs": [
+  {
+   "at": "2026-12-14T02:06:33Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 189,
+   "failed": 0,
+   "cells": 10279,
+   "priced": 10275,
+   "changes": 1312,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1295
+   },
+   "due": 794,
+   "pages": 6,
+   "tries": 283,
+   "blocks": {
+    "graph": 94,
+    "page": 0,
+    "firstAfterS": 21,
+    "firstAfterTries": 6
+   },
+   "pauses": 10,
+   "pausedMs": 1200000,
+   "skipped": 594,
+   "secondOk": 72,
+   "deferred": 11,
+   "seconds": 1505,
+   "success": true
+  },
   {
    "at": "2026-12-14T01:06:35Z",
    "egress": "vpn",
@@ -737,44 +770,6 @@
    "secondOk": 29,
    "deferred": 6,
    "seconds": 1356,
-   "success": true
-  },
-  {
-   "at": "2026-12-13T02:06:02Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 233,
-   "failed": 4,
-   "cells": 12749,
-   "priced": 12664,
-   "changes": 940,
-   "errors": [
-    "CXR-DLI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Nha Trang CXR Da Lat DLI Filters All filte",
-    "CXR-JOG-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Nha Trang CXR Yogyakarta YIA Filters All f",
-    "CXR-PQC-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Nha Trang CXR Phú Quốc PQC Filters All fil",
-    "DLI-SYX-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Da Lat DLI Sanya SYX · Haikou HAK Filters "
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1295
-   },
-   "due": 391,
-   "pages": 3,
-   "tries": 282,
-   "blocks": {
-    "graph": 41,
-    "page": 0,
-    "firstAfterS": 13,
-    "firstAfterTries": 2
-   },
-   "pauses": 3,
-   "pausedMs": 360000,
-   "skipped": 149,
-   "secondOk": 31,
-   "deferred": 5,
-   "seconds": 1589,
    "success": true
   }
  ]
