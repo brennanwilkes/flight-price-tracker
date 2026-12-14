@@ -1,7 +1,39 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-14T19:06:05Z",
+ "lastSuccess": "2026-12-14T20:05:57Z",
  "runs": [
+  {
+   "at": "2026-12-14T20:05:57Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 265,
+   "failed": 0,
+   "cells": 17110,
+   "priced": 16319,
+   "changes": 8233,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1295
+   },
+   "due": 498,
+   "pages": 6,
+   "tries": 282,
+   "blocks": {
+    "graph": 17,
+    "page": 0,
+    "firstAfterS": 24,
+    "firstAfterTries": 10
+   },
+   "pauses": 2,
+   "pausedMs": 240000,
+   "skipped": 233,
+   "secondOk": 17,
+   "seconds": 1375,
+   "success": true
+  },
   {
    "at": "2026-12-14T19:06:05Z",
    "egress": "vpn",
@@ -758,41 +790,6 @@
    "secondOk": 43,
    "deferred": 1,
    "seconds": 1407,
-   "success": true
-  },
-  {
-   "at": "2026-12-13T20:06:13Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 307,
-   "failed": 1,
-   "cells": 17539,
-   "priced": 17442,
-   "changes": 1520,
-   "errors": [
-    "CXR-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Nha Trang CXR Hue HUI Filters All filters "
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1295
-   },
-   "due": 504,
-   "pages": 6,
-   "tries": 344,
-   "blocks": {
-    "graph": 35,
-    "page": 0,
-    "firstAfterS": 41,
-    "firstAfterTries": 15
-   },
-   "pauses": 2,
-   "pausedMs": 240000,
-   "skipped": 195,
-   "secondOk": 33,
-   "deferred": 1,
-   "seconds": 1430,
    "success": true
   }
  ]
