@@ -1,7 +1,44 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-15T17:06:39Z",
+ "lastSuccess": "2026-12-15T18:06:39Z",
  "runs": [
+  {
+   "at": "2026-12-15T18:06:39Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 237,
+   "failed": 3,
+   "cells": 13777,
+   "priced": 13235,
+   "changes": 4534,
+   "errors": [
+    "PQC-HUI-Y 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Phú Quốc PQC Hue HUI Filters All filter",
+    "HUI-CXR-Y 2d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Nha Trang CXR Filters All filte",
+    "HUI-DLI-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Da Lat DLI Filters All filters "
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1295
+   },
+   "due": 648,
+   "pages": 6,
+   "tries": 273,
+   "blocks": {
+    "graph": 30,
+    "page": 0,
+    "firstAfterS": 43,
+    "firstAfterTries": 18
+   },
+   "pauses": 4,
+   "pausedMs": 480000,
+   "skipped": 401,
+   "secondOk": 16,
+   "deferred": 7,
+   "seconds": 1603,
+   "success": true
+  },
   {
    "at": "2026-12-15T17:06:39Z",
    "egress": "vpn",
@@ -758,39 +795,6 @@
    "secondOk": 14,
    "deferred": 1,
    "seconds": 1301,
-   "success": true
-  },
-  {
-   "at": "2026-12-14T18:06:13Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 175,
-   "failed": 0,
-   "cells": 10059,
-   "priced": 9789,
-   "changes": 2259,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1295
-   },
-   "due": 422,
-   "pages": 6,
-   "tries": 228,
-   "blocks": {
-    "graph": 53,
-    "page": 0,
-    "firstAfterS": 31,
-    "firstAfterTries": 14
-   },
-   "pauses": 9,
-   "pausedMs": 1080000,
-   "skipped": 236,
-   "secondOk": 5,
-   "deferred": 11,
-   "seconds": 1540,
    "success": true
   }
  ]
