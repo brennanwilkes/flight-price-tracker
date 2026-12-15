@@ -1,7 +1,42 @@
 {
- "consecutiveFailures": 1,
- "lastSuccess": "2026-12-15T01:06:13Z",
+ "consecutiveFailures": 0,
+ "lastSuccess": "2026-12-15T03:06:39Z",
  "runs": [
+  {
+   "at": "2026-12-15T03:06:39Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 241,
+   "failed": 1,
+   "cells": 13544,
+   "priced": 13467,
+   "changes": 2243,
+   "errors": [
+    "SYX-BWN-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Sanya SYX · Haikou HAK Bandar Seri Begawan"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1295
+   },
+   "due": 1044,
+   "pages": 6,
+   "tries": 335,
+   "blocks": {
+    "graph": 91,
+    "page": 0,
+    "firstAfterS": 25,
+    "firstAfterTries": 11
+   },
+   "pauses": 7,
+   "pausedMs": 840000,
+   "skipped": 797,
+   "secondOk": 82,
+   "deferred": 5,
+   "seconds": 1478,
+   "success": true
+  },
   {
    "at": "2026-12-15T02:05:59Z",
    "egress": "vpn",
@@ -737,40 +772,6 @@
    "secondOk": 37,
    "deferred": 1,
    "seconds": 1503,
-   "success": true
-  },
-  {
-   "at": "2026-12-14T03:06:19Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 175,
-   "failed": 0,
-   "cells": 9366,
-   "priced": 9327,
-   "changes": 1251,
-   "errors": [],
-   "controlTries": 2,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1295
-   },
-   "due": 667,
-   "pages": 6,
-   "tries": 254,
-   "blocks": {
-    "graph": 79,
-    "page": 0,
-    "firstAfterS": 93,
-    "firstAfterTries": 6
-   },
-   "pauses": 7,
-   "pausedMs": 840000,
-   "skipped": 479,
-   "secondOk": 53,
-   "deferred": 13,
-   "seconds": 1545,
    "success": true
   }
  ]
