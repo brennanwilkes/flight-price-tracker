@@ -13,6 +13,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write  # delete this run's Pages artifact after the deploy
 
 concurrency:
   group: pages
@@ -51,7 +52,8 @@ jobs:
           fi
           test -s _site/data/derived/trips-YVR.json || { echo "derived/trips-YVR.json missing: not deploying"; exit 1; }
           du -sh _site/data
-      - uses: actions/upload-pages-artifact@v3
+      - id: upload
+        uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       # Twice on Nov 24 the deploy found no artifact a few seconds after its upload (GitHub's side;
@@ -66,3 +68,11 @@ jobs:
         uses: actions/deploy-pages@v4
       - id: deployment
         run: echo "page_url=${{ steps.first.outputs.page_url || steps.retry.outputs.page_url }}" >> "$GITHUB_OUTPUT"
+      # The artifact is spent once the deploy ends (a rerun uploads its own). Kept, at its 1-day
+      # retention, 24 hourly ~62 MB artifacts held ~1.5 GB of the account's shared artifact quota
+      # (500 MB) and blocked every other repo's uploads (Dec 14).
+      - name: Delete the Pages artifact
+        if: always() && steps.upload.outputs.artifact_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/${{ steps.upload.outputs.artifact_id }}"
