@@ -1,7 +1,42 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-16T08:06:15Z",
+ "lastSuccess": "2026-12-16T09:06:36Z",
  "runs": [
+  {
+   "at": "2026-12-16T09:06:36Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 300,
+   "failed": 1,
+   "cells": 18006,
+   "priced": 16492,
+   "changes": 7393,
+   "errors": [
+    "LOP-BKI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Praya LOP Kota Kinabalu BKI Filters All fi"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1295
+   },
+   "due": 1305,
+   "pages": 6,
+   "tries": 333,
+   "blocks": {
+    "graph": 29,
+    "page": 0,
+    "firstAfterS": 177,
+    "firstAfterTries": 122
+   },
+   "pauses": 2,
+   "pausedMs": 240000,
+   "skipped": 998,
+   "secondOk": 19,
+   "deferred": 6,
+   "seconds": 1417,
+   "success": true
+  },
   {
    "at": "2026-12-16T08:06:15Z",
    "egress": "vpn",
@@ -783,43 +818,6 @@
    "secondOk": 28,
    "deferred": 5,
    "seconds": 1303,
-   "success": true
-  },
-  {
-   "at": "2026-12-15T09:06:11Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 226,
-   "failed": 3,
-   "cells": 13330,
-   "priced": 12857,
-   "changes": 4973,
-   "errors": [
-    "HUI-PQC-Y 11d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Phú Quốc PQC Filters All filter",
-    "HUI-PQC-Y 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Hue HUI Phú Quốc PQC Filters All filter",
-    "PQC-HUI-Y 5d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search Round trip 1 Economy Phú Quốc PQC Hue HUI Filters All filter"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1295
-   },
-   "due": 594,
-   "pages": 6,
-   "tries": 278,
-   "blocks": {
-    "graph": 34,
-    "page": 0,
-    "firstAfterS": 83,
-    "firstAfterTries": 31
-   },
-   "pauses": 4,
-   "pausedMs": 600000,
-   "skipped": 360,
-   "secondOk": 25,
-   "deferred": 5,
-   "seconds": 1612,
    "success": true
   }
  ]
