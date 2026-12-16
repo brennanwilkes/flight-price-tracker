@@ -1,7 +1,40 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-16T21:06:07Z",
+ "lastSuccess": "2026-12-16T22:06:07Z",
  "runs": [
+  {
+   "at": "2026-12-16T22:06:07Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 10,
+   "failed": 0,
+   "cells": 583,
+   "priced": 583,
+   "changes": 108,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1295
+   },
+   "due": 2141,
+   "pages": 6,
+   "tries": 73,
+   "blocks": {
+    "graph": 63,
+    "page": 0,
+    "firstAfterS": 20,
+    "firstAfterTries": 5
+   },
+   "pauses": 9,
+   "pausedMs": 1680000,
+   "skipped": 2124,
+   "deferred": 7,
+   "secondOk": 1,
+   "seconds": 1771,
+   "success": true
+  },
   {
    "at": "2026-12-16T21:06:07Z",
    "egress": "vpn",
@@ -716,45 +749,6 @@
    "secondOk": 24,
    "deferred": 21,
    "seconds": 1615,
-   "success": true
-  },
-  {
-   "at": "2026-12-15T22:06:48Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 325,
-   "failed": 5,
-   "cells": 20254,
-   "priced": 19550,
-   "changes": 7268,
-   "errors": [
-    "HUI-CXR-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Nha Trang CXR Filters All filters ",
-    "HUI-DAD-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Da Nang DAD Filters All filters St",
-    "HUI-DLI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Da Lat DLI Filters All filters Sto",
-    "LOP-DAD-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Praya LOP Da Nang DAD Filters All filters ",
-    "PQC-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Phú Quốc PQC Hue HUI Filters All filters S"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1295
-   },
-   "due": 743,
-   "pages": 6,
-   "tries": 377,
-   "blocks": {
-    "graph": 42,
-    "page": 0,
-    "firstAfterS": 25,
-    "firstAfterTries": 10
-   },
-   "pauses": 2,
-   "pausedMs": 240000,
-   "skipped": 411,
-   "secondOk": 38,
-   "deferred": 2,
-   "seconds": 1448,
    "success": true
   }
  ]
