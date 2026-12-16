@@ -1,7 +1,23 @@
 {
- "consecutiveFailures": 0,
+ "consecutiveFailures": 1,
  "lastSuccess": "2026-12-16T19:06:14Z",
  "runs": [
+  {
+   "at": "2026-12-16T20:06:54Z",
+   "egress": "direct",
+   "control": 0,
+   "ok": 0,
+   "failed": 0,
+   "cells": 0,
+   "priced": 0,
+   "changes": 0,
+   "errors": [
+    "control: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Economy Search Flexible? Discover the best flight deals with AI Descr"
+   ],
+   "controlTries": 5,
+   "seconds": 1108,
+   "success": false
+  },
   {
    "at": "2026-12-16T19:06:14Z",
    "egress": "vpn",
@@ -738,39 +754,6 @@
    "secondOk": 2,
    "deferred": 14,
    "seconds": 1682,
-   "success": true
-  },
-  {
-   "at": "2026-12-15T20:06:10Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 131,
-   "failed": 0,
-   "cells": 8719,
-   "priced": 8051,
-   "changes": 4974,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1295
-   },
-   "due": 521,
-   "pages": 6,
-   "tries": 185,
-   "blocks": {
-    "graph": 54,
-    "page": 0,
-    "firstAfterS": 41,
-    "firstAfterTries": 15
-   },
-   "pauses": 6,
-   "pausedMs": 720000,
-   "skipped": 382,
-   "secondOk": 38,
-   "deferred": 8,
-   "seconds": 1365,
    "success": true
   }
  ]
