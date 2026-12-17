@@ -1,7 +1,39 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-17T04:06:06Z",
+ "lastSuccess": "2026-12-17T05:06:20Z",
  "runs": [
+  {
+   "at": "2026-12-17T05:06:20Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 4,
+   "failed": 0,
+   "cells": 233,
+   "priced": 233,
+   "changes": 24,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1295
+   },
+   "due": 2722,
+   "pages": 6,
+   "tries": 53,
+   "blocks": {
+    "graph": 49,
+    "page": 0,
+    "firstAfterS": 28,
+    "firstAfterTries": 6
+   },
+   "pauses": 7,
+   "pausedMs": 1440000,
+   "skipped": 2710,
+   "deferred": 8,
+   "seconds": 1516,
+   "success": true
+  },
   {
    "at": "2026-12-17T04:06:06Z",
    "egress": "vpn",
@@ -660,41 +692,6 @@
    "secondOk": 56,
    "deferred": 2,
    "seconds": 1319,
-   "success": true
-  },
-  {
-   "at": "2026-12-16T05:06:25Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 226,
-   "failed": 1,
-   "cells": 14648,
-   "priced": 10721,
-   "changes": 7626,
-   "errors": [
-    "HUI-SYX-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Loading results Flight search One way 1 Economy Hue HUI Sanya SYX · Haikou HAK Filters All"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1295
-   },
-   "due": 529,
-   "pages": 6,
-   "tries": 270,
-   "blocks": {
-    "graph": 42,
-    "page": 0,
-    "firstAfterS": 31,
-    "firstAfterTries": 12
-   },
-   "pauses": 2,
-   "pausedMs": 240000,
-   "skipped": 296,
-   "secondOk": 30,
-   "deferred": 6,
-   "seconds": 1461,
    "success": true
   }
  ]
