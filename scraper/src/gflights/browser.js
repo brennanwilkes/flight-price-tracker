@@ -338,4 +338,4 @@ async function shoppingResults(ctx, query, { timeout = 30_000 } = {}) {
   }
 }
 
-module.exports = { Blocked, Rejected, isBlock, bgrTally, moreTally, openBrowser, newContext, priceGraph, bookingOptions, shoppingResults, addDays };
+module.exports = { RECORDER, Blocked, Rejected, isBlock, bgrTally, moreTally, openBrowser, newContext, priceGraph, bookingOptions, shoppingResults, addDays };

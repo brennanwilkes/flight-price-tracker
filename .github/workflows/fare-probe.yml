@@ -9,7 +9,7 @@ on:
         description: from to out ret cabin (ret "-" for one-way)
         default: YVR HKG 2027-09-10 2027-09-25 J
       tests:
-        description: which tests (probe, triggers, booking)
+        description: which tests (probe, triggers, booking, graph)
         default: probe,triggers,booking
       headed:
         description: 1 = Chrome headed on a virtual display (Xvfb), not headless
@@ -90,3 +90,9 @@ jobs:
           node scraper/bin/booking-trigger-probe.js | tee booking.txt
           BROWSER_FLAGGED=1 node scraper/bin/booking-trigger-probe.js | sed 's/^##/## flagged:/' | tee -a booking.txt
           { echo '```'; cat booking.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Which browser setup gets the price graph refused
+        if: always() && contains(inputs.tests, 'graph')
+        run: |
+          node scraper/bin/graph-setup-probe.js 2 | tee graph.txt
+          { echo '```'; cat graph.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
