@@ -88,6 +88,8 @@ const PLAIN_MIN_SHARE = 0.5;
 // Pages a run may load. 2,816 in one run (Dec 18 20:05) left the IP throttled for over an hour, from its
 // first page, and the warm checks' own plain fetches with it (~93% empty against ~30% normally).
 const PLAIN_MAX_PAGES = Number(process.env.PLAIN_MAX_PAGES || 500);
+// Google throttles an IP that bursts plain pages (Dec 18 23:05: ~330 pages in 3 min, then ~30 min of empty pages).
+const PLAIN_PAGES_PER_MIN = Number(process.env.PLAIN_PAGES_PER_MIN || 0);
 // Throttled graphs in a row that end the run's plain sweep: more pages then only prolong the throttle.
 const PLAIN_STOP_AFTER = 2;
 const PLAIN_HELPERS = Number(process.env.PLAIN_HELPERS || 0); // slices after the sweep's own that helpers price
@@ -151,7 +153,8 @@ async function plainControl(c, start) {
 async function plainSweep({ work, run, state, fails, record, observedAt, t0, budget, window: w, handOff }) {
   const dates = plainDates(w.start, w.end, Date.now(), PLAIN_STRIDE);
   const p = (run.plain = { dates: dates.length, stride: PLAIN_STRIDE, pages: 0, empty: 0, errors: 0, refused: 0 });
-  console.log(`plain graphs: ${dates.length} departure dates each (${dates[0]} to ${dates.at(-1)}, every ${PLAIN_STRIDE} d), ${PLAIN_CONCURRENCY} pages at once, at most ${PLAIN_MAX_PAGES} pages`);
+  console.log(`plain graphs: ${dates.length} departure dates each (${dates[0]} to ${dates.at(-1)}, every ${PLAIN_STRIDE} d), ${PLAIN_CONCURRENCY} pages at once, at most ${PLAIN_MAX_PAGES} pages${PLAIN_PAGES_PER_MIN ? `, ${PLAIN_PAGES_PER_MIN} a minute` : ''}`);
+  const tp = Date.now();
   let pausesInARow = 0;
   let stopped = null;
   const left = [];
@@ -161,6 +164,10 @@ async function plainSweep({ work, run, state, fails, record, observedAt, t0, bud
     if (!stopped && pausesInARow >= PLAIN_STOP_AFTER) stopped = `${pausesInARow} throttled graphs in a row`;
     if (stopped && handOff) { left.push(q); continue; }
     if (stopped || over()) { run.skipped = (run.skipped ?? 0) + 1; continue; }
+    if (PLAIN_PAGES_PER_MIN) {
+      await sleep(Math.max(0, Math.min(tp + (p.pages / PLAIN_PAGES_PER_MIN) * 60000 - Date.now(), budget - (Date.now() - t0))));
+      if (over()) { if (handOff) left.push(q); else run.skipped = (run.skipped ?? 0) + 1; continue; }
+    }
     const label = q.tripLen == null ? q.routeId : `${q.routeId} ${q.tripLen}d`;
     run.tries = (run.tries ?? 0) + 1;
     const r = await plainGraph({ ...q, from: airportsOf(q.from), to: airportsOf(q.to) }, dates, { concurrency: PLAIN_CONCURRENCY, stop: over });

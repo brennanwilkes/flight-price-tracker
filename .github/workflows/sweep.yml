@@ -63,6 +63,7 @@ jobs:
       PLAIN_CONCURRENCY: ${{ vars.PLAIN_CONCURRENCY }}
       PLAIN_STRIDE: ${{ vars.PLAIN_STRIDE }}
       PLAIN_MAX_PAGES: ${{ vars.PLAIN_MAX_PAGES }}
+      PLAIN_PAGES_PER_MIN: ${{ vars.PLAIN_PAGES_PER_MIN }}
       PLAIN_HELPERS: ${{ vars.PLAIN_HELPERS }}
       CLICK_PREP: ${{ vars.CLICK_PREP }}
       # The booking runner (job `booking`) takes the queue from the front; this job's pass beside the scrape from the back.
@@ -508,6 +509,7 @@ jobs:
       PLAIN_CONCURRENCY: ${{ vars.PLAIN_CONCURRENCY }}
       PLAIN_STRIDE: ${{ vars.PLAIN_STRIDE }}
       PLAIN_MAX_PAGES: ${{ vars.PLAIN_MAX_PAGES }}
+      PLAIN_PAGES_PER_MIN: ${{ vars.PLAIN_PAGES_PER_MIN }}
     steps:
       - uses: actions/checkout@v4
 

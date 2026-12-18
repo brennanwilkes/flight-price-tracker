@@ -62,6 +62,8 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   at 2 at once (netprobe searches 105 "without results" a run, normally 0-5; the warm checks' plain
   fetches 93% empty, normally ~30%). After an hour on graph mode (22:05) it had recovered
   (netprobe 7 without results, warm fetches 35% empty); watch those two before raising the cap.
+  Bursts throttle too: Dec 18 23:05 (2 at once) priced 22 graphs, then throttled at ~330 pages in 3 min, and
+  netprobe / warm fetches stayed bad ~30 min. `PLAIN_PAGES_PER_MIN` (variable) paces plain graphs over the run.
 - Each IP has its own plain budget. `PLAIN_HELPERS=1` (repo variable): the `search` job also runs
   `sweep.js --plain-slice 1` on its IP, pricing the due graphs right after the sweep's own plain slice
   (PLAIN_MAX_PAGES' worth each), into `.plain-extra.json.gz` (actions/cache); the next sweep applies it
