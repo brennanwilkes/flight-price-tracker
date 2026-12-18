@@ -59,6 +59,7 @@ jobs:
       # vs $4,612 on the same booking page; browser.js openBrowser, gflights/booking.js).
       PW_CHANNEL: chrome
       HEADED: ${{ vars.HEADED }}
+      CLICK_PREP: ${{ vars.CLICK_PREP }}
       # The booking runner (job `booking`) takes the queue from the front; this job's pass beside the scrape from the back.
       BOOKING_RUNNER: '1'
     steps:
@@ -276,6 +277,7 @@ jobs:
     env:
       PW_CHANNEL: chrome
       HEADED: ${{ vars.HEADED }}
+      CLICK_PREP: ${{ vars.CLICK_PREP }}
     steps:
       - uses: actions/checkout@v4
 
@@ -408,6 +410,7 @@ jobs:
     env:
       PW_CHANNEL: chrome
       HEADED: ${{ vars.HEADED }}
+      CLICK_PREP: ${{ vars.CLICK_PREP }}
     steps:
       - uses: actions/checkout@v4
 
@@ -487,6 +490,7 @@ jobs:
     env:
       PW_CHANNEL: chrome
       HEADED: ${{ vars.HEADED }}
+      CLICK_PREP: ${{ vars.CLICK_PREP }}
     steps:
       - uses: actions/checkout@v4
 

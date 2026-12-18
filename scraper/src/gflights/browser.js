@@ -167,9 +167,36 @@ async function capture(page, rpc, decode, action, step, timeout = RPC_TIMEOUT_MS
   }
 }
 
+// CLICK_PREP (repo variable): what a page sees before each click. From Dec 16 2026 Google refuses
+// most RPCs a page sends on a click that comes 1.5 s after load with no mouse movement (the first
+// GetCalendarGraph of 29 of 31 pages, headed, graph-setup-probe Dec 18). 'wait': 12 s idle before a
+// page's first click; 'mouse': 12 s of mouse moves and wheel scrolls before the first click, 2 s before
+// later ones, then the pointer travels to the button.
+const CLICK_PREP = process.env.CLICK_PREP || 'none';
+if (!['none', 'wait', 'mouse'].includes(CLICK_PREP)) throw new Error(`CLICK_PREP must be none, wait or mouse, not ${CLICK_PREP}`);
+
+async function wander(page, ms) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    await page.mouse.move(100 + Math.random() * 1000, 100 + Math.random() * 700, { steps: 8 + Math.floor(Math.random() * 12) });
+    if (Math.random() < 0.3) await page.mouse.wheel(0, (Math.random() - 0.5) * 400);
+    await page.waitForTimeout(300 + Math.random() * 700);
+  }
+}
+
+/** Ready a click on `button` per CLICK_PREP; `first`: the page's first click since it loaded. */
+async function prepClick(page, button, first) {
+  if (CLICK_PREP === 'wait' && first) await page.waitForTimeout(12_000);
+  if (CLICK_PREP !== 'mouse') return;
+  await wander(page, first ? 12_000 : 2_000);
+  const box = await button.boundingBox();
+  if (box) await page.mouse.move(box.x + box.width * (0.3 + Math.random() * 0.4), box.y + box.height * (0.3 + Math.random() * 0.4), { steps: 15 });
+}
+
 /** Click `button`; true once a `rpc` request has gone out, false if none within SENT_TIMEOUT_MS. */
-async function clickAndSend(page, button, rpc) {
+async function clickAndSend(page, button, rpc, first = false) {
   const before = await page.evaluate(() => window.__sent.length);
+  await prepClick(page, button, first);
   await button.click();
   const deadline = Date.now() + SENT_TIMEOUT_MS;
   while (Date.now() < deadline) {
@@ -213,7 +240,7 @@ async function priceGraph(ctx, { from, to, cabin, tripLen = null, start, end }) 
     const add = (list) => { for (const c of list) if (c.out >= start && c.out <= end) cells.set(c.out, c); };
     // A click that lands before the page has hydrated does nothing; click again rather than wait.
     add(await capture(page, 'GetCalendarGraph', parseCalendar, async () => {
-      if (await clickAndSend(page, graphBtn, 'GetCalendarGraph')) return;
+      if (await clickAndSend(page, graphBtn, 'GetCalendarGraph', true)) return;
       await page.keyboard.press('Escape').catch(() => {});
       if (!(await clickAndSend(page, graphBtn, 'GetCalendarGraph'))) throw new Error('open graph: two clicks sent no request');
     }, 'open graph', GRAPH_TIMEOUT_MS, GRAPH_REJECT_GRACE_MS));
@@ -319,7 +346,7 @@ async function shoppingResults(ctx, query, { timeout = 30_000 } = {}) {
       if (!await more.isVisible().catch(() => false)) { if (n) moreTally.lost++; break; }
       const c0 = Date.now();
       try {
-        payloads.push(...await capture(page, 'GetShoppingResults', (p) => [p], () => more.click(), `${label} more`, 15_000, MORE_REJECT_MS));
+        payloads.push(...await capture(page, 'GetShoppingResults', (p) => [p], async () => { await prepClick(page, more, true); await more.click(); }, `${label} more`, 15_000, MORE_REJECT_MS));
         moreTally[n ? 'okReload' : 'ok']++;
         moreTally.okByTry[n]++; moreTally.msOk += Date.now() - c0;
         break;
