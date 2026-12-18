@@ -14,6 +14,9 @@ on:
       headed:
         description: 1 = Chrome headed on a virtual display (Xvfb), not headless
         default: ''
+      egress:
+        description: vpn = the VPN leg only (Google refuses the runner's own IP outright)
+        default: both
 
 permissions:
   contents: read
@@ -32,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        egress: [direct, vpn]
+        egress: ${{ inputs.egress == 'vpn' && fromJSON('["vpn"]') || fromJSON('["direct","vpn"]') }}
     # The VPN leg shares the sweep's WireGuard key: queued behind a running sweep, not beside it.
     concurrency:
       group: ${{ matrix.egress == 'vpn' && 'sweep' || 'fare-probe-direct' }}
