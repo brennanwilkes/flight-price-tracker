@@ -10,7 +10,7 @@
  * option: { price, min, airlines, legs: [{ code, airline, from, to, dep, arr, depDate, arrDate,
  * min, plane }], stops: [{ at, min }], likely? }.
  */
-const { parseResults, dedupe } = require('../gflights/flights');
+const { parseResults, dedupe, INLINE_DAYS } = require('../gflights/flights');
 // In a thread of its own, off the checks' event loop (gflights/plain-thread.js).
 const { searchPlain } = require('../gflights/plain-thread');
 const { airportsOf, isLong } = require('../../../frontend/app/cities.js');
@@ -78,9 +78,6 @@ const connPen = (f, o) => {
   const over = (o.stops ?? []).reduce((sum, s) => sum + Math.max(0, s.min - SHORT_CONNECT), 0);
   return over && samePrice(f.ticket.cabin) * (f.dir === 'out' ? o.price : f.ticket.price) * Math.min(1, over / LONG_CONNECT);
 };
-// Search pages inline their results only this many days out; past it the page loads them in the
-// browser (probed 2026-11-02: HAN-DAD rows to 300 days out, none at 302).
-const INLINE_DAYS = 300;
 const far = (q) => (Date.parse(q.out) - Date.now()) / 864e5 > INLINE_DAYS;
 /**
  * The hour on `date` from which a flight can follow the earliest of `before` (the previous

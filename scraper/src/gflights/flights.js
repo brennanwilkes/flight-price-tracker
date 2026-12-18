@@ -39,6 +39,10 @@ function parseResults(ds1) {
   }).filter((o) => o.price != null && o.legs.length);
 }
 
+// Search pages inline their results only this many days out; past it the page loads them in the
+// browser (probed 2026-11-02: HAN-DAD rows to 300 days out, none at 302).
+const INLINE_DAYS = 300;
+
 const dedupe = (opts) => [...new Map(opts.map((o) => [`${o.price} ${o.legs.map((l) => `${l.code} ${l.depDate}`)}`, o])).values()];
 
 /**
@@ -65,4 +69,4 @@ async function search(query, { browser = null, tries = 2 } = {}) {
   return dedupe((await browser(query)).flatMap(parseResults));
 }
 
-module.exports = { parseOptions, parseResults, search, searchPlain, dedupe };
+module.exports = { parseOptions, parseResults, search, searchPlain, dedupe, INLINE_DAYS };
