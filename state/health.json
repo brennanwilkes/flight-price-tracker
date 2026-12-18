@@ -1,7 +1,46 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-18T19:06:10Z",
+ "lastSuccess": "2026-12-18T21:05:54Z",
  "runs": [
+  {
+   "at": "2026-12-18T21:05:54Z",
+   "egress": "vpn",
+   "control": 2,
+   "ok": 21,
+   "failed": 4,
+   "cells": 1276,
+   "priced": 188,
+   "changes": 162,
+   "errors": [
+    "BJS-YVR-J-OW: plain 0/44 priced, min -, 0 changed, 41 empty, 3 errors (0 refused; last no results blob)",
+    "YVR-ICN-J 17d: plain 0/44 priced, min -, 0 changed, 39 empty, 5 errors (0 refused; last no results blob)",
+    "TPE-YVR-J-OW: plain 0/44 priced, min -, 0 changed, 38 empty, 6 errors (0 refused; last no results blob)",
+    "YVR-SIN-J 21d: plain 0/44 priced, min -, 0 changed, 40 empty, 4 errors (0 refused; last no results blob)"
+   ],
+   "network": {
+    "checked": 100,
+    "kept": 20,
+    "failed": 76,
+    "routes": 1297
+   },
+   "due": 4362,
+   "pages": 6,
+   "plain": {
+    "dates": 44,
+    "stride": 1,
+    "pages": 1276,
+    "empty": 971,
+    "errors": 117,
+    "refused": 51
+   },
+   "tries": 29,
+   "deferred": 4,
+   "pauses": 4,
+   "pausedMs": 480000,
+   "skipped": 4333,
+   "seconds": 1501,
+   "success": true
+  },
   {
    "at": "2026-12-18T19:06:10Z",
    "egress": "vpn",
@@ -674,73 +713,6 @@
    "skipped": 3398,
    "deferred": 8,
    "seconds": 1544,
-   "success": true
-  },
-  {
-   "at": "2026-12-17T21:06:02Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 1,
-   "failed": 0,
-   "cells": 57,
-   "priced": 57,
-   "changes": 17,
-   "errors": [],
-   "controlTries": 5,
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1295
-   },
-   "due": 3300,
-   "pages": 6,
-   "tries": 26,
-   "blocks": {
-    "graph": 25,
-    "page": 0,
-    "firstAfterS": 641,
-    "firstAfterTries": 5
-   },
-   "pauses": 4,
-   "pausedMs": 960000,
-   "skipped": 3294,
-   "secondOk": 1,
-   "deferred": 5,
-   "seconds": 1508,
-   "success": true
-  },
-  {
-   "at": "2026-12-17T20:06:50Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 11,
-   "failed": 0,
-   "cells": 672,
-   "priced": 672,
-   "changes": 226,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1295
-   },
-   "due": 3174,
-   "pages": 6,
-   "tries": 66,
-   "blocks": {
-    "graph": 55,
-    "page": 0,
-    "firstAfterS": 24,
-    "firstAfterTries": 6
-   },
-   "pauses": 8,
-   "pausedMs": 1440000,
-   "skipped": 3150,
-   "secondOk": 3,
-   "deferred": 13,
-   "seconds": 1521,
    "success": true
   }
  ]
