@@ -58,6 +58,7 @@ jobs:
       # that doesn't say it's automated is shown every seller's price (2026-11-11: Trip.com $2,785
       # vs $4,612 on the same booking page; browser.js openBrowser, gflights/booking.js).
       PW_CHANNEL: chrome
+      HEADED: ${{ vars.HEADED }}
       # The booking runner (job `booking`) takes the queue from the front; this job's pass beside the scrape from the back.
       BOOKING_RUNNER: '1'
     steps:
@@ -76,6 +77,12 @@ jobs:
           # The image's Chrome is what runs; the package servers being down (2026-11-11, 14-16 UTC:
           # three sweeps lost at this step) needn't stop the sweep while it's there.
           google-chrome --version || npx playwright install --with-deps chrome
+          # HEADED=1 (repo variable, or fare-probe's input): Chrome runs headed on this virtual display (browser.js openBrowser).
+          if [ "$HEADED" = 1 ]; then
+            command -v Xvfb || sudo apt-get install -y xvfb
+            Xvfb :99 -screen 0 1920x1080x24 -nolisten tcp > /dev/null 2>&1 &
+            echo DISPLAY=:99 >> "$GITHUB_ENV"
+          fi
 
       - name: Tests
         run: npm --prefix scraper test
@@ -268,6 +275,7 @@ jobs:
     timeout-minutes: 55
     env:
       PW_CHANNEL: chrome
+      HEADED: ${{ vars.HEADED }}
     steps:
       - uses: actions/checkout@v4
 
@@ -282,6 +290,12 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           google-chrome --version || npx playwright install --with-deps chrome
+          # HEADED=1 (repo variable, or fare-probe's input): Chrome runs headed on this virtual display (browser.js openBrowser).
+          if [ "$HEADED" = 1 ]; then
+            command -v Xvfb || sudo apt-get install -y xvfb
+            Xvfb :99 -screen 0 1920x1080x24 -nolisten tcp > /dev/null 2>&1 &
+            echo DISPLAY=:99 >> "$GITHUB_ENV"
+          fi
 
       - name: Restore booking queue
         uses: actions/cache/restore@v4
@@ -393,6 +407,7 @@ jobs:
     timeout-minutes: 55
     env:
       PW_CHANNEL: chrome
+      HEADED: ${{ vars.HEADED }}
     steps:
       - uses: actions/checkout@v4
 
@@ -407,6 +422,12 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           google-chrome --version || npx playwright install --with-deps chrome
+          # HEADED=1 (repo variable, or fare-probe's input): Chrome runs headed on this virtual display (browser.js openBrowser).
+          if [ "$HEADED" = 1 ]; then
+            command -v Xvfb || sudo apt-get install -y xvfb
+            Xvfb :99 -screen 0 1920x1080x24 -nolisten tcp > /dev/null 2>&1 &
+            echo DISPLAY=:99 >> "$GITHUB_ENV"
+          fi
 
       - name: Restore booking queue
         uses: actions/cache/restore@v4
@@ -465,6 +486,7 @@ jobs:
     timeout-minutes: 55
     env:
       PW_CHANNEL: chrome
+      HEADED: ${{ vars.HEADED }}
     steps:
       - uses: actions/checkout@v4
 
@@ -479,6 +501,12 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           google-chrome --version || npx playwright install --with-deps chrome
+          # HEADED=1 (repo variable, or fare-probe's input): Chrome runs headed on this virtual display (browser.js openBrowser).
+          if [ "$HEADED" = 1 ]; then
+            command -v Xvfb || sudo apt-get install -y xvfb
+            Xvfb :99 -screen 0 1920x1080x24 -nolisten tcp > /dev/null 2>&1 &
+            echo DISPLAY=:99 >> "$GITHUB_ENV"
+          fi
 
       - name: Restore search queue
         uses: actions/cache/restore@v4

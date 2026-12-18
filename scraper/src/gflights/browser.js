@@ -102,8 +102,12 @@ async function newPage(ctx, ms = PAGE_DEADLINE_MS) {
 // flagged: the browser says it's automated (navigator.webdriver, "HeadlessChrome"). Google then
 // lists fewer sellers and drops the cheapest agency fares: same IP and booking page 2026-11-11,
 // flagged $4,612 (5 sellers), unflagged Trip.com $2,785 (11 sellers), as a person's Chrome sees it.
+// HEADED=1: a headed Chrome on the job's virtual display (Xvfb, DISPLAY set by the workflow). From
+// ~10:00 UTC Dec 16 2026 Google refuses headless browsers' RPCs (GetShoppingResults/GetCalendarGraph:
+// HTTP 200, ErrorResponse code 13) on every IP, home included, Playwright or raw CDP alike, while a
+// person's Brave on the same IP loads the same search.
 async function openBrowser({ channel = process.env.PW_CHANNEL || undefined, lean = false, flagged = process.env.BROWSER_FLAGGED === '1' } = {}) {
-  const browser = await chromium.launch({ channel, headless: true, args: flagged ? [] : ['--disable-blink-features=AutomationControlled'] });
+  const browser = await chromium.launch({ channel, headless: process.env.HEADED !== '1', args: flagged ? [] : ['--disable-blink-features=AutomationControlled'] });
   return { browser, ctx: await newContext(browser, { lean, flagged }) };
 }
 

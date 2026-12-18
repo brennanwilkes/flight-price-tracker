@@ -11,6 +11,9 @@ on:
       tests:
         description: which tests (probe, triggers, booking)
         default: probe,triggers,booking
+      headed:
+        description: 1 = Chrome headed on a virtual display (Xvfb), not headless
+        default: ''
 
 permissions:
   contents: read
@@ -25,6 +28,7 @@ jobs:
     timeout-minutes: 30
     env:
       PW_CHANNEL: chrome
+      HEADED: ${{ inputs.headed }}
     strategy:
       fail-fast: false
       matrix:
@@ -47,6 +51,12 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
+          # HEADED=1 (repo variable, or fare-probe's input): Chrome runs headed on this virtual display (browser.js openBrowser).
+          if [ "$HEADED" = 1 ]; then
+            command -v Xvfb || sudo apt-get install -y xvfb
+            Xvfb :99 -screen 0 1920x1080x24 -nolisten tcp > /dev/null 2>&1 &
+            echo DISPLAY=:99 >> "$GITHUB_ENV"
+          fi
 
       - name: VPN up
         if: matrix.egress == 'vpn'
@@ -61,6 +71,7 @@ jobs:
         env:
           SEARCH: ${{ inputs.search }}
         run: |
+          echo "headed=${HEADED:-0} display=${DISPLAY:-none}"
           echo "egress ${{ matrix.egress }}: $(curl -fsS --max-time 8 https://ipinfo.io/json | tr -d '\n ')"
           node scraper/bin/fare-probe.js $SEARCH | tee probe.txt
           { echo '```'; cat probe.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
