@@ -1,7 +1,23 @@
 {
- "consecutiveFailures": 0,
+ "consecutiveFailures": 1,
  "lastSuccess": "2026-12-18T07:51:13Z",
  "runs": [
+  {
+   "at": "2026-12-18T08:38:22Z",
+   "egress": "vpn",
+   "control": 0,
+   "ok": 0,
+   "failed": 0,
+   "cells": 0,
+   "priced": 0,
+   "changes": 0,
+   "errors": [
+    "control: open graph: GetCalendarGraph rejected (1 with bgr header), not asked again within 4000ms"
+   ],
+   "controlTries": 6,
+   "seconds": 947,
+   "success": false
+  },
   {
    "at": "2026-12-18T07:51:13Z",
    "egress": "vpn",
