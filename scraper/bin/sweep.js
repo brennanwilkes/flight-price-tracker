@@ -75,6 +75,11 @@ const PLAIN_STRIDE = Number(process.env.PLAIN_STRIDE || 1); // days between a pl
 // plain pages by answering with no rows inlined (first sweep, Dec 18: ~90% priced for the first ~700
 // pages, then ~5%), so mostly-empty graphs are throttled, not unpriced.
 const PLAIN_MIN_SHARE = 0.5;
+// Pages a run may load. 2,816 in one run (Dec 18 20:05) left the IP throttled for over an hour, from its
+// first page, and the warm checks' own plain fetches with it (~93% empty against ~30% normally).
+const PLAIN_MAX_PAGES = Number(process.env.PLAIN_MAX_PAGES || 500);
+// Throttled graphs in a row that end the run's plain sweep: more pages then only prolong the throttle.
+const PLAIN_STOP_AFTER = 2;
 
 async function withRetry(fn, label) {
   try {
@@ -109,11 +114,14 @@ async function plainControl(c, start) {
 async function plainSweep({ work, run, state, fails, dataDir, observedAt, egress, t0, budget, window: w }) {
   const dates = plainDates(w.start, w.end, Date.now(), PLAIN_STRIDE);
   const p = (run.plain = { dates: dates.length, stride: PLAIN_STRIDE, pages: 0, empty: 0, errors: 0, refused: 0 });
-  console.log(`plain graphs: ${dates.length} departure dates each (${dates[0]} to ${dates.at(-1)}, every ${PLAIN_STRIDE} d), ${PLAIN_CONCURRENCY} pages at once`);
+  console.log(`plain graphs: ${dates.length} departure dates each (${dates[0]} to ${dates.at(-1)}, every ${PLAIN_STRIDE} d), ${PLAIN_CONCURRENCY} pages at once, at most ${PLAIN_MAX_PAGES} pages`);
   let pausesInARow = 0;
+  let stopped = null;
   const over = () => Date.now() - t0 > budget;
   for (const q of work) {
-    if (over()) { run.skipped = (run.skipped ?? 0) + 1; continue; }
+    if (!stopped && p.pages + dates.length > PLAIN_MAX_PAGES) stopped = `page cap ${PLAIN_MAX_PAGES}`;
+    if (!stopped && pausesInARow >= PLAIN_STOP_AFTER) stopped = `${pausesInARow} throttled graphs in a row`;
+    if (stopped || over()) { run.skipped = (run.skipped ?? 0) + 1; continue; }
     const label = q.tripLen == null ? q.routeId : `${q.routeId} ${q.tripLen}d`;
     run.tries = (run.tries ?? 0) + 1;
     const r = await plainGraph({ ...q, from: airportsOf(q.from), to: airportsOf(q.to) }, dates, { concurrency: PLAIN_CONCURRENCY, stop: over });
@@ -141,7 +149,7 @@ async function plainSweep({ work, run, state, fails, dataDir, observedAt, egress
       run.pauses = (run.pauses ?? 0) + 1;
       run.pausedMs = (run.pausedMs ?? 0) + ms;
       console.log(`${label}: ${r.refused ? 'refused' : 'throttled (rows not inlined)'}, due again next sweep; new graphs paused ${ms / 1000} s: ${note}`);
-      await sleep(Math.min(ms, Math.max(0, budget - (Date.now() - t0))));
+      if (pausesInARow < PLAIN_STOP_AFTER) await sleep(Math.min(ms, Math.max(0, budget - (Date.now() - t0))));
     } else {
       run.failed++;
       fails[graphKey(q)] = { n: (fails[graphKey(q)]?.n ?? 0) + 1, at: observedAt };
@@ -149,7 +157,8 @@ async function plainSweep({ work, run, state, fails, dataDir, observedAt, egress
       console.log(`${label}: FAILED ${note}`);
     }
   }
-  console.log(`plain pages: ${p.pages} (${p.empty} empty, ${p.errors} errors, ${p.refused} refused)`);
+  p.stopped = stopped;
+  console.log(`plain pages: ${p.pages} (${p.empty} empty, ${p.errors} errors, ${p.refused} refused)${stopped ? `; stopped: ${stopped}` : ''}`);
 }
 
 async function main() {

@@ -52,8 +52,14 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   SWEEP_SOURCE`): graphs rebuilt from plain search pages (`src/sweep/plain.js`), one page per
   departure date, cheapest row = the graph's price (matched exactly, YVR-ICN Y). Plain pages still
   load. Pages inline results only `INLINE_DAYS` (300, `gflights/flights.js`) out; Google sells to
-  ~330 days, so graphs past ~300 days aren't refreshed. `PLAIN_CONCURRENCY` / `PLAIN_STRIDE`
-  (variables) tune pages at once and days between dates.
+  ~330 days, so graphs past ~300 days aren't refreshed. `PLAIN_CONCURRENCY` / `PLAIN_STRIDE` /
+  `PLAIN_MAX_PAGES` (variables; default 500 pages a run) tune pages at once, days between dates and
+  the run's page budget; 2 throttled graphs in a row end the run's plain sweep.
+- Plain pages are throttled per IP: Google answers with no rows inlined. Dec 18 20:05, 2,816 pages
+  (4 at once): ~90% priced for ~700 pages, then ~5%. At 21:05, still throttled from the first page
+  at 2 at once (netprobe searches 105 "without results" a run, normally 0-5; the warm checks' plain
+  fetches 93% empty, normally ~30%). Plain mode was turned off at 21:55 to let 212.104.215.135
+  recover; watch netprobe "without results" in the sweep log for recovery before turning it back on.
 - `gh run view --log` returns empty for sweep runs; fetch per-job logs with
   `gh api repos/brennanwilkes/flight-price-tracker/actions/jobs/<job id>/logs`.
 - The repo is ~7.6 GB of history (hourly data commits); clone with `--depth 1`.

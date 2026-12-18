@@ -62,6 +62,7 @@ jobs:
       SWEEP_SOURCE: ${{ vars.SWEEP_SOURCE }}
       PLAIN_CONCURRENCY: ${{ vars.PLAIN_CONCURRENCY }}
       PLAIN_STRIDE: ${{ vars.PLAIN_STRIDE }}
+      PLAIN_MAX_PAGES: ${{ vars.PLAIN_MAX_PAGES }}
       CLICK_PREP: ${{ vars.CLICK_PREP }}
       # The booking runner (job `booking`) takes the queue from the front; this job's pass beside the scrape from the back.
       BOOKING_RUNNER: '1'
