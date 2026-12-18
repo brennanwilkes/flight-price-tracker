@@ -68,7 +68,9 @@ const SECOND_TRY_MS = 5 * 60_000; // budget kept for the failed graphs' second t
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const SOURCE = process.env.SWEEP_SOURCE || 'graph';
-if (!['graph', 'plain'].includes(SOURCE)) throw new Error(`SWEEP_SOURCE must be graph or plain, not ${SOURCE}`);
+// both: plain pages first (to the page cap), then the browser's graphs for the rest; the two draw on
+// separate Google limits (the IP's plain budget recovered within an hour while graph mode ran, Dec 18 22:05).
+if (!['graph', 'plain', 'both'].includes(SOURCE)) throw new Error(`SWEEP_SOURCE must be graph, plain or both, not ${SOURCE}`);
 const PLAIN_CONCURRENCY = Number(process.env.PLAIN_CONCURRENCY || 4); // plain pages at once
 const PLAIN_STRIDE = Number(process.env.PLAIN_STRIDE || 1); // days between a plain graph's dates
 // Share of a plain graph's pages that must come back priced for it to count as done. Google throttles
@@ -110,17 +112,20 @@ async function plainControl(c, start) {
  * The due graphs from plain pages, one graph at a time, PLAIN_CONCURRENCY pages at once. A graph
  * with fewer than PLAIN_MIN_SHARE of its pages priced isn't done: refused or throttled by Google, due again
  * next sweep (and new graphs paused, as the browser path does); otherwise a failure (graph-fails).
+ * With `handOff`, graphs left unpriced past the cap or throttled are returned for the browser instead.
  */
-async function plainSweep({ work, run, state, fails, dataDir, observedAt, egress, t0, budget, window: w }) {
+async function plainSweep({ work, run, state, fails, dataDir, observedAt, egress, t0, budget, window: w, handOff }) {
   const dates = plainDates(w.start, w.end, Date.now(), PLAIN_STRIDE);
   const p = (run.plain = { dates: dates.length, stride: PLAIN_STRIDE, pages: 0, empty: 0, errors: 0, refused: 0 });
   console.log(`plain graphs: ${dates.length} departure dates each (${dates[0]} to ${dates.at(-1)}, every ${PLAIN_STRIDE} d), ${PLAIN_CONCURRENCY} pages at once, at most ${PLAIN_MAX_PAGES} pages`);
   let pausesInARow = 0;
   let stopped = null;
+  const left = [];
   const over = () => Date.now() - t0 > budget;
   for (const q of work) {
     if (!stopped && p.pages + dates.length > PLAIN_MAX_PAGES) stopped = `page cap ${PLAIN_MAX_PAGES}`;
     if (!stopped && pausesInARow >= PLAIN_STOP_AFTER) stopped = `${pausesInARow} throttled graphs in a row`;
+    if (stopped && handOff) { left.push(q); continue; }
     if (stopped || over()) { run.skipped = (run.skipped ?? 0) + 1; continue; }
     const label = q.tripLen == null ? q.routeId : `${q.routeId} ${q.tripLen}d`;
     run.tries = (run.tries ?? 0) + 1;
@@ -143,6 +148,10 @@ async function plainSweep({ work, run, state, fails, dataDir, observedAt, egress
       run.ok++;
       pausesInARow = 0;
       console.log(`${label}: ${note}`);
+    } else if ((r.refused || r.empty >= r.errors) && handOff) {
+      left.push(q);
+      pausesInARow++;
+      console.log(`${label}: ${r.refused ? 'refused' : 'throttled (rows not inlined)'}, left for the browser: ${note}`);
     } else if (r.refused || r.empty >= r.errors) {
       run.deferred = (run.deferred ?? 0) + 1;
       const ms = BURST_PAUSES_MS[Math.min(pausesInARow++, BURST_PAUSES_MS.length - 1)];
@@ -158,7 +167,8 @@ async function plainSweep({ work, run, state, fails, dataDir, observedAt, egress
     }
   }
   p.stopped = stopped;
-  console.log(`plain pages: ${p.pages} (${p.empty} empty, ${p.errors} errors, ${p.refused} refused)${stopped ? `; stopped: ${stopped}` : ''}`);
+  console.log(`plain pages: ${p.pages} (${p.empty} empty, ${p.errors} errors, ${p.refused} refused)${stopped ? `; stopped: ${stopped}` : ''}${handOff ? `; ${left.length} graphs left for the browser` : ''}`);
+  return left;
 }
 
 async function main() {
@@ -184,7 +194,7 @@ async function main() {
     const start = addDays(observedAt.slice(0, 10), c.daysOut);
     for (let i = 0; ; i++) {
       try {
-        const cells = SOURCE === 'plain'
+        const cells = SOURCE !== 'graph'
           ? await plainControl(c, start)
           : await withRetry(() => priceGraph(ctx, { ...c, start, end: addDays(start, c.days - 1) }), 'control');
         run.control = cells.filter((x) => x.price != null).length;
@@ -267,9 +277,11 @@ async function main() {
           console.log(`${label}: FAILED ${e.message}`);
         }
       };
-      if (SOURCE === 'plain') {
-        await plainSweep({ work, run, state, fails, dataDir, observedAt, egress, t0, budget, window: config.window });
-      } else await pool(work, run.pages, (q) => graph(q, false));
+      if (SOURCE === 'graph') await pool(work, run.pages, (q) => graph(q, false));
+      else {
+        const left = await plainSweep({ work, run, state, fails, dataDir, observedAt, egress, t0, budget, window: config.window, handOff: SOURCE === 'both' });
+        if (SOURCE === 'both') await pool(left, run.pages, (q) => graph(q, false));
+      }
       if (retry.length) {
         console.log(`second try: ${retry.length} failed graphs`);
         inARow = 0;

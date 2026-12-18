@@ -55,11 +55,13 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   ~330 days, so graphs past ~300 days aren't refreshed. `PLAIN_CONCURRENCY` / `PLAIN_STRIDE` /
   `PLAIN_MAX_PAGES` (variables; default 500 pages a run) tune pages at once, days between dates and
   the run's page budget; 2 throttled graphs in a row end the run's plain sweep.
+  `SWEEP_SOURCE=both`: plain pages first up to the cap, then the browser's graphs for the rest (graph
+  RPCs don't use up the plain budget: the IP recovered within an hour while graph mode ran, Dec 18 22:05).
 - Plain pages are throttled per IP: Google answers with no rows inlined. Dec 18 20:05, 2,816 pages
   (4 at once): ~90% priced for ~700 pages, then ~5%. At 21:05, still throttled from the first page
   at 2 at once (netprobe searches 105 "without results" a run, normally 0-5; the warm checks' plain
-  fetches 93% empty, normally ~30%). Plain mode was turned off at 21:55 to let 212.104.215.135
-  recover; watch netprobe "without results" in the sweep log for recovery before turning it back on.
+  fetches 93% empty, normally ~30%). After an hour on graph mode (22:05) it had recovered
+  (netprobe 7 without results, warm fetches 35% empty); watch those two before raising the cap.
 - `gh run view --log` returns empty for sweep runs; fetch per-job logs with
   `gh api repos/brennanwilkes/flight-price-tracker/actions/jobs/<job id>/logs`.
 - The repo is ~7.6 GB of history (hourly data commits); clone with `--depth 1`.
