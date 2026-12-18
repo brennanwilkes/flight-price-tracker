@@ -41,9 +41,19 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   fare-probe has a `headed` input) runs Chrome headed on Xvfb `:99` (`browser.js` openBrowser). Turn
   off with `gh variable delete HEADED`. Result over 9 runs: booking fixed (canary full:10-12 sellers,
   ~90% of the board checked a run), but the page's own RPCs are still mostly refused: sweep graphs
-  ~30-50% ok (was ~90%), 2-19 combos a run, search runner a handful of searches. Next suspect: our UA
-  override (no client hints to match) or the RECORDER script; `scraper/bin/graph-setup-probe.js`
-  (fare-probe `tests: graph`) compares them headed, turn by turn.
+  ~30-50% ok (was ~90%), 2-19 combos a run, search runner a handful of searches.
+- `graph-setup-probe.js` (fare-probe `tests: graph headed=1 egress=vpn`), headed, Dec 18: the UA
+  override, RECORDER, a 12 s wait and mouse movement before the click (`CLICK_PREP`, off) changed
+  nothing (6-25% ok each). A person's Brave loads the same price graph fine. Round 3 (launch setups) made no difference either: incognito-like `newContext` 34%, a normal
+  profile 38%, a Chrome we spawn ourselves and attach over CDP 38%, the same plus a warm-up visit
+  41%. Left untested: CDP itself, and no GPU (SwiftShader WebGL on Xvfb). Not worth chasing while
+  plain mode works.
+- `SWEEP_SOURCE=plain` (repo variable, on since 19:34 UTC Dec 18; off: `gh variable delete
+  SWEEP_SOURCE`): graphs rebuilt from plain search pages (`src/sweep/plain.js`), one page per
+  departure date, cheapest row = the graph's price (matched exactly, YVR-ICN Y). Plain pages still
+  load. Pages inline results only `INLINE_DAYS` (300, `gflights/flights.js`) out; Google sells to
+  ~330 days, so graphs past ~300 days aren't refreshed. `PLAIN_CONCURRENCY` / `PLAIN_STRIDE`
+  (variables) tune pages at once and days between dates.
 - `gh run view --log` returns empty for sweep runs; fetch per-job logs with
   `gh api repos/brennanwilkes/flight-price-tracker/actions/jobs/<job id>/logs`.
 - The repo is ~7.6 GB of history (hourly data commits); clone with `--depth 1`.

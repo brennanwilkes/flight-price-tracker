@@ -71,7 +71,10 @@ const SOURCE = process.env.SWEEP_SOURCE || 'graph';
 if (!['graph', 'plain'].includes(SOURCE)) throw new Error(`SWEEP_SOURCE must be graph or plain, not ${SOURCE}`);
 const PLAIN_CONCURRENCY = Number(process.env.PLAIN_CONCURRENCY || 4); // plain pages at once
 const PLAIN_STRIDE = Number(process.env.PLAIN_STRIDE || 1); // days between a plain graph's dates
-const PLAIN_MIN_SHARE = 0.75; // pages a plain graph needs answered (rows or none) to count as done
+// Share of a plain graph's pages that must come back priced for it to count as done. Google throttles
+// plain pages by answering with no rows inlined (first sweep, Dec 18: ~90% priced for the first ~700
+// pages, then ~5%), so mostly-empty graphs are throttled, not unpriced.
+const PLAIN_MIN_SHARE = 0.5;
 
 async function withRetry(fn, label) {
   try {
@@ -100,7 +103,7 @@ async function plainControl(c, start) {
 
 /**
  * The due graphs from plain pages, one graph at a time, PLAIN_CONCURRENCY pages at once. A graph
- * with fewer than PLAIN_MIN_SHARE of its pages answered isn't done: refused by Google, due again
+ * with fewer than PLAIN_MIN_SHARE of its pages priced isn't done: refused or throttled by Google, due again
  * next sweep (and new graphs paused, as the browser path does); otherwise a failure (graph-fails).
  */
 async function plainSweep({ work, run, state, fails, dataDir, observedAt, egress, t0, budget, window: w }) {
@@ -126,18 +129,18 @@ async function plainSweep({ work, run, state, fails, dataDir, observedAt, egress
     const min = r.cells.length ? Math.min(...r.cells.map((x) => x.price)) : '-';
     const note = `${r.cells.length}/${asked} priced, min ${min}, ${changes} changed${r.empty ? `, ${r.empty} empty` : ''}${r.errors ? `, ${r.errors} errors (${r.refused} refused; last ${r.lastError})` : ''}`;
     if (asked < dates.length) { console.log(`${label}: stopped at the budget, ${note}`); run.skipped = (run.skipped ?? 0) + 1; continue; }
-    if (r.cells.length + r.empty >= PLAIN_MIN_SHARE * asked && r.cells.length) {
+    if (r.cells.length >= PLAIN_MIN_SHARE * asked) {
       state[graphKey(q)] = observedAt;
       delete fails[graphKey(q)];
       run.ok++;
       pausesInARow = 0;
       console.log(`${label}: ${note}`);
-    } else if (r.refused) {
+    } else if (r.refused || r.empty >= r.errors) {
       run.deferred = (run.deferred ?? 0) + 1;
       const ms = BURST_PAUSES_MS[Math.min(pausesInARow++, BURST_PAUSES_MS.length - 1)];
       run.pauses = (run.pauses ?? 0) + 1;
       run.pausedMs = (run.pausedMs ?? 0) + ms;
-      console.log(`${label}: refused, due again next sweep; new graphs paused ${ms / 1000} s: ${note}`);
+      console.log(`${label}: ${r.refused ? 'refused' : 'throttled (rows not inlined)'}, due again next sweep; new graphs paused ${ms / 1000} s: ${note}`);
       await sleep(Math.min(ms, Math.max(0, budget - (Date.now() - t0))));
     } else {
       run.failed++;
