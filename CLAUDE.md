@@ -62,6 +62,11 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   at 2 at once (netprobe searches 105 "without results" a run, normally 0-5; the warm checks' plain
   fetches 93% empty, normally ~30%). After an hour on graph mode (22:05) it had recovered
   (netprobe 7 without results, warm fetches 35% empty); watch those two before raising the cap.
+- Each IP has its own plain budget. `PLAIN_HELPERS=1` (repo variable): the `search` job also runs
+  `sweep.js --plain-slice 1` on its IP, pricing the due graphs right after the sweep's own plain slice
+  (PLAIN_MAX_PAGES' worth each), into `.plain-extra.json.gz` (actions/cache); the next sweep applies it
+  (`--plain-in`) before planning and skips that slice. Applying is idempotent (newer state or cells win).
+  Its log is the search job's `[plain]` lines.
 - `gh run view --log` returns empty for sweep runs; fetch per-job logs with
   `gh api repos/brennanwilkes/flight-price-tracker/actions/jobs/<job id>/logs`.
 - The repo is ~7.6 GB of history (hourly data commits); clone with `--depth 1`.

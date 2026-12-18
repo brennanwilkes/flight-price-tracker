@@ -63,6 +63,7 @@ jobs:
       PLAIN_CONCURRENCY: ${{ vars.PLAIN_CONCURRENCY }}
       PLAIN_STRIDE: ${{ vars.PLAIN_STRIDE }}
       PLAIN_MAX_PAGES: ${{ vars.PLAIN_MAX_PAGES }}
+      PLAIN_HELPERS: ${{ vars.PLAIN_HELPERS }}
       CLICK_PREP: ${{ vars.CLICK_PREP }}
       # The booking runner (job `booking`) takes the queue from the front; this job's pass beside the scrape from the back.
       BOOKING_RUNNER: '1'
@@ -151,6 +152,14 @@ jobs:
           restore-keys: search-queue-
       - name: Keep the search runner's queue
         run: if [ -f .search-queue.json ]; then mv .search-queue.json .search-queue-runner.json; fi
+      # The plain helper's graphs (job `search`, PLAIN_HELPERS), from the last run: applied before planning.
+      - name: Restore plain helper's graphs
+        if: vars.PLAIN_HELPERS != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: .plain-extra.json.gz
+          key: plain-extra-${{ github.run_id }}
+          restore-keys: plain-extra-
 
       # The data branch as it is, for the checks beside the scrape: fetched before the VPN is up (over
       # it the fetch failed twice on 2026-11-12, 9:05 am and 2:05 pm Vancouver: 83 s, then no
@@ -194,6 +203,7 @@ jobs:
           args=()
           [[ -n "${{ inputs.routes }}" ]] && args+=(--routes "${{ inputs.routes }}")
           [[ "${{ inputs.focus }}" =~ ^[A-Z]{3}(,[A-Z]{3})*$ ]] && args+=(--focus "${{ inputs.focus }}")
+          [[ -f .plain-extra.json.gz ]] && args+=(--plain-in "$PWD/.plain-extra.json.gz")
           # Flight checks beside the scrape (on the fares as they were), into the search cache the
           # build reads: done ~1 min before the scrape's ~26 (searches in flight run ~4.5 min on).
           WARM_UNTIL=$(( $(date +%s) + 20 * 60 )) scripts/run_sweep.sh warm > warm.log 2>&1 &
@@ -495,6 +505,9 @@ jobs:
       PW_CHANNEL: chrome
       HEADED: ${{ vars.HEADED }}
       CLICK_PREP: ${{ vars.CLICK_PREP }}
+      PLAIN_CONCURRENCY: ${{ vars.PLAIN_CONCURRENCY }}
+      PLAIN_STRIDE: ${{ vars.PLAIN_STRIDE }}
+      PLAIN_MAX_PAGES: ${{ vars.PLAIN_MAX_PAGES }}
     steps:
       - uses: actions/checkout@v4
 
@@ -515,6 +528,23 @@ jobs:
             Xvfb :99 -screen 0 1920x1080x24 -nolisten tcp > /dev/null 2>&1 &
             echo DISPLAY=:99 >> "$GITHUB_ENV"
           fi
+
+      # Plain helper (PLAIN_HELPERS, sweep.js --plain-slice): this IP's own plain-page budget prices slice 1
+      # of the due graphs; the next sweep applies them. Plans from the data branch's state (fetched before
+      # the VPN is up) plus the last helper file, as the sweep does.
+      - name: Restore plain helper's last graphs
+        if: vars.PLAIN_HELPERS != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: .plain-extra.json.gz
+          key: plain-extra-${{ github.run_id }}
+          restore-keys: plain-extra-
+      - name: Plain helper's data
+        if: vars.PLAIN_HELPERS != ''
+        run: |
+          git fetch -q --depth 1 origin data
+          mkdir -p .plain-data
+          git archive origin/data state | tar -x -C .plain-data
 
       - name: Restore search queue
         uses: actions/cache/restore@v4
@@ -541,6 +571,14 @@ jobs:
 
       - name: Network probe
         run: nohup scripts/netprobe.sh run netprobe.log > /dev/null 2>&1 &
+
+      - name: Plain helper
+        if: vars.PLAIN_HELPERS != '' && steps.vpn.outputs.vpn_ok == 'true'
+        env:
+          EGRESS_IP: ${{ steps.vpn.outputs.vpn_egress_ip }}
+        run: |
+          in=(); [[ -f .plain-extra.json.gz ]] && in=(--plain-in "$PWD/.plain-extra.json.gz")
+          nohup node scraper/bin/sweep.js --data .plain-data --egress vpn "${in[@]}" --plain-slice 1 --plain-out "$PWD/.plain-extra-new.json.gz" --until $(( $(date +%s) + 40 * 60 )) > plain.log 2>&1 &
 
       # Done ~47 min into the run, before the sweep job (~50), which merges its rows next run.
       # Dec 4: 7 slots 90% in pages at a 1.5 s gap held 9%, CPU averaging 1.95 of 4 cores (load 5.0,
@@ -572,6 +610,19 @@ jobs:
       - name: Network probe summary
         if: always()
         run: scripts/netprobe.sh summary netprobe.log
+
+      - name: Plain helper's log
+        if: always() && hashFiles('plain.log') != ''
+        run: |
+          while pgrep -f -- --plain-slice > /dev/null; do sleep 10; done
+          sed 's/^/[plain] /' plain.log
+          if [ -f .plain-extra-new.json.gz ]; then mv .plain-extra-new.json.gz .plain-extra.json.gz; else rm -f .plain-extra.json.gz; fi
+      - name: Save plain helper's graphs
+        if: always() && hashFiles('.plain-extra.json.gz') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .plain-extra.json.gz
+          key: plain-extra-${{ github.run_id }}
 
       - name: Save search runner's searches
         if: always() && hashFiles('.search-extra.json.gz') != ''

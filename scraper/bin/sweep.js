@@ -13,12 +13,20 @@
  * SWEEP_SOURCE=plain: graphs (and the control) from plain search pages instead (src/sweep/plain.js),
  * for while Google refuses our browsers' graph requests (Dec 16 2026 on).
  *
+ *   node scraper/bin/sweep.js --data <snapshot> --plain-slice <k> --plain-out <file.json.gz> --until <epoch s>
+ *
+ * A plain helper on another job's IP (each IP has its own plain-page budget): plans like the sweep,
+ * prices slice k of the due graphs (PLAIN_MAX_PAGES' worth, slice 0 being the sweep's own) from plain
+ * pages and writes the done graphs' cells, touching no data. The next sweep applies them (--plain-in)
+ * before planning, and with PLAIN_HELPERS=n leaves slices 1..n to the helpers.
+ *
  * Control route first: if it returns no prices, Google (or our scraper) is broken, not the market,
  * so the run aborts as failed. Writes route files (src/store/routes.js), state/health.json, and a
  * one-line summary to <dataDir>/.sweep-summary for the commit message. Exits 1 on a failed run.
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const zlib = require('node:zlib');
 const config = require('../config/sweep.json');
 const { bgrTally, isBlock, Blocked, openBrowser, priceGraph, shoppingResults, addDays } = require('../src/gflights/browser');
 const { recordCells, readJson, writeJson } = require('../src/store/routes');
@@ -82,6 +90,32 @@ const PLAIN_MIN_SHARE = 0.5;
 const PLAIN_MAX_PAGES = Number(process.env.PLAIN_MAX_PAGES || 500);
 // Throttled graphs in a row that end the run's plain sweep: more pages then only prolong the throttle.
 const PLAIN_STOP_AFTER = 2;
+const PLAIN_HELPERS = Number(process.env.PLAIN_HELPERS || 0); // slices after the sweep's own that helpers price
+
+/** Graphs in one plain slice: PLAIN_MAX_PAGES' worth. */
+const plainSliceSize = (w) => Math.floor(PLAIN_MAX_PAGES / plainDates(w.start, w.end, Date.now(), PLAIN_STRIDE).length);
+
+/**
+ * A plain helper's graphs (--plain-out) into the data: a graph refreshed since (state newer) is skipped,
+ * and so is a cell seen since, so an old file applied again changes nothing.
+ */
+function applyPlainExtra(file, dataDir, state, fails) {
+  const x = JSON.parse(zlib.gunzipSync(fs.readFileSync(file)));
+  let graphs = 0;
+  let cells = 0;
+  for (const g of x.graphs) {
+    if ((state[g.key] ?? '') >= x.at) continue;
+    const current = readJson(path.join(dataDir, 'routes', g.routeId, 'current.json'), {});
+    const fresh = g.cells.filter((c) => (current[`${c.out}|${g.tripLen}`]?.seen ?? '') < x.at);
+    recordCells(dataDir, g.routeId, g.tripLen, fresh, { observedAt: x.at, egress: x.egress });
+    state[g.key] = x.at;
+    delete fails[g.key];
+    graphs++;
+    cells += fresh.length;
+  }
+  console.log(`plain helper (${x.egressIp}, ${x.at}): ${graphs} of ${x.graphs.length} graphs applied, ${cells} cells`);
+  return { at: x.at, graphs, cells };
+}
 
 async function withRetry(fn, label) {
   try {
@@ -114,7 +148,7 @@ async function plainControl(c, start) {
  * next sweep (and new graphs paused, as the browser path does); otherwise a failure (graph-fails).
  * With `handOff`, graphs left unpriced past the cap or throttled are returned for the browser instead.
  */
-async function plainSweep({ work, run, state, fails, dataDir, observedAt, egress, t0, budget, window: w, handOff }) {
+async function plainSweep({ work, run, state, fails, record, observedAt, t0, budget, window: w, handOff }) {
   const dates = plainDates(w.start, w.end, Date.now(), PLAIN_STRIDE);
   const p = (run.plain = { dates: dates.length, stride: PLAIN_STRIDE, pages: 0, empty: 0, errors: 0, refused: 0 });
   console.log(`plain graphs: ${dates.length} departure dates each (${dates[0]} to ${dates.at(-1)}, every ${PLAIN_STRIDE} d), ${PLAIN_CONCURRENCY} pages at once, at most ${PLAIN_MAX_PAGES} pages`);
@@ -135,7 +169,7 @@ async function plainSweep({ work, run, state, fails, dataDir, observedAt, egress
     p.empty += r.empty;
     p.errors += r.errors;
     p.refused += r.refused;
-    const changes = r.cells.length ? recordCells(dataDir, q.routeId, q.tripLen ?? 0, r.cells, { observedAt, egress }) : 0;
+    const changes = r.cells.length ? record(q, r.cells) : 0;
     run.cells += asked;
     run.priced += r.cells.length;
     run.changes += changes;
@@ -184,9 +218,29 @@ async function main() {
   const fails = readJson(failsFile, {});
   const observedAt = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
   const t0 = Date.now();
+  const run = { at: observedAt, egress, control: null, ok: 0, failed: 0, cells: 0, priced: 0, changes: 0, errors: [] };
+  const extra = arg('plain-in');
+  if (extra && fs.existsSync(extra)) run.plainExtra = applyPlainExtra(extra, dataDir, state, fails);
+
+  const slice = arg('plain-slice');
+  if (slice) {
+    const out = arg('plain-out');
+    const until = Number(arg('until'));
+    if (!out || !until) throw new Error('--plain-slice needs --plain-out and --until');
+    const n = plainSliceSize(config.window);
+    const work = planSweep(config, state, network, Date.now(), null, fails).slice(n * Number(slice), n * (Number(slice) + 1));
+    console.log(`plain helper: slice ${slice}, ${work.length} graphs`);
+    const got = new Map();
+    const record = (q, cells) => { got.set(graphKey(q), { q, cells }); return cells.length; };
+    await plainSweep({ work, run, state, fails, record, observedAt, t0, budget: until * 1000 - t0, window: config.window });
+    const graphs = [...got].filter(([k]) => state[k] === observedAt).map(([key, { q, cells }]) => ({ key, routeId: q.routeId, tripLen: q.tripLen ?? 0, cells }));
+    fs.writeFileSync(out, zlib.gzipSync(JSON.stringify({ at: observedAt, egress, egressIp: process.env.EGRESS_IP ?? egress, graphs })));
+    console.log(`plain helper: ${graphs.length} graphs done of ${work.length}, ${graphs.reduce((a, g) => a + g.cells.length, 0)} cells, ${Math.round((Date.now() - t0) / 1000)} s`);
+    return;
+  }
+
   const budget = budgetFrom(t0);
   if (budget < BUDGET_MS) console.log(`started late: scrape budget ${Math.max(0, Math.round(budget / 60_000))} of ${config.budgetMinutes} min`);
-  const run = { at: observedAt, egress, control: null, ok: 0, failed: 0, cells: 0, priced: 0, changes: 0, errors: [] };
 
   const { browser, ctx } = await openBrowser();
   try {
@@ -222,7 +276,12 @@ async function main() {
       }
       const { start: wStart, end: wEnd } = config.window;
       const focus = arg('focus')?.split(',').filter((c) => /^[A-Z]{3}$/.test(c)) ?? [];
-      const work = planSweep(config, state, network, Date.now(), only, fails, focus);
+      let work = planSweep(config, state, network, Date.now(), only, fails, focus);
+      if (PLAIN_HELPERS && !only && !focus.length) {
+        const n = plainSliceSize(config.window);
+        console.log(`plain helpers: graphs ${n + 1}-${n * (PLAIN_HELPERS + 1)} of ${work.length} left to them`);
+        work = [...work.slice(0, n), ...work.slice(n * (PLAIN_HELPERS + 1))];
+      }
       if (focus.length) console.log(`focus (an opened deal alert): ${focus.join(', ')}; ${work.filter((g) => g.focus).length} graphs first`);
       run.due = work.length;
       run.pages = work.length > BACKLOG ? Math.max(CONCURRENCY, CONCURRENCY_BACKLOG) : CONCURRENCY;
@@ -279,7 +338,8 @@ async function main() {
       };
       if (SOURCE === 'graph') await pool(work, run.pages, (q) => graph(q, false));
       else {
-        const left = await plainSweep({ work, run, state, fails, dataDir, observedAt, egress, t0, budget, window: config.window, handOff: SOURCE === 'both' });
+        const record = (q, cells) => recordCells(dataDir, q.routeId, q.tripLen ?? 0, cells, { observedAt, egress });
+        const left = await plainSweep({ work, run, state, fails, record, observedAt, t0, budget, window: config.window, handOff: SOURCE === 'both' });
         if (SOURCE === 'both') await pool(left, run.pages, (q) => graph(q, false));
       }
       if (retry.length) {
