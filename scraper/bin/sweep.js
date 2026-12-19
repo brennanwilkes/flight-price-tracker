@@ -150,7 +150,7 @@ async function plainControl(c, start) {
  * next sweep (and new graphs paused, as the browser path does); otherwise a failure (graph-fails).
  * With `handOff`, graphs left unpriced past the cap or throttled are returned for the browser instead.
  */
-async function plainSweep({ work, run, state, fails, record, observedAt, t0, budget, window: w, handOff }) {
+async function plainSweep({ work, run, state, fails, record, observedAt, t0, budget, window: w, handOff, control }) {
   const dates = plainDates(w.start, w.end, Date.now(), PLAIN_STRIDE);
   const p = (run.plain = { dates: dates.length, stride: PLAIN_STRIDE, pages: 0, empty: 0, errors: 0, refused: 0 });
   console.log(`plain graphs: ${dates.length} departure dates each (${dates[0]} to ${dates.at(-1)}, every ${PLAIN_STRIDE} d), ${PLAIN_CONCURRENCY} pages at once, at most ${PLAIN_MAX_PAGES} pages${PLAIN_PAGES_PER_MIN ? `, ${PLAIN_PAGES_PER_MIN} a minute` : ''}`);
@@ -183,12 +183,18 @@ async function plainSweep({ work, run, state, fails, record, observedAt, t0, bud
     const min = r.cells.length ? Math.min(...r.cells.map((x) => x.price)) : '-';
     const note = `${r.cells.length}/${asked} priced, min ${min}, ${changes} changed${r.empty ? `, ${r.empty} empty` : ''}${r.errors ? `, ${r.errors} errors (${r.refused} refused; last ${r.lastError})` : ''}`;
     if (asked < dates.length) { console.log(`${label}: stopped at the budget, ${note}`); run.skipped = (run.skipped ?? 0) + 1; continue; }
-    if (r.cells.length >= PLAIN_MIN_SHARE * asked) {
+    // A mostly-empty graph is throttling only if a page known to inline rows comes back empty too. Some graphs
+    // never inline (DLI-BJS-Y-OW: 0/15 on a healthy IP), and as the oldest due they headed every run and
+    // stopped it after 30 pages (Dec 19 02:05, 03:05).
+    const sparse = r.cells.length < PLAIN_MIN_SHARE * asked && !r.refused && r.empty >= r.errors
+      && (await plainGraph({ ...control, from: airportsOf(control.from), to: airportsOf(control.to) }, [addDays(observedAt.slice(0, 10), control.daysOut)], { concurrency: 1, stop: () => false })).cells.length > 0;
+    if (sparse) { p.pages++; p.sparse = (p.sparse ?? 0) + 1; }
+    if (sparse || r.cells.length >= PLAIN_MIN_SHARE * asked) {
       state[graphKey(q)] = observedAt;
       delete fails[graphKey(q)];
       run.ok++;
       pausesInARow = 0;
-      console.log(`${label}: ${note}`);
+      console.log(`${label}: ${sparse ? 'sparse (a control page priced, so not throttled), done: ' : ''}${note}`);
     } else if ((r.refused || r.empty >= r.errors) && handOff) {
       left.push(q);
       pausesInARow++;
@@ -208,7 +214,7 @@ async function plainSweep({ work, run, state, fails, record, observedAt, t0, bud
     }
   }
   p.stopped = stopped;
-  console.log(`plain pages: ${p.pages} (${p.empty} empty, ${p.errors} errors, ${p.refused} refused)${stopped ? `; stopped: ${stopped}` : ''}${handOff ? `; ${left.length} graphs left for the browser` : ''}`);
+  console.log(`plain pages: ${p.pages} (${p.empty} empty, ${p.errors} errors, ${p.refused} refused${p.sparse ? `, ${p.sparse} sparse graphs` : ''})${stopped ? `; stopped: ${stopped}` : ''}${handOff ? `; ${left.length} graphs left for the browser` : ''}`);
   return left;
 }
 
@@ -239,7 +245,7 @@ async function main() {
     console.log(`plain helper: slice ${slice}, ${work.length} graphs`);
     const got = new Map();
     const record = (q, cells) => { got.set(graphKey(q), { q, cells }); return cells.length; };
-    await plainSweep({ work, run, state, fails, record, observedAt, t0, budget: until * 1000 - t0, window: config.window });
+    await plainSweep({ work, run, state, fails, record, observedAt, t0, budget: until * 1000 - t0, window: config.window, control: config.control });
     const graphs = [...got].filter(([k]) => state[k] === observedAt).map(([key, { q, cells }]) => ({ key, routeId: q.routeId, tripLen: q.tripLen ?? 0, cells }));
     fs.writeFileSync(out, zlib.gzipSync(JSON.stringify({ at: observedAt, egress, egressIp: process.env.EGRESS_IP ?? egress, graphs })));
     console.log(`plain helper: ${graphs.length} graphs done of ${work.length}, ${graphs.reduce((a, g) => a + g.cells.length, 0)} cells, ${Math.round((Date.now() - t0) / 1000)} s`);
@@ -346,7 +352,7 @@ async function main() {
       if (SOURCE === 'graph') await pool(work, run.pages, (q) => graph(q, false));
       else {
         const record = (q, cells) => recordCells(dataDir, q.routeId, q.tripLen ?? 0, cells, { observedAt, egress });
-        const left = await plainSweep({ work, run, state, fails, record, observedAt, t0, budget, window: config.window, handOff: SOURCE === 'both' });
+        const left = await plainSweep({ work, run, state, fails, record, observedAt, t0, budget, window: config.window, handOff: SOURCE === 'both', control: config.control });
         if (SOURCE === 'both') await pool(left, run.pages, (q) => graph(q, false));
       }
       if (retry.length) {

@@ -73,6 +73,9 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   netprobe healthy (0-3 without results); the search IP was throttled all run (netprobe 12-14 of 14
   without results, the helper stopped after 30 pages), while its search runner loaded 388 browser
   searches, all failed. `SEARCH_PAGES=off` (variable) skips the search runner so that IP can rest.
+- A mostly-empty plain graph counts as throttled only if one control page (YVR-ICN) also comes back empty;
+  otherwise it is sparse and marked done. Before this, DLI-BJS-Y-OW (never inlines) headed every run as the
+  oldest due graph and stopped plain mode after 30 pages (Dec 19 02:05, 03:05) while netprobe was healthy.
 - `gh run view --log` returns empty for sweep runs; fetch per-job logs with
   `gh api repos/brennanwilkes/flight-price-tracker/actions/jobs/<job id>/logs`.
 - The repo is ~7.6 GB of history (hourly data commits); clone with `--depth 1`.
