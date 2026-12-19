@@ -1,7 +1,45 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-19T19:05:52Z",
+ "lastSuccess": "2026-12-19T20:05:58Z",
  "runs": [
+  {
+   "at": "2026-12-19T20:05:58Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 29,
+   "failed": 0,
+   "cells": 435,
+   "priced": 403,
+   "changes": 114,
+   "errors": [],
+   "plainExtra": {
+    "at": "2026-12-19T19:05:41Z",
+    "graphs": 0,
+    "cells": 0
+   },
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 5364,
+   "pages": 6,
+   "plain": {
+    "dates": 15,
+    "stride": 3,
+    "pages": 437,
+    "empty": 31,
+    "errors": 1,
+    "refused": 1,
+    "sparse": 2,
+    "stopped": "page cap 450"
+   },
+   "tries": 29,
+   "skipped": 5335,
+   "seconds": 1275,
+   "success": true
+  },
   {
    "at": "2026-12-19T19:05:52Z",
    "egress": "vpn",
