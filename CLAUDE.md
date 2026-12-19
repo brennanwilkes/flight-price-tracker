@@ -69,6 +69,10 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   (PLAIN_MAX_PAGES' worth each), into `.plain-extra.json.gz` (actions/cache); the next sweep applies it
   (`--plain-in`) before planning and skips that slice. Applying is idempotent (newer state or cells win).
   Its log is the search job's `[plain]` lines.
+  Dec 19 00:05-01:05: paced at 15 a minute, the sweep IP priced 300 pages (20 graphs) a run with
+  netprobe healthy (0-3 without results); the search IP was throttled all run (netprobe 12-14 of 14
+  without results, the helper stopped after 30 pages), while its search runner loaded 388 browser
+  searches, all failed. `SEARCH_PAGES=off` (variable) skips the search runner so that IP can rest.
 - `gh run view --log` returns empty for sweep runs; fetch per-job logs with
   `gh api repos/brennanwilkes/flight-price-tracker/actions/jobs/<job id>/logs`.
 - The repo is ~7.6 GB of history (hourly data commits); clone with `--depth 1`.

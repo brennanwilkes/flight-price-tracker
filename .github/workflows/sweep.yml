@@ -593,7 +593,7 @@ jobs:
       # where flights were listed before, also backs off. Judge by `search runner, pace summary:`, the
       # `pace:` line, pages a second and rejected/ok in `more flights`: faster must mean more ok, not more rejected.
       - name: Search pages
-        if: steps.vpn.outputs.vpn_ok == 'true'
+        if: steps.vpn.outputs.vpn_ok == 'true' && vars.SEARCH_PAGES != 'off'
         env:
           EGRESS_IP: ${{ steps.vpn.outputs.vpn_egress_ip }}
         run: |
