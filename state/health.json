@@ -1,7 +1,76 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-19T21:06:27Z",
+ "lastSuccess": "2026-12-19T22:06:02Z",
  "runs": [
+  {
+   "at": "2026-12-19T22:06:02Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 29,
+   "failed": 0,
+   "cells": 435,
+   "priced": 386,
+   "changes": 54,
+   "errors": [],
+   "plainExtra": [
+    {
+     "at": "2026-12-19T21:05:27Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T21:05:24Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T21:05:41Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T21:05:24Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T21:05:24Z",
+     "graphs": 0,
+     "cells": 0
+    }
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 5304,
+   "pages": 6,
+   "plain": {
+    "dates": 15,
+    "stride": 3,
+    "pages": 438,
+    "empty": 41,
+    "errors": 8,
+    "refused": 8,
+    "sparse": 3,
+    "stopped": "page cap 450"
+   },
+   "tries": 63,
+   "blocks": {
+    "graph": 32,
+    "page": 2,
+    "firstAfterS": 18,
+    "firstAfterTries": 6
+   },
+   "pauses": 5,
+   "pausedMs": 1800000,
+   "skipped": 5267,
+   "deferred": 8,
+   "seconds": 1862,
+   "success": true
+  },
   {
    "at": "2026-12-19T21:06:27Z",
    "egress": "vpn",
@@ -928,40 +997,6 @@
    "skipped": 4573,
    "deferred": 3,
    "seconds": 1625,
-   "success": true
-  },
-  {
-   "at": "2026-12-18T22:06:38Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 15,
-   "failed": 0,
-   "cells": 866,
-   "priced": 866,
-   "changes": 284,
-   "errors": [],
-   "controlTries": 2,
-   "network": {
-    "checked": 100,
-    "kept": 67,
-    "failed": 3,
-    "routes": 1300
-   },
-   "due": 4446,
-   "pages": 6,
-   "tries": 80,
-   "blocks": {
-    "graph": 65,
-    "page": 0,
-    "firstAfterS": 215,
-    "firstAfterTries": 8
-   },
-   "pauses": 9,
-   "pausedMs": 1320000,
-   "skipped": 4407,
-   "secondOk": 8,
-   "deferred": 24,
-   "seconds": 1598,
    "success": true
   }
  ]
