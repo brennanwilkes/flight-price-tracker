@@ -1,7 +1,49 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-19T20:05:58Z",
+ "lastSuccess": "2026-12-19T21:06:27Z",
  "runs": [
+  {
+   "at": "2026-12-19T21:06:27Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 29,
+   "failed": 0,
+   "cells": 490,
+   "priced": 407,
+   "changes": 123,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 5307,
+   "pages": 6,
+   "plain": {
+    "dates": 15,
+    "stride": 3,
+    "pages": 440,
+    "empty": 82,
+    "errors": 1,
+    "refused": 1,
+    "sparse": 5,
+    "stopped": "page cap 450"
+   },
+   "tries": 63,
+   "blocks": {
+    "graph": 33,
+    "page": 0,
+    "firstAfterS": 32,
+    "firstAfterTries": 6
+   },
+   "pauses": 6,
+   "pausedMs": 1560000,
+   "deferred": 1,
+   "skipped": 5277,
+   "seconds": 1506,
+   "success": true
+  },
   {
    "at": "2026-12-19T20:05:58Z",
    "egress": "vpn",
@@ -920,45 +962,6 @@
    "secondOk": 8,
    "deferred": 24,
    "seconds": 1598,
-   "success": true
-  },
-  {
-   "at": "2026-12-18T21:05:54Z",
-   "egress": "vpn",
-   "control": 2,
-   "ok": 21,
-   "failed": 4,
-   "cells": 1276,
-   "priced": 188,
-   "changes": 162,
-   "errors": [
-    "BJS-YVR-J-OW: plain 0/44 priced, min -, 0 changed, 41 empty, 3 errors (0 refused; last no results blob)",
-    "YVR-ICN-J 17d: plain 0/44 priced, min -, 0 changed, 39 empty, 5 errors (0 refused; last no results blob)",
-    "TPE-YVR-J-OW: plain 0/44 priced, min -, 0 changed, 38 empty, 6 errors (0 refused; last no results blob)",
-    "YVR-SIN-J 21d: plain 0/44 priced, min -, 0 changed, 40 empty, 4 errors (0 refused; last no results blob)"
-   ],
-   "network": {
-    "checked": 100,
-    "kept": 20,
-    "failed": 76,
-    "routes": 1297
-   },
-   "due": 4362,
-   "pages": 6,
-   "plain": {
-    "dates": 44,
-    "stride": 1,
-    "pages": 1276,
-    "empty": 971,
-    "errors": 117,
-    "refused": 51
-   },
-   "tries": 29,
-   "deferred": 4,
-   "pauses": 4,
-   "pausedMs": 480000,
-   "skipped": 4333,
-   "seconds": 1501,
    "success": true
   }
  ]
