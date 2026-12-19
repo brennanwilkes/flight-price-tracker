@@ -153,14 +153,11 @@ jobs:
           restore-keys: search-queue-
       - name: Keep the search runner's queue
         run: if [ -f .search-queue.json ]; then mv .search-queue.json .search-queue-runner.json; fi
-      # The plain helper's graphs (job `search`, PLAIN_HELPERS), from the last run: applied before planning.
-      - name: Restore plain helper's graphs
+      # The plain helpers' graphs (PLAIN_HELPERS: job `search` slice 1, job `plain` the rest), from the
+      # last run (scripts/plain_extra.sh): applied before planning.
+      - name: Plain helpers' graphs
         if: vars.PLAIN_HELPERS != ''
-        uses: actions/cache/restore@v4
-        with:
-          path: .plain-extra.json.gz
-          key: plain-extra-${{ github.run_id }}
-          restore-keys: plain-extra-
+        run: echo "PLAIN_IN=$(bash scripts/plain_extra.sh fetch "$PWD/.plain-in")" >> "$GITHUB_ENV"
 
       # The data branch as it is, for the checks beside the scrape: fetched before the VPN is up (over
       # it the fetch failed twice on 2026-11-12, 9:05 am and 2:05 pm Vancouver: 83 s, then no
@@ -204,7 +201,7 @@ jobs:
           args=()
           [[ -n "${{ inputs.routes }}" ]] && args+=(--routes "${{ inputs.routes }}")
           [[ "${{ inputs.focus }}" =~ ^[A-Z]{3}(,[A-Z]{3})*$ ]] && args+=(--focus "${{ inputs.focus }}")
-          [[ -f .plain-extra.json.gz ]] && args+=(--plain-in "$PWD/.plain-extra.json.gz")
+          [[ -n "${PLAIN_IN:-}" ]] && args+=(--plain-in "$PLAIN_IN")
           # Flight checks beside the scrape (on the fares as they were), into the search cache the
           # build reads: done ~1 min before the scrape's ~26 (searches in flight run ~4.5 min on).
           WARM_UNTIL=$(( $(date +%s) + 20 * 60 )) scripts/run_sweep.sh warm > warm.log 2>&1 &
@@ -534,19 +531,13 @@ jobs:
       # Plain helper (PLAIN_HELPERS, sweep.js --plain-slice): this IP's own plain-page budget prices slice 1
       # of the due graphs; the next sweep applies them. Plans from the data branch's state (fetched before
       # the VPN is up) plus the last helper file, as the sweep does.
-      - name: Restore plain helper's last graphs
-        if: vars.PLAIN_HELPERS != ''
-        uses: actions/cache/restore@v4
-        with:
-          path: .plain-extra.json.gz
-          key: plain-extra-${{ github.run_id }}
-          restore-keys: plain-extra-
       - name: Plain helper's data
         if: vars.PLAIN_HELPERS != ''
         run: |
           git fetch -q --depth 1 origin data
           mkdir -p .plain-data
           git archive origin/data state | tar -x -C .plain-data
+          echo "PLAIN_IN=$(bash scripts/plain_extra.sh fetch "$PWD/.plain-in")" >> "$GITHUB_ENV"
 
       - name: Restore search queue
         uses: actions/cache/restore@v4
@@ -579,7 +570,7 @@ jobs:
         env:
           EGRESS_IP: ${{ steps.vpn.outputs.vpn_egress_ip }}
         run: |
-          in=(); [[ -f .plain-extra.json.gz ]] && in=(--plain-in "$PWD/.plain-extra.json.gz")
+          in=(); [[ -n "$PLAIN_IN" ]] && in=(--plain-in "$PLAIN_IN")
           nohup node scraper/bin/sweep.js --data .plain-data --egress vpn "${in[@]}" --plain-slice 1 --plain-out "$PWD/.plain-extra-new.json.gz" --until $(( $(date +%s) + 40 * 60 )) > plain.log 2>&1 &
 
       # Done ~47 min into the run, before the sweep job (~50), which merges its rows next run.
@@ -618,13 +609,9 @@ jobs:
         run: |
           while pgrep -f -- --plain-slice > /dev/null; do sleep 10; done
           sed 's/^/[plain] /' plain.log
-          if [ -f .plain-extra-new.json.gz ]; then mv .plain-extra-new.json.gz .plain-extra.json.gz; else rm -f .plain-extra.json.gz; fi
       - name: Save plain helper's graphs
-        if: always() && hashFiles('.plain-extra.json.gz') != ''
-        uses: actions/cache/save@v4
-        with:
-          path: .plain-extra.json.gz
-          key: plain-extra-${{ github.run_id }}
+        if: always() && hashFiles('.plain-extra-new.json.gz') != ''
+        run: bash scripts/plain_extra.sh push 1 .plain-extra-new.json.gz
 
       - name: Save search runner's searches
         if: always() && hashFiles('.search-extra.json.gz') != ''
@@ -632,3 +619,47 @@ jobs:
         with:
           path: .search-extra.json.gz
           key: search-extra-${{ github.run_id }}
+
+  # Plain helpers on the runners' own IPs, no VPN (the repo is public, so the minutes are free): each job
+  # is a fresh Azure IP with its own plain-page budget. PLAIN_DIRECT_SLICES (variable, e.g. [2,3,4]) names
+  # their slices; PLAIN_HELPERS counts them plus the search job's slice 1.
+  plain:
+    if: vars.PLAIN_DIRECT_SLICES != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        slice: ${{ fromJSON(vars.PLAIN_DIRECT_SLICES || '[0]') }}
+    env:
+      PLAIN_CONCURRENCY: ${{ vars.PLAIN_CONCURRENCY }}
+      PLAIN_STRIDE: ${{ vars.PLAIN_STRIDE }}
+      PLAIN_MAX_PAGES: ${{ vars.PLAIN_MAX_PAGES }}
+      PLAIN_PAGES_PER_MIN: ${{ vars.PLAIN_PAGES_PER_MIN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: scraper/package-lock.json
+
+      - name: Install
+        working-directory: scraper
+        run: npm ci --no-audit --no-fund
+
+      - name: Plain helper
+        run: |
+          git fetch -q --depth 1 origin data
+          mkdir -p .plain-data
+          git archive origin/data state | tar -x -C .plain-data
+          in=$(bash scripts/plain_extra.sh fetch "$PWD/.plain-in")
+          args=(); [[ -n "$in" ]] && args=(--plain-in "$in")
+          ip=$(curl -s --max-time 10 https://api.ipify.org) || ip=unknown
+          echo "egress IP $ip"
+          EGRESS_IP=$ip node scraper/bin/sweep.js --data .plain-data --egress direct "${args[@]}" --plain-slice ${{ matrix.slice }} --plain-out "$PWD/.plain-extra-new.json.gz" --until $(( $(date +%s) + 40 * 60 ))
+
+      - name: Save plain helper's graphs
+        if: always() && hashFiles('.plain-extra-new.json.gz') != ''
+        run: bash scripts/plain_extra.sh push ${{ matrix.slice }} .plain-extra-new.json.gz

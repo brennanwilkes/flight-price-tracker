@@ -55,8 +55,10 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   ~330 days, so graphs past ~300 days aren't refreshed. `PLAIN_CONCURRENCY` / `PLAIN_STRIDE` /
   `PLAIN_MAX_PAGES` (variables; default 500 pages a run) tune pages at once, days between dates and
   the run's page budget; 2 throttled graphs in a row end the run's plain sweep.
-  `SWEEP_SOURCE=both`: plain pages first up to the cap, then the browser's graphs for the rest (graph
-  RPCs don't use up the plain budget: the IP recovered within an hour while graph mode ran, Dec 18 22:05).
+  `SWEEP_SOURCE=both`: plain pages take the first slice (PLAIN_MAX_PAGES' worth of graphs) while the
+  browser works the graphs after the helpers' slices at the same time (graph RPCs don't use up the plain
+  budget: the IP recovered within an hour while graph mode ran, Dec 18 22:05). Before Dec 19 the browser
+  waited for the paced plain phase and got ~1 graph a run.
 - Plain pages are throttled per IP: Google answers with no rows inlined. Dec 18 20:05, 2,816 pages
   (4 at once): ~90% priced for ~700 pages, then ~5%. At 21:05, still throttled from the first page
   at 2 at once (netprobe searches 105 "without results" a run, normally 0-5; the warm checks' plain
@@ -66,9 +68,14 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   netprobe / warm fetches stayed bad ~30 min. `PLAIN_PAGES_PER_MIN` (variable) paces plain graphs over the run.
 - Each IP has its own plain budget. `PLAIN_HELPERS=1` (repo variable): the `search` job also runs
   `sweep.js --plain-slice 1` on its IP, pricing the due graphs right after the sweep's own plain slice
-  (PLAIN_MAX_PAGES' worth each), into `.plain-extra.json.gz` (actions/cache); the next sweep applies it
-  (`--plain-in`) before planning and skips that slice. Applying is idempotent (newer state or cells win).
-  Its log is the search job's `[plain]` lines.
+  (PLAIN_MAX_PAGES' worth each). `PLAIN_DIRECT_SLICES` (variable, e.g. `[2,3,4,5]`) adds the `plain`
+  matrix job: one helper per slice on the runner's own Azure IP, no VPN (public repo, free minutes);
+  PLAIN_HELPERS must count every helper slice (search's 1 + these). Each helper force-pushes its file
+  to branch `plain-extra-<slice>` (`scripts/plain_extra.sh`); the next sweep and every helper apply all
+  of them (`--plain-in a,b,…`) before planning, and the sweep skips slices 1..PLAIN_HELPERS. Applying is
+  idempotent (newer state or cells win). Logs: the search job's `[plain]` lines, the `plain (k)` jobs.
+  Dec 19: the search IP (146.70.198.5) stayed throttled all day (30/30 pages empty every run) even with
+  its search runner off: it needs a new ProtonVPN config (`PROTONVPN_WG_CONF_SEARCH`).
   Dec 19 00:05-01:05: paced at 15 a minute, the sweep IP priced 300 pages (20 graphs) a run with
   netprobe healthy (0-3 without results); the search IP was throttled all run (netprobe 12-14 of 14
   without results, the helper stopped after 30 pages), while its search runner loaded 388 browser
