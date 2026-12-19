@@ -1,7 +1,76 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-19T22:06:02Z",
+ "lastSuccess": "2026-12-19T23:05:52Z",
  "runs": [
+  {
+   "at": "2026-12-19T23:05:52Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 45,
+   "failed": 0,
+   "cells": 432,
+   "priced": 264,
+   "changes": 136,
+   "errors": [],
+   "plainExtra": [
+    {
+     "at": "2026-12-19T22:05:25Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:24Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:41Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:27Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:33Z",
+     "graphs": 0,
+     "cells": 0
+    }
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 5399,
+   "pages": 6,
+   "plain": {
+    "dates": 9,
+    "stride": 5,
+    "pages": 448,
+    "empty": 162,
+    "errors": 6,
+    "refused": 6,
+    "sparse": 16,
+    "stopped": "page cap 450"
+   },
+   "tries": 82,
+   "blocks": {
+    "graph": 34,
+    "page": 0,
+    "firstAfterS": 16,
+    "firstAfterTries": 6
+   },
+   "pauses": 8,
+   "pausedMs": 2160000,
+   "deferred": 11,
+   "skipped": 5343,
+   "seconds": 1955,
+   "success": true
+  },
   {
    "at": "2026-12-19T22:06:02Z",
    "egress": "vpn",
@@ -950,53 +1019,6 @@
    "tries": 20,
    "skipped": 4550,
    "seconds": 1292,
-   "success": true
-  },
-  {
-   "at": "2026-12-18T23:05:57Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 23,
-   "failed": 5,
-   "cells": 413,
-   "priced": 375,
-   "changes": 272,
-   "errors": [
-    "PNH-HKG-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights One way 1 Economy Search Flexible? Discover the best flight deals with AI Describe",
-    "YVR-DPS-J 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Business Search Flexible? Discover the best flight deals with AI Desc",
-    "DPS-KBV-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights One way 1 Economy Search Flexible? Discover the best flight deals with AI Describe",
-    "YVR-CEB-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Business Search Flexible? Discover the best flight deals with AI Desc",
-    "YVR-TPE-Y 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Economy Search Flexible? Discover the best flight deals with AI Descr"
-   ],
-   "network": {
-    "checked": 100,
-    "kept": 78,
-    "failed": 3,
-    "routes": 1302
-   },
-   "due": 4604,
-   "pages": 6,
-   "plain": {
-    "dates": 15,
-    "stride": 3,
-    "pages": 360,
-    "empty": 28,
-    "errors": 10,
-    "refused": 7,
-    "stopped": "2 throttled graphs in a row"
-   },
-   "tries": 57,
-   "blocks": {
-    "graph": 20,
-    "page": 0,
-    "firstAfterS": 292,
-    "firstAfterTries": 29
-   },
-   "pauses": 5,
-   "pausedMs": 1200000,
-   "skipped": 4573,
-   "deferred": 3,
-   "seconds": 1625,
    "success": true
   }
  ]
