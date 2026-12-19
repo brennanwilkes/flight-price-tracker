@@ -1,7 +1,62 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-19T17:06:09Z",
+ "lastSuccess": "2026-12-19T18:06:05Z",
  "runs": [
+  {
+   "at": "2026-12-19T18:06:05Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 25,
+   "failed": 8,
+   "cells": 420,
+   "priced": 354,
+   "changes": 223,
+   "errors": [
+    "YVR-KUL-Y 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Economy Search Flexible? Discover the best flight deals with AI Descr",
+    "YVR-KUL-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights One way 1 Economy Search Flexible? Discover the best flight deals with AI Describe",
+    "YVR-CAN-J 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Business Search Flexible? Discover the best flight deals with AI Desc",
+    "YVR-JKT-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Business Search Flexible? Discover the best flight deals with AI Desc",
+    "YVR-SIN-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Economy Search Flexible? Discover the best flight deals with AI Descr",
+    "YVR-BKK-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Business Search Flexible? Discover the best flight deals with AI Desc",
+    "YVR-CEB-J 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Business Search Flexible? Discover the best flight deals with AI Desc",
+    "YVR-CEB-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Business Search Flexible? Discover the best flight deals with AI Desc"
+   ],
+   "plainExtra": {
+    "at": "2026-12-19T17:05:37Z",
+    "graphs": 0,
+    "cells": 0
+   },
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 5287,
+   "pages": 6,
+   "plain": {
+    "dates": 15,
+    "stride": 3,
+    "pages": 422,
+    "empty": 59,
+    "errors": 7,
+    "refused": 6,
+    "sparse": 2,
+    "stopped": "2 throttled graphs in a row"
+   },
+   "tries": 44,
+   "blocks": {
+    "graph": 6,
+    "page": 1,
+    "firstAfterS": 1132,
+    "firstAfterTries": 33
+   },
+   "pauses": 2,
+   "pausedMs": 360000,
+   "skipped": 5254,
+   "seconds": 1545,
+   "success": true
+  },
   {
    "at": "2026-12-19T17:06:09Z",
    "egress": "vpn",
@@ -863,40 +918,6 @@
    "deferred": 16,
    "secondOk": 1,
    "seconds": 1598,
-   "success": true
-  },
-  {
-   "at": "2026-12-18T18:06:05Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 7,
-   "failed": 0,
-   "cells": 426,
-   "priced": 426,
-   "changes": 252,
-   "errors": [],
-   "controlTries": 4,
-   "network": {
-    "checked": 100,
-    "kept": 75,
-    "failed": 1,
-    "routes": 1294
-   },
-   "due": 4205,
-   "pages": 6,
-   "tries": 58,
-   "blocks": {
-    "graph": 51,
-    "page": 0,
-    "firstAfterS": 468,
-    "firstAfterTries": 5
-   },
-   "pauses": 7,
-   "pausedMs": 1200000,
-   "skipped": 4175,
-   "secondOk": 5,
-   "deferred": 23,
-   "seconds": 1488,
    "success": true
   }
  ]
