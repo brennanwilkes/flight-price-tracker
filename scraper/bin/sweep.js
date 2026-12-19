@@ -31,6 +31,7 @@ const config = require('../config/sweep.json');
 const { bgrTally, isBlock, Blocked, openBrowser, priceGraph, shoppingResults, addDays } = require('../src/gflights/browser');
 const { recordCells, readJson, writeJson } = require('../src/store/routes');
 const { planSweep, graphKey } = require('../src/sweep/plan');
+const { countSales } = require('../src/sweep/sales');
 const { plainGraph, plainDates } = require('../src/sweep/plain');
 const { planNetwork, checkPairs, routesOf } = require('../src/network');
 const { airportsOf } = require('../../frontend/app/cities.js');
@@ -221,6 +222,9 @@ async function main() {
   const state = readJson(stateFile, null) ?? migrateHops(dataDir);
   const network = readJson(networkFile, { pairs: {} });
   const fails = readJson(failsFile, {});
+  // Written by the sweep when SWEEP_ORDER=sales, removed when off; every job plans from the data branch's copy.
+  const salesFile = path.join(dataDir, 'state', 'sales.json');
+  const sales = readJson(salesFile, null);
   const observedAt = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
   const t0 = Date.now();
   const run = { at: observedAt, egress, control: null, ok: 0, failed: 0, cells: 0, priced: 0, changes: 0, errors: [] };
@@ -233,8 +237,8 @@ async function main() {
     const until = Number(arg('until'));
     if (!out || !until) throw new Error('--plain-slice needs --plain-out and --until');
     const n = plainSliceSize(config.window);
-    const work = planSweep(config, state, network, Date.now(), null, fails).slice(n * Number(slice), n * (Number(slice) + 1));
-    console.log(`plain helper: slice ${slice}, ${work.length} graphs`);
+    const work = planSweep(config, state, network, Date.now(), null, fails, [], sales).slice(n * Number(slice), n * (Number(slice) + 1));
+    console.log(`plain helper: slice ${slice}, ${work.length} graphs${sales ? ', sales order' : ''}`);
     const got = new Map();
     const record = (q, cells) => { got.set(graphKey(q), { q, cells }); return cells.length; };
     await plainSweep({ work, run, state, fails, record, observedAt, t0, budget: until * 1000 - t0, window: config.window, control: config.control });
@@ -281,7 +285,8 @@ async function main() {
       }
       const { start: wStart, end: wEnd } = config.window;
       const focus = arg('focus')?.split(',').filter((c) => /^[A-Z]{3}$/.test(c)) ?? [];
-      let work = planSweep(config, state, network, Date.now(), only, fails, focus);
+      let work = planSweep(config, state, network, Date.now(), only, fails, focus, sales);
+      console.log(`plan: ${work.length} due, ${sales ? 'sales order (state/sales.json)' : 'max-age order'}`);
       if (PLAIN_HELPERS && !only && !focus.length) {
         const n = plainSliceSize(config.window);
         console.log(`plain helpers: graphs ${n + 1}-${n * (PLAIN_HELPERS + 1)} of ${work.length} left to them`);
@@ -368,6 +373,14 @@ async function main() {
 
   writeJson(stateFile, Object.fromEntries(Object.entries(state).sort()));
   writeJson(failsFile, Object.fromEntries(Object.entries(fails).sort()));
+  if (process.env.SWEEP_ORDER === 'sales') {
+    const counted = countSales(dataDir, Date.now());
+    writeJson(salesFile, Object.fromEntries(Object.entries(counted).sort()));
+    console.log(`sales.json: ${Object.keys(counted).length} graphs had sales in 30 days (CAD ${Object.values(counted).reduce((a, b) => a + b, 0)} dropped)`);
+  } else if (process.env.SWEEP_ORDER === 'off' && sales) {
+    fs.rmSync(salesFile);
+    console.log('sales.json removed (SWEEP_ORDER=off): max-age order from next sweep');
+  }
   run.seconds = Math.round((Date.now() - t0) / 1000);
   const total = run.ok + run.failed;
   // Nothing due (every graph fresh) is a healthy sweep, not a failed one.

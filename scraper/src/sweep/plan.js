@@ -97,7 +97,7 @@ const failWait = (g, fail) => Math.min(FAIL_WAIT_MAX_HOURS, g.maxAgeHours * 2 **
  * country's other gateways, both homes and cabins, first (marked `focus`), due or not, unless it's
  * waiting out failures or was scraped within the hour.
  */
-function planSweep(config, state, network, now, only = null, fails = {}, focus = []) {
+function planSweep(config, state, network, now, only = null, fails = {}, focus = [], sales = null) {
   const near = focusCities(focus);
   const due = [];
   for (const g of allGraphs(config, network)) {
@@ -107,10 +107,13 @@ function planSweep(config, state, network, now, only = null, fails = {}, focus =
     let overdue = last ? (now - Date.parse(last)) / (g.maxAgeHours * 3600e3) : 1.5;
     if (fail) overdue = now - Date.parse(fail.at) >= failWait(g, fail) * 3600e3 ? Math.min(overdue, 1) : 0;
     const hot = near.size && config.tiers[g.tier].kind === 'long' && (near.has(g.from) || near.has(g.to)) && overdue > 0 && !(last && now - Date.parse(last) < 3600e3);
-    if (hot) due.push({ g: { ...g, focus: true }, overdue: 100 + overdue });
-    else if (only || overdue >= 1) due.push({ g, overdue });
+    // With sales (sales.js): hours since scraped × √(CAD of sales + 50), so graphs are redone about
+    // as often as √ of what their sales save; the tiers' max age still decides what is due.
+    const rank = sales ? overdue * g.maxAgeHours * Math.sqrt((sales[key(g)] ?? 0) + 50) : overdue;
+    if (hot) due.push({ g: { ...g, focus: true }, overdue: 100 + overdue, rank: Infinity });
+    else if (only || overdue >= 1) due.push({ g, overdue, rank });
   }
-  return due.sort((x, y) => y.overdue - x.overdue || x.g.tier - y.g.tier).map((d) => d.g);
+  return due.sort((x, y) => (x.rank === y.rank ? y.overdue - x.overdue : y.rank - x.rank) || x.g.tier - y.g.tier).map((d) => d.g);
 }
 
 /** Focus cities with their country's other gateways. */

@@ -60,6 +60,7 @@ jobs:
       PW_CHANNEL: chrome
       HEADED: ${{ vars.HEADED }}
       SWEEP_SOURCE: ${{ vars.SWEEP_SOURCE }}
+      SWEEP_ORDER: ${{ vars.SWEEP_ORDER }}
       PLAIN_CONCURRENCY: ${{ vars.PLAIN_CONCURRENCY }}
       PLAIN_STRIDE: ${{ vars.PLAIN_STRIDE }}
       PLAIN_MAX_PAGES: ${{ vars.PLAIN_MAX_PAGES }}

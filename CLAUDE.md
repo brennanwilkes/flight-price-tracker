@@ -75,7 +75,15 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   of them (`--plain-in a,b,…`) before planning, and the sweep skips slices 1..PLAIN_HELPERS. Applying is
   idempotent (newer state or cells win). Logs: the search job's `[plain]` lines, the `plain (k)` jobs.
   Dec 19: the search IP (146.70.198.5) stayed throttled all day (30/30 pages empty every run) even with
-  its search runner off: it needs a new ProtonVPN config (`PROTONVPN_WG_CONF_SEARCH`).
+  its search runner off: it needs a new ProtonVPN config (`PROTONVPN_WG_CONF_SEARCH`). Runner IPs
+  don't work: 8 Azure/AWS IPs (21:05, 22:05) got 30/30 empty pages from the first page, so
+  `PLAIN_DIRECT_SLICES` is off. Only the VPN IPs get plain pages (~400 pages/h each).
+- `SWEEP_ORDER=sales` (variable, on since Dec 20): the sweep writes `state/sales.json` (CAD of price
+  drops per graph over 30 days, `src/sweep/sales.js`) and every job orders due graphs by hours since
+  scraped × √(CAD + 50); the tiers' max age still decides what is due. `SWEEP_ORDER=off` removes the
+  file (max-age order). Simulated on Nov history at 25 graphs/h: 60% of sales caught vs 39% in max-age
+  order, which spends scarce capacity re-pricing 2 h business graphs. Sales (≥10% drop to near the
+  graph's min) last median ~150 h, p25 ~60 h, so ~25-50 graphs/h still catches most of them.
   Dec 19 00:05-01:05: paced at 15 a minute, the sweep IP priced 300 pages (20 graphs) a run with
   netprobe healthy (0-3 without results); the search IP was throttled all run (netprobe 12-14 of 14
   without results, the helper stopped after 30 pages), while its search runner loaded 388 browser

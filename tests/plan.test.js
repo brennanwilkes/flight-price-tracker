@@ -30,3 +30,17 @@ test('planSweep: a focus city\'s long hauls first (its country\'s other gateways
   assert.deepStrictEqual(got.map((x) => x.routeId).sort(), ['OSA-YVR-J-OW', 'TYO-YVR-J-OW', 'YVR-OSA-J', 'YVR-TYO-J', 'YVR-TYO-J-OW'].sort());
   assert.ok(got.every((x) => x.focus));
 });
+
+test('planSweep with sales: hours since scraped × √(CAD of sales + 50), across tiers; max age still decides what is due', () => {
+  const cfg = { origins: ['YVR'], core: ['ICN'], longCabins: ['Y'], tiers: [
+    { kind: 'long', homes: ['YVR'], cities: 'core', lengths: [14], maxAgeHours: 2 },
+    { kind: 'long', homes: ['YVR'], cities: 'other', lengths: [14], maxAgeHours: 4 }] };
+  const fresh = Object.fromEntries(allGraphs(cfg, { pairs: {} }).map((x) => [graphKey(x), ago(1)]));
+  const state = { ...fresh, 'YVR-ICN-Y|14': ago(10), 'YVR-TYO-Y|14': ago(16) };
+  const order = (sales) => planSweep(cfg, state, { pairs: {} }, now, null, {}, [], sales).map((x) => x.routeId);
+  assert.deepStrictEqual(order(null), ['YVR-ICN-Y', 'YVR-TYO-Y'], 'max-age order: 5× vs 4× overdue');
+  assert.deepStrictEqual(order({}), ['YVR-TYO-Y', 'YVR-ICN-Y'], 'no sales: oldest first');
+  assert.deepStrictEqual(order({ 'YVR-ICN-Y|14': 150 }), ['YVR-ICN-Y', 'YVR-TYO-Y'], '10 h × √200 beats 16 h × √50');
+  assert.deepStrictEqual(order({ 'YVR-ICN-Y|14': 50 }), ['YVR-TYO-Y', 'YVR-ICN-Y'], '10 h × √100 loses to 16 h × √50');
+  assert.deepStrictEqual(planSweep(cfg, fresh, { pairs: {} }, now, null, {}, [], {}), [], 'fresh: nothing due');
+});
