@@ -1,7 +1,76 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-20T14:06:05Z",
+ "lastSuccess": "2026-12-20T15:06:15Z",
  "runs": [
+  {
+   "at": "2026-12-20T15:06:15Z",
+   "egress": "vpn",
+   "control": 3,
+   "ok": 29,
+   "failed": 0,
+   "cells": 352,
+   "priced": 261,
+   "changes": 225,
+   "errors": [],
+   "plainExtra": [
+    {
+     "at": "2026-12-19T22:05:33Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:27Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:25Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:24Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-20T14:05:48Z",
+     "graphs": 0,
+     "cells": 0
+    }
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 5432,
+   "pages": 6,
+   "plain": {
+    "dates": 10,
+    "stride": 5,
+    "pages": 367,
+    "empty": 78,
+    "errors": 13,
+    "refused": 7,
+    "sparse": 15,
+    "stopped": null
+   },
+   "tries": 79,
+   "blocks": {
+    "graph": 34,
+    "page": 0,
+    "firstAfterS": 22,
+    "firstAfterTries": 6
+   },
+   "pauses": 6,
+   "pausedMs": 1920000,
+   "deferred": 9,
+   "skipped": 5379,
+   "seconds": 1860,
+   "success": true
+  },
   {
    "at": "2026-12-20T14:06:05Z",
    "egress": "vpn",
@@ -1442,44 +1511,6 @@
    "skipped": 5281,
    "deferred": 8,
    "seconds": 1344,
-   "success": true
-  },
-  {
-   "at": "2026-12-19T15:06:12Z",
-   "egress": "vpn",
-   "control": 6,
-   "ok": 25,
-   "failed": 0,
-   "cells": 375,
-   "priced": 356,
-   "changes": 242,
-   "errors": [],
-   "plainExtra": {
-    "at": "2026-12-19T14:06:11Z",
-    "graphs": 0,
-    "cells": 0
-   },
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1315
-   },
-   "due": 5305,
-   "pages": 6,
-   "plain": {
-    "dates": 15,
-    "stride": 3,
-    "pages": 376,
-    "empty": 12,
-    "errors": 7,
-    "refused": 7,
-    "sparse": 1,
-    "stopped": null
-   },
-   "tries": 25,
-   "skipped": 5280,
-   "seconds": 1500,
    "success": true
   }
  ]
