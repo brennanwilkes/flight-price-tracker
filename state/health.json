@@ -1,7 +1,76 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-20T01:06:14Z",
+ "lastSuccess": "2026-12-20T02:06:03Z",
  "runs": [
+  {
+   "at": "2026-12-20T02:06:03Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 37,
+   "failed": 0,
+   "cells": 410,
+   "priced": 10,
+   "changes": 10,
+   "errors": [],
+   "plainExtra": [
+    {
+     "at": "2026-12-19T22:05:25Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:24Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-20T01:05:52Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:27Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:33Z",
+     "graphs": 0,
+     "cells": 0
+    }
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 5507,
+   "pages": 6,
+   "plain": {
+    "dates": 10,
+    "stride": 5,
+    "pages": 446,
+    "empty": 397,
+    "errors": 3,
+    "refused": 3,
+    "sparse": 36,
+    "stopped": "page cap 450"
+   },
+   "tries": 75,
+   "deferred": 12,
+   "pauses": 9,
+   "pausedMs": 2280000,
+   "blocks": {
+    "graph": 33,
+    "page": 1,
+    "firstAfterS": 25,
+    "firstAfterTries": 6
+   },
+   "skipped": 5458,
+   "seconds": 1866,
+   "success": true
+  },
   {
    "at": "2026-12-20T01:06:14Z",
    "egress": "vpn",
@@ -1042,51 +1111,6 @@
    "pausedMs": 960000,
    "skipped": 4582,
    "seconds": 1787,
-   "success": true
-  },
-  {
-   "at": "2026-12-19T02:06:37Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 2,
-   "failed": 0,
-   "cells": 141,
-   "priced": 114,
-   "changes": 96,
-   "errors": [],
-   "plainExtra": {
-    "at": "2026-12-19T01:05:39Z",
-    "graphs": 0,
-    "cells": 0
-   },
-   "network": {
-    "checked": 100,
-    "kept": 53,
-    "failed": 2,
-    "routes": 1304
-   },
-   "due": 4581,
-   "pages": 6,
-   "plain": {
-    "dates": 15,
-    "stride": 3,
-    "pages": 30,
-    "empty": 27,
-    "errors": 0,
-    "refused": 0,
-    "stopped": "2 throttled graphs in a row"
-   },
-   "tries": 37,
-   "blocks": {
-    "graph": 28,
-    "page": 0,
-    "firstAfterS": 461,
-    "firstAfterTries": 7
-   },
-   "pauses": 5,
-   "pausedMs": 1080000,
-   "skipped": 4579,
-   "seconds": 1600,
    "success": true
   }
  ]
