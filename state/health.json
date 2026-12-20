@@ -1,7 +1,76 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-20T10:06:02Z",
+ "lastSuccess": "2026-12-20T11:06:00Z",
  "runs": [
+  {
+   "at": "2026-12-20T11:06:00Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 23,
+   "failed": 0,
+   "cells": 433,
+   "priced": 262,
+   "changes": 236,
+   "errors": [],
+   "plainExtra": [
+    {
+     "at": "2026-12-19T22:05:25Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:24Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-20T10:06:16Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:27Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:33Z",
+     "graphs": 0,
+     "cells": 0
+    }
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 5534,
+   "pages": 6,
+   "plain": {
+    "dates": 10,
+    "stride": 5,
+    "pages": 343,
+    "empty": 141,
+    "errors": 26,
+    "refused": 8,
+    "sparse": 15,
+    "stopped": null
+   },
+   "tries": 74,
+   "deferred": 4,
+   "pauses": 9,
+   "pausedMs": 1680000,
+   "blocks": {
+    "graph": 32,
+    "page": 0,
+    "firstAfterS": 20,
+    "firstAfterTries": 6
+   },
+   "skipped": 5492,
+   "seconds": 1503,
+   "success": true
+  },
   {
    "at": "2026-12-20T10:06:02Z",
    "egress": "vpn",
@@ -1317,44 +1386,6 @@
    "tries": 20,
    "skipped": 5271,
    "seconds": 1500,
-   "success": true
-  },
-  {
-   "at": "2026-12-19T11:06:11Z",
-   "egress": "vpn",
-   "control": 1,
-   "ok": 8,
-   "failed": 0,
-   "cells": 180,
-   "priced": 101,
-   "changes": 48,
-   "errors": [],
-   "plainExtra": {
-    "at": "2026-12-19T10:05:56Z",
-    "graphs": 0,
-    "cells": 0
-   },
-   "network": {
-    "checked": 70,
-    "kept": 22,
-    "failed": 7,
-    "routes": 1312
-   },
-   "due": 5247,
-   "pages": 6,
-   "plain": {
-    "dates": 15,
-    "stride": 3,
-    "pages": 181,
-    "empty": 71,
-    "errors": 8,
-    "refused": 4,
-    "sparse": 1,
-    "stopped": "2 throttled graphs in a row"
-   },
-   "tries": 12,
-   "skipped": 5239,
-   "seconds": 1296,
    "success": true
   }
  ]
