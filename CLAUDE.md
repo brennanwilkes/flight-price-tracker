@@ -88,8 +88,15 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   netprobe healthy (0-3 without results); the search IP was throttled all run (netprobe 12-14 of 14
   without results, the helper stopped after 30 pages), while its search runner loaded 388 browser
   searches, all failed. `SEARCH_PAGES=off` (variable) skips the search runner so that IP can rest.
+- Plain stride 5 (`PLAIN_STRIDE=5`, Dec 19 23:05): 448 pages priced 45 graphs a run (stride 3: ~25-29).
+  2 throttled graphs in a row start an 8 min cooldown, then a control page: priced resumes, still empty
+  twice ends the run's plain sweep (before Dec 20 it ended at once: 00:05 stopped after 100 pages on two
+  302s with netprobe healthy all run). Pauses move the pacing clock on, so no catch-up burst follows.
 - A mostly-empty plain graph counts as throttled only if one control page (YVR-ICN) also comes back empty;
-  otherwise it is sparse and marked done. Before this, DLI-BJS-Y-OW (never inlines) headed every run as the
+  otherwise it is sparse: recorded in `state/plain-sparse.json`, left due, and for 7 days handed to the browser
+  (right after the sweep's plain slice) instead of plain slices. Most YYJ business graphs are sparse; the sales
+  order put them first and Dec 20 01:05 got 225 of 248 pages empty (they were marked done, unpriced). Helpers
+  don't write the file. Before this, DLI-BJS-Y-OW (never inlines) headed every run as the
   oldest due graph and stopped plain mode after 30 pages (Dec 19 02:05, 03:05) while netprobe was healthy.
 - `gh run view --log` returns empty for sweep runs; fetch per-job logs with
   `gh api repos/brennanwilkes/flight-price-tracker/actions/jobs/<job id>/logs`.
