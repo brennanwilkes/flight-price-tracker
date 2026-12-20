@@ -101,10 +101,16 @@ const PLAIN_HELPERS = Number(process.env.PLAIN_HELPERS || 0); // slices after th
 // (YYJ business graphs: 225 of 248 pages empty, Dec 20 01:05, as the sales order put them first).
 const PLAIN_SPARSE_DAYS = 7;
 
-/** Due graphs plain pages can price, in order, and those they couldn't lately (state/plain-sparse.json). */
+const PLAIN_PROBE_PAGES = 3;
+const routeOfKey = (k) => k.slice(0, k.indexOf('|'));
+/**
+ * Due graphs plain pages can price, in order, and those they couldn't lately (state/plain-sparse.json).
+ * Sparse is per route: Dec 20 04:05 found DAD-SYX-Y 2d and 11d, SYX-DAD-Y 6-9d, YYJ-SHA-J 16d and 21d one by one.
+ */
 function splitPlain(work, plainSparse, now) {
   const since = new Date(now - PLAIN_SPARSE_DAYS * 864e5).toISOString();
-  const sparse = (q) => (plainSparse[graphKey(q)] ?? '') > since;
+  const routes = new Set(Object.entries(plainSparse).filter(([, at]) => at > since).map(([k]) => routeOfKey(k)));
+  const sparse = (q) => routes.has(q.routeId);
   return { plain: work.filter((q) => !sparse(q)), browser: work.filter(sparse) };
 }
 
@@ -197,7 +203,18 @@ async function plainSweep({ work, run, state, fails, plainSparse, record, observ
     }
     const label = q.tripLen == null ? q.routeId : `${q.routeId} ${q.tripLen}d`;
     run.tries = (run.tries ?? 0) + 1;
-    const r = await plainGraph({ ...q, from: airportsOf(q.from), to: airportsOf(q.to) }, dates, { concurrency: PLAIN_CONCURRENCY, stop: over });
+    const g = { ...q, from: airportsOf(q.from), to: airportsOf(q.to) };
+    // A few spread dates first: an empty probe with the control priced is sparse, without the graph's other pages.
+    const probeDates = Array.from({ length: Math.min(PLAIN_PROBE_PAGES, dates.length) }, (_, i) => dates[Math.floor((dates.length * (i + 0.5)) / PLAIN_PROBE_PAGES)]);
+    const r = await plainGraph(g, probeDates, { concurrency: PLAIN_CONCURRENCY, stop: over });
+    const probeSparse = !r.cells.length && !r.refused && r.empty === probeDates.length && (await controlPriced());
+    if (!probeSparse) {
+      const rest = await plainGraph(g, dates.filter((d) => !probeDates.includes(d)), { concurrency: PLAIN_CONCURRENCY, stop: over });
+      r.cells.push(...rest.cells);
+      r.cells.sort((a, b) => a.out.localeCompare(b.out));
+      for (const k of ['empty', 'errors', 'refused']) r[k] += rest[k];
+      r.lastError = rest.lastError ?? r.lastError;
+    }
     const asked = r.cells.length + r.empty + r.errors;
     p.pages += asked;
     p.empty += r.empty;
@@ -209,11 +226,11 @@ async function plainSweep({ work, run, state, fails, plainSparse, record, observ
     run.changes += changes;
     const min = r.cells.length ? Math.min(...r.cells.map((x) => x.price)) : '-';
     const note = `${r.cells.length}/${asked} priced, min ${min}, ${changes} changed${r.empty ? `, ${r.empty} empty` : ''}${r.errors ? `, ${r.errors} errors (${r.refused} refused; last ${r.lastError})` : ''}`;
-    if (asked < dates.length) { console.log(`${label}: stopped at the budget, ${note}`); run.skipped = (run.skipped ?? 0) + 1; continue; }
+    if (!probeSparse && asked < dates.length) { console.log(`${label}: stopped at the budget, ${note}`); run.skipped = (run.skipped ?? 0) + 1; continue; }
     // A mostly-empty graph is throttling only if a page known to inline rows comes back empty too. Some graphs
     // never inline (DLI-BJS-Y-OW: 0/15 on a healthy IP), and as the oldest due they headed every run and
     // stopped it after 30 pages (Dec 19 02:05, 03:05).
-    const sparse = r.cells.length < PLAIN_MIN_SHARE * asked && !r.refused && r.empty >= r.errors && (await controlPriced());
+    const sparse = probeSparse || (r.cells.length < PLAIN_MIN_SHARE * asked && !r.refused && r.empty >= r.errors && (await controlPriced()));
     if (sparse) {
       // Left due, so the browser gets it this sweep or the next.
       p.sparse = (p.sparse ?? 0) + 1;
@@ -223,7 +240,7 @@ async function plainSweep({ work, run, state, fails, plainSparse, record, observ
     } else if (r.cells.length >= PLAIN_MIN_SHARE * asked) {
       state[graphKey(q)] = observedAt;
       delete fails[graphKey(q)];
-      delete plainSparse[graphKey(q)];
+      for (const k of Object.keys(plainSparse)) if (routeOfKey(k) === q.routeId) delete plainSparse[k];
       run.ok++;
       pausesInARow = 0;
       console.log(`${label}: ${note}`);

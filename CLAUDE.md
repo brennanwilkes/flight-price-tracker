@@ -93,8 +93,11 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   twice ends the run's plain sweep (before Dec 20 it ended at once: 00:05 stopped after 100 pages on two
   302s with netprobe healthy all run). Pauses move the pacing clock on, so no catch-up burst follows.
 - A mostly-empty plain graph counts as throttled only if one control page (YVR-ICN) also comes back empty;
-  otherwise it is sparse: recorded in `state/plain-sparse.json`, left due, and for 7 days handed to the browser
-  (right after the sweep's plain slice) instead of plain slices. Most YYJ business graphs are sparse; the sales
+  otherwise it is sparse: recorded in `state/plain-sparse.json`, left due, and for 7 days every graph of that
+  route goes to the browser (right after the sweep's plain slice) instead of plain slices. Each graph first
+  loads 3 spread dates; all 3 empty with the control priced is sparse without its other pages. The sales order
+  put sparse routes first: Dec 20 00:05-04:05 priced 9, 19, 1, 5, 3 graphs (vs 45 at 23:05 in max-age order),
+  so `SWEEP_ORDER` went back to off until the probe and per-route handoff shipped. Most YYJ business graphs are sparse; the sales
   order put them first and Dec 20 01:05 got 225 of 248 pages empty (they were marked done, unpriced). Helpers
   don't write the file. Before this, DLI-BJS-Y-OW (never inlines) headed every run as the
   oldest due graph and stopped plain mode after 30 pages (Dec 19 02:05, 03:05) while netprobe was healthy.
