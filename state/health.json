@@ -1,7 +1,77 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-20T18:29:54Z",
+ "lastSuccess": "2026-12-20T19:19:05Z",
  "runs": [
+  {
+   "at": "2026-12-20T19:19:05Z",
+   "egress": "vpn",
+   "control": 4,
+   "ok": 25,
+   "failed": 0,
+   "cells": 577,
+   "priced": 470,
+   "changes": 459,
+   "errors": [],
+   "plainExtra": [
+    {
+     "at": "2026-12-19T22:05:25Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:24Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-20T18:29:07Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:27Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:33Z",
+     "graphs": 0,
+     "cells": 0
+    }
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 5345,
+   "pages": 6,
+   "plain": {
+    "dates": 10,
+    "stride": 5,
+    "pages": 255,
+    "empty": 87,
+    "errors": 7,
+    "refused": 4,
+    "cooldowns": 1,
+    "sparse": 3,
+    "stopped": null
+   },
+   "tries": 66,
+   "deferred": 4,
+   "pauses": 10,
+   "pausedMs": 1920000,
+   "blocks": {
+    "graph": 33,
+    "page": 0,
+    "firstAfterS": 17,
+    "firstAfterTries": 6
+   },
+   "skipped": 5313,
+   "seconds": 1504,
+   "success": true
+  },
   {
    "at": "2026-12-20T18:29:54Z",
    "egress": "vpn",
@@ -1531,43 +1601,6 @@
    "tries": 29,
    "skipped": 5335,
    "seconds": 1275,
-   "success": true
-  },
-  {
-   "at": "2026-12-19T19:05:52Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 30,
-   "failed": 0,
-   "cells": 450,
-   "priced": 443,
-   "changes": 175,
-   "errors": [],
-   "plainExtra": {
-    "at": "2026-12-19T18:05:43Z",
-    "graphs": 0,
-    "cells": 0
-   },
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1315
-   },
-   "due": 5390,
-   "pages": 6,
-   "plain": {
-    "dates": 15,
-    "stride": 3,
-    "pages": 450,
-    "empty": 0,
-    "errors": 7,
-    "refused": 7,
-    "stopped": "page cap 450"
-   },
-   "tries": 30,
-   "skipped": 5360,
-   "seconds": 1324,
    "success": true
   }
  ]
