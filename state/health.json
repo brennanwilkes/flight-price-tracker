@@ -1,7 +1,75 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-19T23:05:52Z",
+ "lastSuccess": "2026-12-20T00:06:03Z",
  "runs": [
+  {
+   "at": "2026-12-20T00:06:03Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 9,
+   "failed": 0,
+   "cells": 160,
+   "priced": 138,
+   "changes": 86,
+   "errors": [],
+   "plainExtra": [
+    {
+     "at": "2026-12-19T22:05:25Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:24Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T23:06:00Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:27Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:33Z",
+     "graphs": 0,
+     "cells": 0
+    }
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 5486,
+   "pages": 6,
+   "plain": {
+    "dates": 10,
+    "stride": 5,
+    "pages": 100,
+    "empty": 17,
+    "errors": 5,
+    "refused": 3,
+    "stopped": "2 throttled graphs in a row"
+   },
+   "tries": 50,
+   "blocks": {
+    "graph": 37,
+    "page": 2,
+    "firstAfterS": 17,
+    "firstAfterTries": 6
+   },
+   "pauses": 8,
+   "pausedMs": 2040000,
+   "deferred": 16,
+   "skipped": 5461,
+   "seconds": 1749,
+   "success": true
+  },
   {
    "at": "2026-12-19T23:05:52Z",
    "egress": "vpn",
@@ -987,38 +1055,6 @@
    "tries": 20,
    "skipped": 4562,
    "seconds": 1300,
-   "success": true
-  },
-  {
-   "at": "2026-12-19T00:05:54Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 20,
-   "failed": 0,
-   "cells": 300,
-   "priced": 256,
-   "changes": 187,
-   "errors": [],
-   "network": {
-    "checked": 100,
-    "kept": 66,
-    "failed": 3,
-    "routes": 1301
-   },
-   "due": 4570,
-   "pages": 6,
-   "plain": {
-    "dates": 15,
-    "stride": 3,
-    "pages": 300,
-    "empty": 38,
-    "errors": 6,
-    "refused": 5,
-    "stopped": "page cap 300"
-   },
-   "tries": 20,
-   "skipped": 4550,
-   "seconds": 1292,
    "success": true
   }
  ]
