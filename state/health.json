@@ -1,7 +1,78 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-21T13:05:57Z",
+ "lastSuccess": "2026-12-21T14:06:03Z",
  "runs": [
+  {
+   "at": "2026-12-21T14:06:03Z",
+   "egress": "vpn",
+   "control": 5,
+   "ok": 41,
+   "failed": 1,
+   "cells": 443,
+   "priced": 358,
+   "changes": 299,
+   "errors": [
+    "YYJ-BKK-J-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights One way 1 Business Search Flexible? Discover the best flight deals with AI Describ"
+   ],
+   "plainExtra": [
+    {
+     "at": "2026-12-19T22:05:25Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:24Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-21T13:05:53Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:27Z",
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:33Z",
+     "graphs": 0,
+     "cells": 0
+    }
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 4887,
+   "pages": 6,
+   "plain": {
+    "dates": 10,
+    "stride": 5,
+    "pages": 448,
+    "empty": 81,
+    "errors": 4,
+    "refused": 3,
+    "sparse": 2,
+    "stopped": null
+   },
+   "tries": 79,
+   "blocks": {
+    "graph": 33,
+    "page": 0,
+    "firstAfterS": 34,
+    "firstAfterTries": 6
+   },
+   "pauses": 7,
+   "pausedMs": 2160000,
+   "deferred": 9,
+   "skipped": 4834,
+   "seconds": 1938,
+   "success": true
+  },
   {
    "at": "2026-12-21T13:05:57Z",
    "egress": "vpn",
@@ -1599,76 +1670,6 @@
    "deferred": 9,
    "skipped": 5379,
    "seconds": 1860,
-   "success": true
-  },
-  {
-   "at": "2026-12-20T14:06:05Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 35,
-   "failed": 0,
-   "cells": 630,
-   "priced": 481,
-   "changes": 461,
-   "errors": [],
-   "plainExtra": [
-    {
-     "at": "2026-12-19T22:05:25Z",
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:24Z",
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-20T13:05:44Z",
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:27Z",
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:33Z",
-     "graphs": 0,
-     "cells": 0
-    }
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1315
-   },
-   "due": 5452,
-   "pages": 6,
-   "plain": {
-    "dates": 10,
-    "stride": 5,
-    "pages": 402,
-    "empty": 123,
-    "errors": 11,
-    "refused": 9,
-    "sparse": 13,
-    "stopped": null
-   },
-   "tries": 79,
-   "blocks": {
-    "graph": 30,
-    "page": 0,
-    "firstAfterS": 25,
-    "firstAfterTries": 6
-   },
-   "pauses": 6,
-   "pausedMs": 1920000,
-   "deferred": 5,
-   "skipped": 5399,
-   "secondOk": 4,
-   "seconds": 1886,
    "success": true
   }
  ]
