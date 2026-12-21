@@ -1,7 +1,7 @@
 'use strict';
 /* Fare lookups for the trip builder, read from the data branch's routes/<ID>/current.json files
- * (src/store/routes.js). A cell not re-seen within twice its graph's max age (≥ 48 h,
- * sweep/plan.js) is dropped: Google stopped listing it, or the sweep for it keeps failing; either
+ * (src/store/routes.js). A cell not re-seen within twice its graph's max age (at
+ * least config staleMinHours, sweep/plan.js) is dropped: Google stopped listing it, or the sweep for it keeps failing; either
  * way it's not a price to show.
  *
  * `checked`: listed prices from recent flight checks (fareKey → price, build-trips.js), which

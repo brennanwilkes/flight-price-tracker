@@ -5,6 +5,7 @@
   "longCabins": ["J", "Y"],
   "budgetMinutes": 25,
   "networkPerSweep": 100,
+  "staleMinHours": 240,
   "tiers": [
     { "kind": "long", "homes": ["YVR"], "cities": "core", "lengths": [14, 17, 21], "oneWay": true, "maxAgeHours": 2 },
     { "kind": "long", "homes": ["YVR"], "cities": "core", "lengths": [15, 16, 18, 19, 20], "cabins": ["J"], "maxAgeHours": 2 },

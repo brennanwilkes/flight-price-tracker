@@ -123,10 +123,16 @@ function focusCities(focus) {
   return out;
 }
 
-/** Hours after which a graph's cells are too old to build trips from: twice its max age, ≥ 48 h. */
+/**
+ * Hours after which a graph's cells are too old to build trips from: twice its max age, at least
+ * config.staleMinHours. That was 48 h until Google refused most graphs (Dec 16 2026 on): ~45 graphs an
+ * hour of ~5,700 take 5+ days, so the cutoff emptied the board (1,000,000 trips planned → 1,300, Dec 20).
+ * Prices only plan trips (a shown one costs what its flights were listed at); 10 days old they are off by
+ * 1.1% at the median, 66-71% within 5% (Nov 30-Dec 15 history; 48 h: 86-92%).
+ */
 function staleAfterHours(config, network) {
   const m = new Map(allGraphs(config, network).map((g) => [key(g), g.maxAgeHours]));
-  return (routeId, tripLen) => Math.max(48, 2 * (m.get(`${routeId}|${tripLen ?? 0}`) ?? 24));
+  return (routeId, tripLen) => Math.max(config.staleMinHours, 2 * (m.get(`${routeId}|${tripLen ?? 0}`) ?? 24));
 }
 
 module.exports = { allGraphs, planSweep, staleAfterHours, graphKey: key };

@@ -66,7 +66,8 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   (netprobe 7 without results, warm fetches 35% empty); watch those two before raising the cap.
   Bursts throttle too: Dec 18 23:05 (2 at once) priced 22 graphs, then throttled at ~330 pages in 3 min, and
   netprobe / warm fetches stayed bad ~30 min. `PLAIN_PAGES_PER_MIN` (variable) paces plain graphs over the run.
-- Each IP has its own plain budget. `PLAIN_HELPERS=1` (repo variable): the `search` job also runs
+- Each IP has its own plain budget. `PLAIN_HELPERS=1` (repo variable; deleted Dec 21: 0 graphs priced in 41 runs
+  on the throttled search IP; set it again with a new `PROTONVPN_WG_CONF_SEARCH`): the `search` job also runs
   `sweep.js --plain-slice 1` on its IP, pricing the due graphs right after the sweep's own plain slice
   (PLAIN_MAX_PAGES' worth each). `PLAIN_DIRECT_SLICES` (variable, e.g. `[2,3,4,5]`) adds the `plain`
   matrix job: one helper per slice on the runner's own Azure IP, no VPN (public repo, free minutes);
@@ -92,8 +93,9 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   2 throttled graphs in a row start an 8 min cooldown, then a control page: priced resumes, still empty
   twice ends the run's plain sweep (before Dec 20 it ended at once: 00:05 stopped after 100 pages on two
   302s with netprobe healthy all run). Pauses move the pacing clock on, so no catch-up burst follows.
-- A mostly-empty plain graph counts as throttled only if one control page (YVR-ICN) also comes back empty;
-  otherwise it is sparse: recorded in `state/plain-sparse.json`, left due, and for 7 days every graph of that
+- A plain graph under half priced counts as throttled only if two control pages (YVR-ICN, a week apart) are empty
+  too, or most of its misses were refusals (since Dec 21; one 302 used to be enough, and pauses took 357 s a run).
+  Otherwise 20%+ priced is `thin`, done; less is sparse: recorded in `state/plain-sparse.json`, left due, and for 7 days every graph of that
   route goes to the browser (right after the sweep's plain slice) instead of plain slices. Each graph first
   loads 3 spread dates; all 3 empty with the control priced is sparse without its other pages. The sales order
   put sparse routes first: Dec 20 00:05-04:05 priced 9, 19, 1, 5, 3 graphs (vs 45 at 23:05 in max-age order),
@@ -101,6 +103,12 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   order put them first and Dec 20 01:05 got 225 of 248 pages empty (they were marked done, unpriced). Helpers
   don't write the file. Before this, DLI-BJS-Y-OW (never inlines) headed every run as the
   oldest due graph and stopped plain mode after 30 pages (Dec 19 02:05, 03:05) while netprobe was healthy.
+- Trips planned is the health number (`N trips planned` in the sweep log): ~1,000,000 before Dec 16, 1,300 on
+  Dec 20, ~30k on Dec 21, with every run green. Cause: cells older than 48 h were dropped (`staleAfterHours`)
+  while ~45 graphs an hour of ~5,700 take 5+ days to go round. `staleMinHours` in `config/sweep.json` is 240
+  since Dec 21 (graph prices only plan trips; shown prices come from searches). Prices from before Dec 16 run
+  out ~Dec 24-26: after that the board rests on what plain pages refresh (every 5th date, to ~300 days out).
+  Lower it again once graphs are refreshed within 2 days.
 - `gh run view --log` returns empty for sweep runs; fetch per-job logs with
   `gh api repos/brennanwilkes/flight-price-tracker/actions/jobs/<job id>/logs`.
 - The repo is ~7.6 GB of history (hourly data commits); clone with `--depth 1`.

@@ -102,6 +102,12 @@ const PLAIN_HELPERS = Number(process.env.PLAIN_HELPERS || 0); // slices after th
 const PLAIN_SPARSE_DAYS = 7;
 
 const PLAIN_PROBE_PAGES = 3;
+// Below PLAIN_MIN_SHARE but with the control priced, a graph with this share priced is done: that's what
+// its pages inline (benching its whole route lost OSA-DAD-Y, 110 of 150 pages priced, Dec 20-21).
+const PLAIN_THIN_SHARE = 0.2;
+// Days after the control's usual date its page is also tried before a graph counts as throttled: one empty
+// or refused page used to be enough, and pauses took 357 s a run (Dec 20-21), a quarter of the scrape.
+const PLAIN_CONTROL_OFFSETS = [0, 7];
 const routeOfKey = (k) => k.slice(0, k.indexOf('|'));
 /**
  * Due graphs plain pages can price, in order, and those they couldn't lately (state/plain-sparse.json).
@@ -166,8 +172,9 @@ async function plainControl(c, start) {
 
 /**
  * The due graphs from plain pages, one graph at a time, PLAIN_CONCURRENCY pages at once. A graph
- * with fewer than PLAIN_MIN_SHARE of its pages priced isn't done: refused or throttled by Google, due again
- * next sweep (and new graphs paused, as the browser path does); otherwise a failure (graph-fails).
+ * with fewer than PLAIN_MIN_SHARE of its pages priced is throttled (due again next sweep, new graphs paused,
+ * as the browser path does) if the control pages are empty too or most of its misses were refusals; else
+ * done if PLAIN_THIN_SHARE priced, sparse if not. Mostly errors: a failure (graph-fails).
  */
 async function plainSweep({ work, run, state, fails, plainSparse, record, observedAt, t0, budget, window: w, control }) {
   const dates = plainDates(w.start, w.end, Date.now(), PLAIN_STRIDE);
@@ -181,8 +188,12 @@ async function plainSweep({ work, run, state, fails, plainSparse, record, observ
   // Paused time moves the pacing clock on, so the pages after a pause aren't sent as a catch-up burst.
   const pause = async (ms) => { const w = Math.min(ms, Math.max(0, budget - (Date.now() - t0))); await sleep(w); tp += w; };
   const controlPriced = async () => {
-    p.pages++;
-    return (await plainGraph({ ...control, from: airportsOf(control.from), to: airportsOf(control.to) }, [addDays(observedAt.slice(0, 10), control.daysOut)], { concurrency: 1, stop: () => false })).cells.length > 0;
+    for (const offset of PLAIN_CONTROL_OFFSETS) {
+      p.pages++;
+      const r = await plainGraph({ ...control, from: airportsOf(control.from), to: airportsOf(control.to) }, [addDays(observedAt.slice(0, 10), control.daysOut + offset)], { concurrency: 1, stop: () => false });
+      if (r.cells.length) return true;
+    }
+    return false;
   };
   for (const q of work) {
     if (!stopped && p.pages + dates.length > PLAIN_MAX_PAGES) stopped = `page cap ${PLAIN_MAX_PAGES}`;
@@ -230,26 +241,30 @@ async function plainSweep({ work, run, state, fails, plainSparse, record, observ
     // A mostly-empty graph is throttling only if a page known to inline rows comes back empty too. Some graphs
     // never inline (DLI-BJS-Y-OW: 0/15 on a healthy IP), and as the oldest due they headed every run and
     // stopped it after 30 pages (Dec 19 02:05, 03:05).
-    const sparse = probeSparse || (r.cells.length < PLAIN_MIN_SHARE * asked && !r.refused && r.empty >= r.errors && (await controlPriced()));
-    if (sparse) {
+    const enough = r.cells.length >= PLAIN_MIN_SHARE * asked;
+    const refused = r.refused * 2 > r.empty + r.errors;
+    const failed = !enough && !refused && r.errors - r.refused > r.empty + r.refused;
+    const inlines = probeSparse || (!enough && !refused && !failed && (await controlPriced()));
+    const thin = inlines && r.cells.length >= PLAIN_THIN_SHARE * asked;
+    if (inlines && !thin) {
       // Left due, so the browser gets it this sweep or the next.
       p.sparse = (p.sparse ?? 0) + 1;
       plainSparse[graphKey(q)] = observedAt;
       pausesInARow = 0;
       console.log(`${label}: sparse (a control page priced, so not throttled), left to the browser for ${PLAIN_SPARSE_DAYS} d: ${note}`);
-    } else if (r.cells.length >= PLAIN_MIN_SHARE * asked) {
+    } else if (enough || thin) {
       state[graphKey(q)] = observedAt;
       delete fails[graphKey(q)];
       for (const k of Object.keys(plainSparse)) if (routeOfKey(k) === q.routeId) delete plainSparse[k];
       run.ok++;
       pausesInARow = 0;
-      console.log(`${label}: ${note}`);
-    } else if (r.refused || r.empty >= r.errors) {
+      console.log(`${label}: ${thin ? 'thin (a control page priced, so not throttled), done: ' : ''}${note}`);
+    } else if (!failed) {
       run.deferred = (run.deferred ?? 0) + 1;
       const ms = BURST_PAUSES_MS[Math.min(pausesInARow++, BURST_PAUSES_MS.length - 1)];
       run.pauses = (run.pauses ?? 0) + 1;
       run.pausedMs = (run.pausedMs ?? 0) + ms;
-      console.log(`${label}: ${r.refused ? 'refused' : 'throttled (rows not inlined)'}, due again next sweep; new graphs paused ${ms / 1000} s: ${note}`);
+      console.log(`${label}: ${refused ? 'refused' : 'throttled (rows not inlined)'}, due again next sweep; new graphs paused ${ms / 1000} s: ${note}`);
       if (pausesInARow < PLAIN_STOP_AFTER) await pause(ms);
     } else {
       run.failed++;
@@ -338,6 +353,7 @@ async function main() {
       }
       const { start: wStart, end: wEnd } = config.window;
       const focus = arg('focus')?.split(',').filter((c) => /^[A-Z]{3}$/.test(c)) ?? [];
+      let forPlain = null; // both: the plain sweep's graphs, the browser taking the rest of `work`
       let work = planSweep(config, state, network, Date.now(), only, fails, focus, sales);
       console.log(`plan: ${work.length} due, ${sales ? 'sales order (state/sales.json)' : 'max-age order'}`);
       if (SOURCE !== 'graph') {
@@ -347,7 +363,11 @@ async function main() {
         const { plain, browser } = splitPlain(work, plainSparse, Date.now());
         if (helpers) console.log(`plain helpers: plain graphs ${n + 1}-${n * (helpers + 1)} of ${plain.length} left to them`);
         console.log(`plain-sparse: ${browser.length} due graphs left to the browser (plain pages empty within ${PLAIN_SPARSE_DAYS} d)`);
-        work = [...plain.slice(0, n), ...browser, ...plain.slice(n * (helpers + 1))];
+        // A third more graphs than the page cap covers: sparse ones take 4-5 pages, not a graph's worth, and
+        // runs ended out of graphs (408 of 450 pages, Dec 21 17:05). Helpers' slices start at n, so none with them.
+        const take = helpers ? n : Math.ceil(n * 4 / 3);
+        forPlain = plain.slice(0, take);
+        work = [...forPlain, ...browser, ...plain.slice(helpers ? n * (helpers + 1) : take)];
       }
       if (focus.length) console.log(`focus (an opened deal alert): ${focus.join(', ')}; ${work.filter((g) => g.focus).length} graphs first`);
       run.due = work.length;
@@ -410,10 +430,10 @@ async function main() {
         else {
           // Both at once on their own graphs: the plain pages are paced, so the browser waiting for them
           // left it ~1 graph a run (Dec 19), and graph RPCs don't use up the IP's plain budget.
-          const n = plainSliceSize(config.window);
+          const n = forPlain.length;
           console.log(`both: plain pages take graphs 1-${n}, the browser ${n + 1}-${work.length} beside them`);
           await Promise.all([
-            plainSweep({ work: work.slice(0, n), run, state, fails, plainSparse, record, observedAt, t0, budget, window: config.window, control: config.control }),
+            plainSweep({ work: forPlain, run, state, fails, plainSparse, record, observedAt, t0, budget, window: config.window, control: config.control }),
             pool(work.slice(n), run.pages, (q) => graph(q, false)),
           ]);
         }

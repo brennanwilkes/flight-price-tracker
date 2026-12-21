@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { planSweep, graphKey, allGraphs } = require('../scraper/src/sweep/plan');
+const { planSweep, graphKey, allGraphs, staleAfterHours } = require('../scraper/src/sweep/plan');
 
 const config = {
   origins: ['YVR'], core: ['ICN'], longCabins: ['Y'],
@@ -43,4 +43,10 @@ test('planSweep with sales: hours since scraped × √(CAD of sales + 50), acros
   assert.deepStrictEqual(order({ 'YVR-ICN-Y|14': 150 }), ['YVR-ICN-Y', 'YVR-TYO-Y'], '10 h × √200 beats 16 h × √50');
   assert.deepStrictEqual(order({ 'YVR-ICN-Y|14': 50 }), ['YVR-TYO-Y', 'YVR-ICN-Y'], '10 h × √100 loses to 16 h × √50');
   assert.deepStrictEqual(planSweep(cfg, fresh, { pairs: {} }, now, null, {}, [], {}), [], 'fresh: nothing due');
+});
+
+test('staleAfterHours: twice the max age, never under config.staleMinHours', () => {
+  const hours = (maxAgeHours) => staleAfterHours({ ...config, staleMinHours: 240, tiers: [{ ...config.tiers[0], maxAgeHours }] }, { pairs: {} })('YVR-ICN-Y', 14);
+  assert.strictEqual(hours(2), 240);
+  assert.strictEqual(hours(150), 300);
 });
