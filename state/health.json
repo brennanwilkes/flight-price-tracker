@@ -1,7 +1,52 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-22T09:06:41Z",
+ "lastSuccess": "2026-12-22T10:06:36Z",
  "runs": [
+  {
+   "at": "2026-12-22T10:06:36Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 43,
+   "failed": 1,
+   "cells": 500,
+   "priced": 402,
+   "changes": 344,
+   "errors": [
+    "YYJ-DPS-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Business Search Flexible? Discover the best flight deals with AI Desc"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 4330,
+   "pages": 6,
+   "plain": {
+    "dates": 10,
+    "stride": 5,
+    "pages": 451,
+    "empty": 89,
+    "errors": 9,
+    "refused": 8,
+    "sparse": 4,
+    "stopped": "page cap 450"
+   },
+   "tries": 80,
+   "blocks": {
+    "graph": 32,
+    "page": 0,
+    "firstAfterS": 28,
+    "firstAfterTries": 6
+   },
+   "pauses": 5,
+   "pausedMs": 1800000,
+   "skipped": 4276,
+   "deferred": 6,
+   "secondOk": 1,
+   "seconds": 1895,
+   "success": true
+  },
   {
    "at": "2026-12-22T09:06:41Z",
    "egress": "vpn",
@@ -1277,75 +1322,6 @@
    "deferred": 4,
    "skipped": 4926,
    "seconds": 1502,
-   "success": true
-  },
-  {
-   "at": "2026-12-21T10:06:11Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 36,
-   "failed": 0,
-   "cells": 555,
-   "priced": 467,
-   "changes": 402,
-   "errors": [],
-   "plainExtra": [
-    {
-     "at": "2026-12-19T22:05:25Z",
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:24Z",
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-21T09:05:49Z",
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:27Z",
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:33Z",
-     "graphs": 0,
-     "cells": 0
-    }
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1315
-   },
-   "due": 4998,
-   "pages": 6,
-   "plain": {
-    "dates": 10,
-    "stride": 5,
-    "pages": 382,
-    "empty": 67,
-    "errors": 10,
-    "refused": 8,
-    "sparse": 3,
-    "stopped": null
-   },
-   "tries": 87,
-   "blocks": {
-    "graph": 45,
-    "page": 0,
-    "firstAfterS": 26,
-    "firstAfterTries": 6
-   },
-   "pauses": 10,
-   "pausedMs": 1800000,
-   "deferred": 3,
-   "skipped": 4956,
-   "seconds": 1565,
    "success": true
   }
  ]
