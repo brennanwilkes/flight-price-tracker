@@ -1,7 +1,50 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-22T03:06:37Z",
+ "lastSuccess": "2026-12-22T04:06:16Z",
  "runs": [
+  {
+   "at": "2026-12-22T04:06:16Z",
+   "egress": "vpn",
+   "control": 6,
+   "ok": 43,
+   "failed": 0,
+   "cells": 498,
+   "priced": 422,
+   "changes": 358,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 4513,
+   "pages": 6,
+   "plain": {
+    "dates": 10,
+    "stride": 5,
+    "pages": 449,
+    "empty": 71,
+    "errors": 5,
+    "refused": 4,
+    "sparse": 3,
+    "stopped": "page cap 450"
+   },
+   "tries": 80,
+   "blocks": {
+    "graph": 33,
+    "page": 0,
+    "firstAfterS": 20,
+    "firstAfterTries": 7
+   },
+   "pauses": 6,
+   "pausedMs": 1920000,
+   "deferred": 8,
+   "skipped": 4459,
+   "secondOk": 1,
+   "seconds": 1957,
+   "success": true
+  },
   {
    "at": "2026-12-22T03:06:37Z",
    "egress": "vpn",
@@ -1439,75 +1482,6 @@
    },
    "skipped": 5099,
    "seconds": 1503,
-   "success": true
-  },
-  {
-   "at": "2026-12-21T04:06:21Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 24,
-   "failed": 0,
-   "cells": 324,
-   "priced": 199,
-   "changes": 156,
-   "errors": [],
-   "plainExtra": [
-    {
-     "at": "2026-12-19T22:05:33Z",
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:27Z",
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:25Z",
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:24Z",
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-21T03:05:54Z",
-     "graphs": 0,
-     "cells": 0
-    }
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1315
-   },
-   "due": 5158,
-   "pages": 6,
-   "plain": {
-    "dates": 10,
-    "stride": 5,
-    "pages": 341,
-    "empty": 116,
-    "errors": 9,
-    "refused": 8,
-    "sparse": 10,
-    "stopped": null
-   },
-   "tries": 64,
-   "deferred": 4,
-   "pauses": 8,
-   "pausedMs": 1800000,
-   "blocks": {
-    "graph": 26,
-    "page": 0,
-    "firstAfterS": 25,
-    "firstAfterTries": 6
-   },
-   "skipped": 5120,
-   "seconds": 1502,
    "success": true
   }
  ]
