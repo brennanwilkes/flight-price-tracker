@@ -14,6 +14,10 @@ test('listed prices from flight checks replace the graph prices they were checke
     fs.mkdirSync(path.join(dir, 'routes', id), { recursive: true });
     fs.writeFileSync(path.join(dir, 'routes', id, 'current.json'), JSON.stringify(cells));
   };
+  fs.mkdirSync(path.join(dir, 'state'));
+  fs.writeFileSync(path.join(dir, 'state', 'network.json'), JSON.stringify({ pairs: { 'BKK-HAN': {}, 'BKK-CNX': {} } }));
+  put('BKK-CNX-Y-OW', { '2027-09-03|0': { ret: null, price: 50, seen } });
+  put('YYJ-BKK-J', { '2027-09-01|14': { ret: '2027-09-15', price: 3000, seen } });
   put('BKK-HAN-Y-OW', { '2027-09-03|0': { ret: null, price: 138, seen }, '2027-09-10|0': { ret: null, price: 138, seen } });
   put('YVR-BKK-J', { '2027-09-01|14': { ret: '2027-09-15', price: 5000, seen } });
   const hop = { kind: 'ow', from: 'BKK', to: 'HAN', cabin: 'Y', date: '2027-09-03' };
@@ -23,6 +27,8 @@ test('listed prices from flight checks replace the graph prices they were checke
   assert.strictEqual(fares.hop('BKK', 'HAN', '2027-09-03'), 232);
   assert.strictEqual(fares.hop('BKK', 'HAN', '2027-09-10'), 138);
   assert.strictEqual(fares.hop('BKK', 'HAN', '2027-09-20'), null); // no graph price: not a fare to add
+  assert.strictEqual(fares.hop('BKK', 'CNX', '2027-09-03'), null, 'a hop the config does not ask for');
+  assert.deepStrictEqual(fares.roundTrip('YYJ', 'BKK', 'J', '2027-09-01'), [], 'a home the config does not ask for');
   assert.deepStrictEqual(fares.roundTrip('YVR', 'BKK', 'J', '2027-09-01'), [{ ret: '2027-09-15', price: 4800 }]);
   assert.strictEqual(fareOf(fares, fareKey(rt)), 4800);
 

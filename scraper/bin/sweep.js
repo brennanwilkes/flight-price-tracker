@@ -4,7 +4,8 @@
  * hops and Asia round trips, each graph refreshed by its tier's max age, the most overdue first,
  * until the time budget runs out (the rest waits for the next sweep). Before that, a slice of the
  * hop network is re-checked (src/network). State: state/graphs.json, state/graph-fails.json,
- * state/network.json.
+ * state/network.json, state/plain-offset.json ({ '<routeId>|<tripLen>': days into the window its last
+ * plain dates started }; the next visit starts a day later, so PLAIN_STRIDE visits cover every date).
  *
  *   node scraper/bin/sweep.js --data <dataDir> [--egress vpn|direct] [--routes YVR-ICN,ICN-DAD]
  *
@@ -30,7 +31,7 @@ const zlib = require('node:zlib');
 const config = require('../config/sweep.json');
 const { bgrTally, isBlock, Blocked, openBrowser, priceGraph, shoppingResults, addDays } = require('../src/gflights/browser');
 const { recordCells, readJson, writeJson } = require('../src/store/routes');
-const { planSweep, graphKey } = require('../src/sweep/plan');
+const { planSweep, networkPairs, graphKey } = require('../src/sweep/plan');
 const { countSales } = require('../src/sweep/sales');
 const { plainGraph, plainDates } = require('../src/sweep/plain');
 const { planNetwork, checkPairs, routesOf } = require('../src/network');
@@ -41,7 +42,7 @@ const HEALTH_RUNS_HOURS = 24; // sweeps kept in state/health.json (the newest al
 const CONCURRENCY = Number(process.env.SWEEP_CONCURRENCY || 3); // pages open at once
 // While a big backlog builds up (new graphs' first scrapes), more pages at once and a bigger hop
 // network slice until every pair has been checked once; both back to normal by themselves.
-const BACKLOG = 400;
+const BACKLOG = 200;
 const CONCURRENCY_BACKLOG = 6;
 
 /** Run `fn` over `items` with at most `n` in flight. */
@@ -120,6 +121,9 @@ function splitPlain(work, plainSparse, now) {
   return { plain: work.filter((q) => !sparse(q)), browser: work.filter(sparse) };
 }
 
+/** Days into the window a graph's plain dates start this visit. */
+const nextOffset = (plainOffset, k) => (plainOffset[k] === undefined ? 0 : (plainOffset[k] + 1) % PLAIN_STRIDE);
+
 /** Graphs in one plain slice: PLAIN_MAX_PAGES' worth. */
 const plainSliceSize = (w) => Math.floor(PLAIN_MAX_PAGES / plainDates(w.start, w.end, Date.now(), PLAIN_STRIDE).length);
 
@@ -127,7 +131,7 @@ const plainSliceSize = (w) => Math.floor(PLAIN_MAX_PAGES / plainDates(w.start, w
  * A plain helper's graphs (--plain-out) into the data: a graph refreshed since (state newer) is skipped,
  * and so is a cell seen since, so an old file applied again changes nothing.
  */
-function applyPlainExtra(file, dataDir, state, fails) {
+function applyPlainExtra(file, dataDir, state, fails, plainOffset) {
   const x = JSON.parse(zlib.gunzipSync(fs.readFileSync(file)));
   let graphs = 0;
   let cells = 0;
@@ -137,6 +141,7 @@ function applyPlainExtra(file, dataDir, state, fails) {
     const fresh = g.cells.filter((c) => (current[`${c.out}|${g.tripLen}`]?.seen ?? '') < x.at);
     recordCells(dataDir, g.routeId, g.tripLen, fresh, { observedAt: x.at, egress: x.egress });
     state[g.key] = x.at;
+    plainOffset[g.key] = g.offset;
     delete fails[g.key];
     graphs++;
     cells += fresh.length;
@@ -176,10 +181,11 @@ async function plainControl(c, start) {
  * as the browser path does) if the control pages are empty too or most of its misses were refusals; else
  * done if PLAIN_THIN_SHARE priced, sparse if not. Mostly errors: a failure (graph-fails).
  */
-async function plainSweep({ work, run, state, fails, plainSparse, record, observedAt, t0, budget, window: w, control }) {
-  const dates = plainDates(w.start, w.end, Date.now(), PLAIN_STRIDE);
-  const p = (run.plain = { dates: dates.length, stride: PLAIN_STRIDE, pages: 0, empty: 0, errors: 0, refused: 0 });
-  console.log(`plain graphs: ${dates.length} departure dates each (${dates[0]} to ${dates.at(-1)}, every ${PLAIN_STRIDE} d), ${PLAIN_CONCURRENCY} pages at once, at most ${PLAIN_MAX_PAGES} pages${PLAIN_PAGES_PER_MIN ? `, ${PLAIN_PAGES_PER_MIN} a minute` : ''}`);
+async function plainSweep({ work, run, state, fails, plainSparse, plainOffset, record, observedAt, t0, budget, window: w, control }) {
+  const allDates = plainDates(w.start, w.end, Date.now(), 1);
+  const perGraph = Math.ceil(allDates.length / PLAIN_STRIDE);
+  const p = (run.plain = { dates: perGraph, stride: PLAIN_STRIDE, pages: 0, empty: 0, errors: 0, refused: 0 });
+  console.log(`plain graphs: up to ${perGraph} departure dates each (${allDates[0]} to ${allDates.at(-1)}, every ${PLAIN_STRIDE} d, starting a day later each visit), ${PLAIN_CONCURRENCY} pages at once, at most ${PLAIN_MAX_PAGES} pages${PLAIN_PAGES_PER_MIN ? `, ${PLAIN_PAGES_PER_MIN} a minute` : ''}`);
   let tp = Date.now();
   let pausesInARow = 0;
   let cooldowns = 0;
@@ -196,6 +202,8 @@ async function plainSweep({ work, run, state, fails, plainSparse, record, observ
     return false;
   };
   for (const q of work) {
+    const offset = nextOffset(plainOffset, graphKey(q));
+    const dates = plainDates(w.start, w.end, Date.now(), PLAIN_STRIDE, offset);
     if (!stopped && p.pages + dates.length > PLAIN_MAX_PAGES) stopped = `page cap ${PLAIN_MAX_PAGES}`;
     while (!stopped && !over() && pausesInARow >= PLAIN_STOP_AFTER) {
       if (cooldowns >= PLAIN_COOLDOWNS) { stopped = `${pausesInARow} throttled graphs in a row, still throttled after ${cooldowns} cooldowns`; break; }
@@ -254,6 +262,7 @@ async function plainSweep({ work, run, state, fails, plainSparse, record, observ
       console.log(`${label}: sparse (a control page priced, so not throttled), left to the browser for ${PLAIN_SPARSE_DAYS} d: ${note}`);
     } else if (enough || thin) {
       state[graphKey(q)] = observedAt;
+      plainOffset[graphKey(q)] = offset;
       delete fails[graphKey(q)];
       for (const k of Object.keys(plainSparse)) if (routeOfKey(k) === q.routeId) delete plainSparse[k];
       run.ok++;
@@ -293,11 +302,13 @@ async function main() {
   const sales = readJson(salesFile, null);
   const plainSparseFile = path.join(dataDir, 'state', 'plain-sparse.json');
   const plainSparse = readJson(plainSparseFile, {});
+  const plainOffsetFile = path.join(dataDir, 'state', 'plain-offset.json');
+  const plainOffset = readJson(plainOffsetFile, {});
   const observedAt = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
   const t0 = Date.now();
   const run = { at: observedAt, egress, control: null, ok: 0, failed: 0, cells: 0, priced: 0, changes: 0, errors: [] };
   const extras = (arg('plain-in') ?? '').split(',').filter(Boolean);
-  if (extras.length) run.plainExtra = extras.map((f) => applyPlainExtra(f, dataDir, state, fails));
+  if (extras.length) run.plainExtra = extras.map((f) => applyPlainExtra(f, dataDir, state, fails, plainOffset));
 
   const slice = arg('plain-slice');
   if (slice) {
@@ -309,8 +320,8 @@ async function main() {
     console.log(`plain helper: slice ${slice}, ${work.length} graphs${sales ? ', sales order' : ''}`);
     const got = new Map();
     const record = (q, cells) => { got.set(graphKey(q), { q, cells }); return cells.length; };
-    await plainSweep({ work, run, state, fails, plainSparse, record, observedAt, t0, budget: until * 1000 - t0, window: config.window, control: config.control });
-    const graphs = [...got].filter(([k]) => state[k] === observedAt).map(([key, { q, cells }]) => ({ key, routeId: q.routeId, tripLen: q.tripLen ?? 0, cells }));
+    await plainSweep({ work, run, state, fails, plainSparse, plainOffset, record, observedAt, t0, budget: until * 1000 - t0, window: config.window, control: config.control });
+    const graphs = [...got].filter(([k]) => state[k] === observedAt).map(([key, { q, cells }]) => ({ key, routeId: q.routeId, tripLen: q.tripLen ?? 0, offset: plainOffset[key], cells }));
     fs.writeFileSync(out, zlib.gzipSync(JSON.stringify({ at: observedAt, egress, egressIp: process.env.EGRESS_IP ?? egress, graphs })));
     console.log(`plain helper: ${graphs.length} graphs done of ${work.length}, ${graphs.reduce((a, g) => a + g.cells.length, 0)} cells, ${Math.round((Date.now() - t0) / 1000)} s`);
     return;
@@ -344,8 +355,10 @@ async function main() {
     if (run.control > 0) {
       // A slice of the hop network first (plain requests, ~2 min): the plan below uses it.
       if (!only) {
-        const unchecked = Object.keys(network.pairs ?? {}).length < planNetwork({ pairs: {} }, Date.now(), Infinity).length;
-        const s = await checkPairs(network, planNetwork(network, Date.now(), config.networkPerSweep * (unchecked ? 2 : 1)),
+        const wanted = networkPairs(config, planNetwork({ pairs: {} }, Date.now(), Infinity));
+        const unchecked = [...wanted].some((k) => !network.pairs?.[k]);
+        const stale = planNetwork(network, Date.now(), Infinity).filter(([a, b]) => wanted.has(`${a}-${b}`));
+        const s = await checkPairs(network, stale.slice(0, config.networkPerSweep * (unchecked ? 2 : 1)),
           { browser: (q) => shoppingResults(ctx, q), at: observedAt });
         run.network = { ...s, routes: routesOf(network).length };
         writeJson(networkFile, network);
@@ -426,14 +439,14 @@ async function main() {
       if (SOURCE === 'graph') await pool(work, run.pages, (q) => graph(q, false));
       else {
         const record = (q, cells) => recordCells(dataDir, q.routeId, q.tripLen ?? 0, cells, { observedAt, egress });
-        if (SOURCE === 'plain') await plainSweep({ work, run, state, fails, plainSparse, record, observedAt, t0, budget, window: config.window, control: config.control });
+        if (SOURCE === 'plain') await plainSweep({ work, run, state, fails, plainSparse, plainOffset, record, observedAt, t0, budget, window: config.window, control: config.control });
         else {
           // Both at once on their own graphs: the plain pages are paced, so the browser waiting for them
           // left it ~1 graph a run (Dec 19), and graph RPCs don't use up the IP's plain budget.
           const n = forPlain.length;
           console.log(`both: plain pages take graphs 1-${n}, the browser ${n + 1}-${work.length} beside them`);
           await Promise.all([
-            plainSweep({ work: forPlain, run, state, fails, plainSparse, record, observedAt, t0, budget, window: config.window, control: config.control }),
+            plainSweep({ work: forPlain, run, state, fails, plainSparse, plainOffset, record, observedAt, t0, budget, window: config.window, control: config.control }),
             pool(work.slice(n), run.pages, (q) => graph(q, false)),
           ]);
         }
@@ -451,6 +464,7 @@ async function main() {
   writeJson(stateFile, Object.fromEntries(Object.entries(state).sort()));
   writeJson(failsFile, Object.fromEntries(Object.entries(fails).sort()));
   writeJson(plainSparseFile, Object.fromEntries(Object.entries(plainSparse).sort()));
+  writeJson(plainOffsetFile, Object.fromEntries(Object.entries(plainOffset).sort()));
   if (process.env.SWEEP_ORDER === 'sales') {
     const counted = countSales(dataDir, Date.now());
     writeJson(salesFile, Object.fromEntries(Object.entries(counted).sort()));

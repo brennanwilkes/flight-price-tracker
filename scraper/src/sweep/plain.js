@@ -14,11 +14,11 @@ const addDays = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 864e5)
 // Google refusing the IP rather than the search: a redirect (to /sorry) or 429.
 const isRefusal = (e) => /^HTTP (302|429|403)/.test(e.message);
 
-/** Departure dates a plain graph covers: the window's, up to INLINE_DAYS out, every `stride` days. */
-function plainDates(start, end, now, stride) {
+/** Departure dates a plain graph covers: the window's from `offset` days in, up to INLINE_DAYS out, every `stride` days. */
+function plainDates(start, end, now, stride, offset = 0) {
   const last = [end, addDays(new Date(now).toISOString().slice(0, 10), INLINE_DAYS)].sort()[0];
   const out = [];
-  for (let d = start; d <= last; d = addDays(d, stride)) out.push(d);
+  for (let d = addDays(start, offset); d <= last; d = addDays(d, stride)) out.push(d);
   return out;
 }
 

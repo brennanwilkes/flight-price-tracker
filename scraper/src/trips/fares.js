@@ -2,7 +2,7 @@
 /* Fare lookups for the trip builder, read from the data branch's routes/<ID>/current.json files
  * (src/store/routes.js). A cell not re-seen within twice its graph's max age (at
  * least config staleMinHours, sweep/plan.js) is dropped: Google stopped listing it, or the sweep for it keeps failing; either
- * way it's not a price to show.
+ * way it's not a price to show. So is every cell of a graph the config doesn't ask for.
  *
  * `checked`: listed prices from recent flight checks (fareKey → price, build-trips.js), which
  * replace the graph's for those fares: the graph can be stale or off ($138 graphed, $232 listed).

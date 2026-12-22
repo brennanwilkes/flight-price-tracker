@@ -1,7 +1,8 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { planSweep, graphKey, allGraphs, staleAfterHours } = require('../scraper/src/sweep/plan');
+const { planSweep, graphKey, allGraphs, networkPairs, staleAfterHours } = require('../scraper/src/sweep/plan');
+const { plainDates } = require('../scraper/src/sweep/plain');
 
 const config = {
   origins: ['YVR'], core: ['ICN'], longCabins: ['Y'],
@@ -49,4 +50,20 @@ test('staleAfterHours: twice the max age, never under config.staleMinHours', () 
   const hours = (maxAgeHours) => staleAfterHours({ ...config, staleMinHours: 240, tiers: [{ ...config.tiers[0], maxAgeHours }] }, { pairs: {} })('YVR-ICN-Y', 14);
   assert.strictEqual(hours(2), 240);
   assert.strictEqual(hours(150), 300);
+  assert.strictEqual(staleAfterHours({ ...config, staleMinHours: 240 }, { pairs: {} })('YYJ-ICN-Y', 14), -Infinity, 'not in the config: stale at any age');
+});
+
+test('hops with `gateways`: Vietnam anchors to and from gateways only; the network checks no other pairs', () => {
+  const cfg = { ...config, tiers: [...config.tiers, { kind: 'hops', vietnam: true, gateways: true, maxAgeHours: 10 }] };
+  const pairs = [['TYO', 'HAN'], ['HAN', 'TYO'], ['HUI', 'SGN'], ['CNX', 'HAN'], ['TYO', 'ICN'], ['HNL', 'TYO']];
+  assert.deepStrictEqual([...networkPairs(cfg, pairs)].sort(), ['HAN-TYO', 'HUI-SGN', 'TYO-HAN']);
+});
+
+test('plainDates: the offsets of a stride cover every day once', () => {
+  const dates = (offset) => plainDates('2027-09-01', '2027-09-12', Date.parse('2027-01-01T00:00:00Z'), 5, offset);
+  assert.deepStrictEqual(dates(0), ['2027-09-01', '2027-09-06', '2027-09-11']);
+  assert.deepStrictEqual(dates(4), ['2027-09-05', '2027-09-10']);
+  const all = [0, 1, 2, 3, 4].flatMap(dates);
+  assert.strictEqual(all.length, 12);
+  assert.strictEqual(new Set(all).size, 12);
 });

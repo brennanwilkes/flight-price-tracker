@@ -37,11 +37,10 @@ const COLUMNS = [['hybrid', 'Business'], ['economy', 'Economy']];
 
 // sha: the data-branch commit the loaded files came from. The open trip lives in the URL hash
 // (#trip=IN-OUT[+SET]~class), so the back gesture closes it and an alert can link straight to one.
-// ?home= (from an alert) picks the home airport, else the last one used.
 // vias: the via filter's cities (up to MAX_VIAS), trips staying in every one.
 // data: "HOME" (all trips) or "HOME-CITY" (one via city) → trips file; "HOME-CITY+CITY…" → from
 // those cities' files (allVias).
-const HOMES = ['YVR', 'YYJ'];
+const HOMES = ['YVR'];
 const MAX_VIAS = 3;
 // Board rows drawn at first (cheapest first); the rest on asking. Each crossing has a few rows,
 // one per set of throw-in cities, so the board runs to hundreds.
@@ -50,7 +49,7 @@ const BOARD_ROWS = 100;
 // hours (null: any), as the sliders run.
 const BANDS = [14, 16, 18, 20];
 const CAPS = [10, 11, 12, 13, 14, 15, 16, 18, null];
-const state = { cap: null, len: [14, 21], home: /^(YVR|YYJ)$/.test(params.get('home') ?? '') ? params.get('home') : localGet('home') ?? 'YVR', month: '', vias: [], sha: null, data: {} };
+const state = { cap: null, len: [14, 21], home: HOMES[0], month: '', vias: [], sha: null, data: {} };
 // Priority class, per device: sorts the board, opens first, leads History. Alerts cover both.
 state.priority = localGet('priority') === 'economy' ? 'economy' : 'hybrid';
 const otherClass = () => (state.priority === 'hybrid' ? 'economy' : 'hybrid');
@@ -294,7 +293,6 @@ function render() {
   const live = () => n === renders;
   document.body.dataset.tab = tab;
   for (const a of document.querySelectorAll('.tabs a')) a.toggleAttribute('aria-current', a.dataset.tab === tab);
-  for (const b of document.querySelectorAll('.toggle button')) b.setAttribute('aria-pressed', String(b.dataset.home === state.home));
   if (tab === 'health') {
     renderSheet();
     if (state.sha) renderHealth($('#view'), dataBase(state.sha), live, siteBase());
@@ -599,13 +597,6 @@ async function show() {
   render();
 }
 
-for (const b of document.querySelectorAll('.toggle button')) {
-  b.addEventListener('click', () => {
-    state.home = b.dataset.home;
-    localSet('home', state.home);
-    show();
-  });
-}
 /** Change this device's priority class (the board's sort column). */
 function setPriority(p) {
   state.priority = p;

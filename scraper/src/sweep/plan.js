@@ -5,7 +5,9 @@
  *
  * Graphs (one price-graph page each, every departure day in the window):
  *   long  — home ⇄ gateway, per cabin: a round trip per trip length, and one-ways both ways
- *   hops  — economy one-ways between Asia cities, only over the hop network (src/network)
+ *   hops  — economy one-ways between Asia cities, only over the hop network (src/network). `vietnam`:
+ *            only those touching a Vietnam anchor (false: only the others); `gateways`: only between
+ *            gateways and anchors, no hop-only cities
  *   asiaRT — economy round trips between a Vietnam anchor city and each city it has flights with
  *            (either end as origin), per trip length: a return nested inside the long-haul trip;
  *            lengths by direction (fromVietnam / toVietnam, see below)
@@ -51,6 +53,7 @@ function allGraphs(config, network) {
         const [a, b] = pair.split('-');
         const touchesVietnam = vietnam.includes(a) || vietnam.includes(b);
         if ((t.vietnam ?? touchesVietnam) !== touchesVietnam) continue;
+        if (t.gateways && ![a, b].every((c) => gateways.includes(c) || vietnam.includes(c))) continue;
         add({ routeId: `${a}-${b}-Y-OW`, from: a, to: b, cabin: 'Y', tripLen: null });
       }
     } else if (t.kind === 'pacific' && t.lengthRange) { // round trips home ⇄ stop, the whole trip long
@@ -82,6 +85,13 @@ function allGraphs(config, network) {
   const byKey = new Map();
   for (const g of out) if (!byKey.has(key(g)) || byKey.get(key(g)).maxAgeHours > g.maxAgeHours) byKey.set(key(g), g);
   return [...byKey.values()];
+}
+
+/** Of `pairs` ([[a, b]]), those whose hop network entry the config's graphs can use, as a Set of 'A-B'. */
+function networkPairs(config, pairs) {
+  const all = { pairs: Object.fromEntries(pairs.map(([a, b]) => [`${a}-${b}`, {}])) };
+  const used = new Set(allGraphs(config, all).map((g) => `${g.from}-${g.to}`));
+  return new Set(Object.keys(all.pairs).filter((k) => used.has(k)));
 }
 
 const FAIL_WAIT_MAX_HOURS = 24 * 7;
@@ -129,10 +139,15 @@ function focusCities(focus) {
  * hour of ~5,700 take 5+ days, so the cutoff emptied the board (1,000,000 trips planned → 1,300, Dec 20).
  * Prices only plan trips (a shown one costs what its flights were listed at); 10 days old they are off by
  * 1.1% at the median, 66-71% within 5% (Nov 30-Dec 15 history; 48 h: 86-92%).
+ * A graph the config doesn't ask for is stale at any age (-Infinity), so a city or ticket type taken out
+ * of the tiers leaves the board with the next build, not staleMinHours later.
  */
 function staleAfterHours(config, network) {
   const m = new Map(allGraphs(config, network).map((g) => [key(g), g.maxAgeHours]));
-  return (routeId, tripLen) => Math.max(config.staleMinHours, 2 * (m.get(`${routeId}|${tripLen ?? 0}`) ?? 24));
+  return (routeId, tripLen) => {
+    const maxAge = m.get(`${routeId}|${tripLen ?? 0}`);
+    return maxAge === undefined ? -Infinity : Math.max(config.staleMinHours, 2 * maxAge);
+  };
 }
 
-module.exports = { allGraphs, planSweep, staleAfterHours, graphKey: key };
+module.exports = { allGraphs, networkPairs, planSweep, staleAfterHours, graphKey: key };
