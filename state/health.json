@@ -1,7 +1,52 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-23T09:06:09Z",
+ "lastSuccess": "2026-12-23T10:06:26Z",
  "runs": [
+  {
+   "at": "2026-12-23T10:06:26Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 40,
+   "failed": 2,
+   "cells": 430,
+   "priced": 299,
+   "changes": 216,
+   "errors": [
+    "YVR-BKK-Y 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Economy Search Flexible? Discover the best flight deals with AI Descr",
+    "YVR-BKK-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Economy Search Flexible? Discover the best flight deals with AI Descr"
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 293,
+   "pages": 6,
+   "plain": {
+    "dates": 10,
+    "stride": 5,
+    "pages": 450,
+    "empty": 126,
+    "errors": 5,
+    "refused": 5,
+    "sparse": 1,
+    "stopped": "page cap 450"
+   },
+   "tries": 77,
+   "blocks": {
+    "graph": 32,
+    "page": 0,
+    "firstAfterS": 30,
+    "firstAfterTries": 6
+   },
+   "pauses": 7,
+   "pausedMs": 2160000,
+   "deferred": 8,
+   "skipped": 242,
+   "seconds": 1980,
+   "success": true
+  },
   {
    "at": "2026-12-23T09:06:09Z",
    "egress": "vpn",
@@ -990,51 +1035,6 @@
    "skipped": 4244,
    "deferred": 7,
    "seconds": 1824,
-   "success": true
-  },
-  {
-   "at": "2026-12-22T10:06:36Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 43,
-   "failed": 1,
-   "cells": 500,
-   "priced": 402,
-   "changes": 344,
-   "errors": [
-    "YYJ-DPS-J 19d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Business Search Flexible? Discover the best flight deals with AI Desc"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1315
-   },
-   "due": 4330,
-   "pages": 6,
-   "plain": {
-    "dates": 10,
-    "stride": 5,
-    "pages": 451,
-    "empty": 89,
-    "errors": 9,
-    "refused": 8,
-    "sparse": 4,
-    "stopped": "page cap 450"
-   },
-   "tries": 80,
-   "blocks": {
-    "graph": 32,
-    "page": 0,
-    "firstAfterS": 28,
-    "firstAfterTries": 6
-   },
-   "pauses": 5,
-   "pausedMs": 1800000,
-   "skipped": 4276,
-   "deferred": 6,
-   "secondOk": 1,
-   "seconds": 1895,
    "success": true
   }
  ]
