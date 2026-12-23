@@ -1,7 +1,50 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-23T19:06:07Z",
+ "lastSuccess": "2026-12-23T20:06:03Z",
  "runs": [
+  {
+   "at": "2026-12-23T20:06:03Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 34,
+   "failed": 0,
+   "cells": 383,
+   "priced": 264,
+   "changes": 198,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 326,
+   "pages": 6,
+   "plain": {
+    "dates": 10,
+    "stride": 5,
+    "pages": 409,
+    "empty": 107,
+    "errors": 12,
+    "refused": 9,
+    "sparse": 2,
+    "cooldowns": 1,
+    "stopped": null
+   },
+   "tries": 65,
+   "blocks": {
+    "graph": 24,
+    "page": 0,
+    "firstAfterS": 20,
+    "firstAfterTries": 6
+   },
+   "pauses": 7,
+   "pausedMs": 1800000,
+   "deferred": 3,
+   "skipped": 287,
+   "seconds": 1500,
+   "success": true
+  },
   {
    "at": "2026-12-23T19:06:07Z",
    "egress": "vpn",
@@ -985,50 +1028,6 @@
    "deferred": 3,
    "skipped": 385,
    "seconds": 1500,
-   "success": true
-  },
-  {
-   "at": "2026-12-22T20:06:09Z",
-   "egress": "vpn",
-   "control": 6,
-   "ok": 41,
-   "failed": 1,
-   "cells": 436,
-   "priced": 340,
-   "changes": 297,
-   "errors": [
-    "HKG-YYJ-J-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights One way 1 Business Search Flexible? Discover the best flight deals with AI Describ"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1315
-   },
-   "due": 4017,
-   "pages": 6,
-   "plain": {
-    "dates": 10,
-    "stride": 5,
-    "pages": 446,
-    "empty": 76,
-    "errors": 20,
-    "refused": 8,
-    "sparse": 3,
-    "stopped": "page cap 450"
-   },
-   "tries": 79,
-   "blocks": {
-    "graph": 33,
-    "page": 0,
-    "firstAfterS": 28,
-    "firstAfterTries": 6
-   },
-   "pauses": 6,
-   "pausedMs": 1920000,
-   "deferred": 8,
-   "skipped": 3964,
-   "seconds": 1963,
    "success": true
   }
  ]
