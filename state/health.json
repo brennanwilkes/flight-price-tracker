@@ -1,7 +1,49 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-23T14:06:17Z",
+ "lastSuccess": "2026-12-23T15:06:08Z",
  "runs": [
+  {
+   "at": "2026-12-23T15:06:08Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 41,
+   "failed": 0,
+   "cells": 436,
+   "priced": 326,
+   "changes": 203,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 320,
+   "pages": 6,
+   "plain": {
+    "dates": 10,
+    "stride": 5,
+    "pages": 452,
+    "empty": 98,
+    "errors": 12,
+    "refused": 9,
+    "sparse": 2,
+    "stopped": "page cap 450"
+   },
+   "tries": 71,
+   "blocks": {
+    "graph": 26,
+    "page": 0,
+    "firstAfterS": 28,
+    "firstAfterTries": 6
+   },
+   "pauses": 6,
+   "pausedMs": 1560000,
+   "deferred": 2,
+   "skipped": 275,
+   "seconds": 1500,
+   "success": true
+  },
   {
    "at": "2026-12-23T14:06:17Z",
    "egress": "vpn",
@@ -990,51 +1032,6 @@
    "skipped": 4086,
    "deferred": 6,
    "seconds": 1933,
-   "success": true
-  },
-  {
-   "at": "2026-12-22T15:06:12Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 42,
-   "failed": 2,
-   "cells": 433,
-   "priced": 361,
-   "changes": 345,
-   "errors": [
-    "YVR-DAD-J 15d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Business Search Flexible? Discover the best flight deals with AI Desc",
-    "YYJ-CEB-J 17d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Business Search Flexible? Discover the best flight deals with AI Desc"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1315
-   },
-   "due": 4176,
-   "pages": 6,
-   "plain": {
-    "dates": 10,
-    "stride": 5,
-    "pages": 441,
-    "empty": 65,
-    "errors": 7,
-    "refused": 6,
-    "sparse": 1,
-    "stopped": "page cap 450"
-   },
-   "tries": 78,
-   "blocks": {
-    "graph": 32,
-    "page": 0,
-    "firstAfterS": 32,
-    "firstAfterTries": 6
-   },
-   "pauses": 6,
-   "pausedMs": 1920000,
-   "deferred": 7,
-   "skipped": 4124,
-   "seconds": 1963,
    "success": true
   }
  ]
