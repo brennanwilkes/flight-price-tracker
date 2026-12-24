@@ -7,7 +7,8 @@
  * never inline: YVR⇄DAD), never recorded as unpriced.
  */
 const { searchPlain } = require('../gflights/plain-thread');
-const { INLINE_DAYS } = require('../gflights/flights');
+const { INLINE_DAYS, searchQuery } = require('../gflights/flights');
+const { graphKey } = require('./plan');
 
 const addDays = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 
@@ -22,12 +23,33 @@ function plainDates(start, end, now, stride, offset = 0) {
   return out;
 }
 
+// A graph whose probe pages were all empty while a control page priced rests this long, doubling each
+// time in a row (a full round of the graphs takes ~12 h, so one unlucky probe costs one visit).
+const SPARSE_REST_HOURS = 12;
+const SPARSE_REST_MAX_HOURS = 24 * 7;
+
+/** A sparse graph's entry ({ n: times in a row, at }) after another empty visit at `at`. */
+const sparseAgain = (entry, at) => ({ n: (entry?.n ?? 0) + 1, at });
+/** Whether a graph with `entry` still rests from plain pages at `now` (ms). */
+const sparseRests = (entry, now) => now - Date.parse(entry.at) < Math.min(SPARSE_REST_MAX_HOURS, SPARSE_REST_HOURS * 2 ** (entry.n - 1)) * 3600e3;
+
+/**
+ * Due graphs for plain pages, in order, and those resting from them (`sparse`: graph key → entry),
+ * for the browser. Per graph: until Dec 24 2026 one empty probe took its whole route off plain pages
+ * for 7 days, and 275 of 481 graphs were off within two days, on routes pricing 75-90% of their pages.
+ */
+function splitPlain(work, sparse, now) {
+  const rests = (q) => { const e = sparse[graphKey(q)]; return e !== undefined && sparseRests(e, now); };
+  return { plain: work.filter((q) => !rests(q)), browser: work.filter(rests) };
+}
+
 /**
  * Cells ({ out, ret, price }) for graph `q` ({ from, to, cabin, tripLen }; from/to an airport or a
  * list) over `dates`, `concurrency` pages at once. `stop()` true: no new pages. Returns { cells,
- * empty, errors, refused } (counts of pages with no rows, errors, refusals).
+ * empty, errors, refused } (counts of pages with no rows, errors, refusals). `search`: a page's rows.
+ * `searches` (optional array) gets each priced page as a search-cache row, [key, ISO time, rows].
  */
-async function plainGraph(q, dates, { concurrency, stop }) {
+async function plainGraph(q, dates, { concurrency, stop, searches = null, search = searchPlain }) {
   const cells = [];
   const r = { cells, empty: 0, errors: 0, refused: 0, lastError: null };
   let next = 0;
@@ -36,8 +58,10 @@ async function plainGraph(q, dates, { concurrency, stop }) {
       const out = dates[next++];
       const ret = q.tripLen == null ? null : addDays(out, q.tripLen);
       try {
-        const rows = await searchPlain({ from: q.from, to: q.to, out, ret, cabin: q.cabin });
+        const query = searchQuery({ from: q.from, to: q.to, out, cabin: q.cabin, ret });
+        const rows = await search(query);
         if (!rows.length) { r.empty++; continue; }
+        searches?.push([JSON.stringify(query), new Date().toISOString().replace(/\.\d+Z$/, 'Z'), rows]);
         cells.push({ out, ret, price: Math.min(...rows.map((x) => x.price)) });
       } catch (e) {
         r.errors++;
@@ -50,4 +74,4 @@ async function plainGraph(q, dates, { concurrency, stop }) {
   return r;
 }
 
-module.exports = { plainGraph, plainDates };
+module.exports = { plainGraph, plainDates, splitPlain, sparseAgain };

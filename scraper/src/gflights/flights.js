@@ -46,6 +46,12 @@ const INLINE_DAYS = 300;
 const dedupe = (opts) => [...new Map(opts.map((o) => [`${o.price} ${o.legs.map((l) => `${l.code} ${l.depDate}`)}`, o])).values()];
 
 /**
+ * A search as the caches key it (JSON.stringify, so the field order counts): the flight checks
+ * (trips/details.js) and the sweep's plain pages (sweep/plain.js) must build the same one.
+ */
+const searchQuery = ({ from, to, out, cabin, ret = null }) => (ret === null ? { from, to, out, cabin } : { from, to, out, cabin, ret });
+
+/**
  * One search's result rows from the plain page: [] when the page inlined none. Google now and
  * then serves a page without its results blob: one retry.
  */
@@ -69,4 +75,4 @@ async function search(query, { browser = null, tries = 2 } = {}) {
   return dedupe((await browser(query)).flatMap(parseResults));
 }
 
-module.exports = { parseOptions, parseResults, search, searchPlain, dedupe, INLINE_DAYS };
+module.exports = { parseOptions, parseResults, search, searchPlain, searchQuery, dedupe, INLINE_DAYS };

@@ -95,14 +95,16 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   302s with netprobe healthy all run). Pauses move the pacing clock on, so no catch-up burst follows.
 - A plain graph under half priced counts as throttled only if two control pages (YVR-ICN, a week apart) are empty
   too, or most of its misses were refusals (since Dec 21; one 302 used to be enough, and pauses took 357 s a run).
-  Otherwise 20%+ priced is `thin`, done; less is sparse: recorded in `state/plain-sparse.json`, left due, and for 7 days every graph of that
-  route goes to the browser (right after the sweep's plain slice) instead of plain slices. Each graph first
-  loads 3 spread dates; all 3 empty with the control priced is sparse without its other pages. The sales order
-  put sparse routes first: Dec 20 00:05-04:05 priced 9, 19, 1, 5, 3 graphs (vs 45 at 23:05 in max-age order),
-  so `SWEEP_ORDER` went back to off until the probe and per-route handoff shipped. Most YYJ business graphs are sparse; the sales
-  order put them first and Dec 20 01:05 got 225 of 248 pages empty (they were marked done, unpriced). Helpers
-  don't write the file. Before this, DLI-BJS-Y-OW (never inlines) headed every run as the
-  oldest due graph and stopped plain mode after 30 pages (Dec 19 02:05, 03:05) while netprobe was healthy.
+  Otherwise 20%+ priced is `thin`, done; less is sparse: left due, and that graph alone rests from plain pages
+  (the browser may take it) 12 h, doubling each time in a row up to 7 days (`state/plain-sparse.json`, `splitPlain`).
+  Each graph first loads 3 spread dates; all 3 empty with the control priced is sparse without its other pages.
+  Helpers don't write the file. Never bench a whole route on one probe: until Dec 24 it did, for 7 days, and
+  275 of 481 graphs were off plain pages in two days (YVR-TYO-Y, YVR-HKG-Y… at 75-90% priced), every run green.
+  Healthy: `plain-sparse: N due graphs left to the browser` stays well under ~100.
+- The sweep's plain pages hand their flights to the build (`.sweep-searches.json.gz`: `--searches-out` →
+  `--sweep-searches`), as search-cache rows keyed by `searchQuery` (`gflights/flights.js`), which the flight checks
+  use too. The build's own plain fetches came back ~93% empty (Dec 22-24), so shown trips fell 10,362 → 3,448.
+  A round trip still needs its return searched in a browser page.
 - Trips planned is the health number (`N trips planned` in the sweep log): ~1,000,000 before Dec 16, 1,300 on
   Dec 20, ~30k on Dec 21, with every run green. Cause: cells older than 48 h were dropped (`staleAfterHours`)
   while ~45 graphs an hour of ~5,700 take 5+ days to go round. `staleMinHours` in `config/sweep.json` is 240
@@ -110,17 +112,18 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   out ~Dec 24-26: after that the board rests on what plain pages refresh (to ~300 days out).
   Lower it again once graphs are refreshed within 2 days.
 - Coverage cut (Dec 22, supersedes SCOPE.md's coverage): YVR ⇄ the 18 gateways plus Vietnam anchor ⇄ gateway
-  hops, ~460 graphs of 5,801. Out: YYJ (328 of its 360 graphs can't be priced from plain pages), Asia round trips
+  hops, 481 graphs of 5,801. Out: YYJ (328 of its 360 graphs can't be priced from plain pages), Asia round trips
   (63% of graphs; in ~5% of the cheapest trips, saving ~$12), Honolulu/Guam, hop-only cities, hops between
   non-Vietnam cities. Everything follows `config/sweep.json`'s tiers: `staleAfterHours` treats a graph not in them as
   stale at any age (off the board with the next build), and the network check skips their pairs. The other
   tier kinds still work in `plan.js`; the page's home toggle is gone (`HOMES` in `main.js`).
 - Plain dates rotate: each visit starts a day later (`state/plain-offset.json`), so 5 visits cover every date.
   Fixed every-5th dates never saw a sale on the other four. A full round of all dates must stay well under
-  `staleMinHours`; replayed at 400 long-haul pages/h it is ~43 h now, up to 4x that by May as dates open up.
-- Replay of Nov 25-Dec 15 YVR sales at that rate (upper bounds: every page loads, every route priceable): 81% of
-  all caught, 94% / 98% / ~100% of those lasting 12 / 24 / 48 h+. It needs even order (`SWEEP_ORDER=off`) and the
-  browser pricing the 34 graphs plain pages can't (YVR-DAD-J, YVR-SGN-J, YVR-MNL-J, YVR-BKK-Y…); without them 75%.
+  `staleMinHours`; at the measured ~34 graphs (~340 pages) a run it is ~59 h, up to 4x that by May as dates open up.
+- Replay of Nov 25-Dec 15 YVR sales at ~300 long-haul pages/h (graph price seen, not yet shown; every page loads):
+  71% of all caught, 84% / 89% / 92% of those lasting 12 / 24 / 48 h+. With YVR-DAD-J, YVR-SGN-J, YVR-SGN-J-OW,
+  YVR-SGN-Y-OW, YVR-MNL-J, YVR-SIN-J-OW and YVR-BKK-Y priced too: 78%, 91% / 96% / ~100%. The browser priced only
+  81 graphs in 50 runs (Dec 22-24, 46 of them in two runs). It needs even order (`SWEEP_ORDER=off`).
   Cutting gateway cities or trip lengths loses more sales than the freed pages catch.
 - `gh run view --log` returns empty for sweep runs; fetch per-job logs with
   `gh api repos/brennanwilkes/flight-price-tracker/actions/jobs/<job id>/logs`.

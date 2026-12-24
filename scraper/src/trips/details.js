@@ -10,7 +10,7 @@
  * option: { price, min, airlines, legs: [{ code, airline, from, to, dep, arr, depDate, arrDate,
  * min, plane }], stops: [{ at, min }], likely? }.
  */
-const { parseResults, dedupe, INLINE_DAYS } = require('../gflights/flights');
+const { parseResults, searchQuery, dedupe, INLINE_DAYS } = require('../gflights/flights');
 // In a thread of its own, off the checks' event loop (gflights/plain-thread.js).
 const { searchPlain } = require('../gflights/plain-thread');
 const { airportsOf, isLong } = require('../../../frontend/app/cities.js');
@@ -161,9 +161,9 @@ function slots(cache, name, n) {
 function flightsOf(trip) {
   return trip.order.map(([i, dir]) => {
     const t = trip.tickets[i];
-    if (dir === 'back') return { ticket: t, dir, query: { from: airportsOf(t.to), to: airportsOf(t.from), out: t.ret, cabin: t.cabin } };
-    const query = { from: airportsOf(t.from), to: airportsOf(t.to), out: t.date, cabin: t.cabin };
-    return { ticket: t, dir, query: t.kind === 'rt' ? { ...query, ret: t.ret } : query, price: t.price };
+    if (dir === 'back') return { ticket: t, dir, query: searchQuery({ from: airportsOf(t.to), to: airportsOf(t.from), out: t.ret, cabin: t.cabin }) };
+    const query = searchQuery({ from: airportsOf(t.from), to: airportsOf(t.to), out: t.date, cabin: t.cabin, ret: t.kind === 'rt' ? t.ret : null });
+    return { ticket: t, dir, query, price: t.price };
   });
 }
 /**

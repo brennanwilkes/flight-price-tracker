@@ -55,7 +55,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
 const config = require('../config/sweep.json');
-const { staleAfterHours } = require('../src/sweep/plan');
+const { allGraphs, staleAfterHours } = require('../src/sweep/plan');
+const { INLINE_DAYS } = require('../src/gflights/flights');
 const { markHidden } = require('../src/trips/hidden-queue');
 const { loadFares, bundleOf, fareOf, fareKey } = require('../src/trips/fares');
 const { graphTickets, searchTies, TRIED_HOURS } = require('../src/trips/ties');
@@ -156,12 +157,13 @@ const RUNNER_REACH = 2000;
  * Search results from earlier builds, under SEARCH_HOURS old: { cache: key → result, at: key → ISO
  * time, lands: landings of them }.
  */
-function loadSearches(file, now, extraFile = null) {
+function loadSearches(file, now, extraFile = null, sweepFile = null) {
   const cache = new Map(), at = new Map(), stale = new Map(), rows = [];
-  // The search cache, then the search runner's (--search-extra, bin/search-runner.js): the newer row wins.
+  // The search cache, then the search runner's (--search-extra, bin/search-runner.js), then this run's plain
+  // price pages (--sweep-searches, bin/sweep.js): the newer row wins.
   const newest = new Map();
   let extra = 0, newer = 0, extraTo = ''; // extraTo: the runner's newest row read here
-  for (const [f, isExtra] of [[file, false], [extraFile, true]]) {
+  for (const [f, isExtra] of [[file, false], [extraFile, true], [sweepFile, false]]) {
     if (!f || !fs.existsSync(f)) continue;
     try {
       for (const [k, when, v] of readRows(zlib.gunzipSync(fs.readFileSync(f)))) {
@@ -703,16 +705,25 @@ async function multiPass(dataDir, byHome, fares, search, until = Infinity) {
   }
 }
 
-/** Per route directory: priced cells and their oldest and newest sightings. */
+/**
+ * Per route the config asks for: priced cells and their oldest and newest sightings. Only cells of its
+ * trip lengths, on dates plain pages reach (INLINE_DAYS): the rest are never refreshed, and counted as
+ * stale for good (Dec 24 2026: 1,664 of 1,889 routes, most of them dropped on Dec 22).
+ */
 function freshness(dataDir) {
   const dir = path.join(dataDir, 'routes');
   if (!fs.existsSync(dir)) return [];
   const network = fs.existsSync(path.join(dataDir, 'state', 'network.json')) ? JSON.parse(fs.readFileSync(path.join(dataDir, 'state', 'network.json'), 'utf8')) : { pairs: {} };
   const staleAfter = staleAfterHours(config, network);
   const now = Date.now();
-  return fs.readdirSync(dir).sort().map((route) => {
+  const lastDate = new Date(now + INLINE_DAYS * 864e5).toISOString().slice(0, 10);
+  const asked = new Set(allGraphs(config, network).map((g) => g.routeId));
+  return [...asked].sort().map((route) => {
     const f = path.join(dir, route, 'current.json');
-    const cells = fs.existsSync(f) ? Object.entries(JSON.parse(fs.readFileSync(f, 'utf8'))).filter(([, c]) => c.seen) : [];
+    const cells = fs.existsSync(f) ? Object.entries(JSON.parse(fs.readFileSync(f, 'utf8'))).filter(([key, c]) => {
+      const [out, len] = key.split('|');
+      return c.seen && out <= lastDate && staleAfter(route, Number(len)) !== -Infinity;
+    }) : [];
     const seen = cells.map(([, c]) => c.seen).sort();
     // Cells past their cutoff (twice the graph's max age): loadFares drops them from the board.
     const expired = cells.filter(([key, c]) => now - Date.parse(c.seen) > staleAfter(route, Number(key.split('|')[1])) * 3600e3).length;
@@ -760,7 +771,7 @@ async function main() {
     if (process.env.PHASE_FILE) try { fs.writeFileSync(process.env.PHASE_FILE, `after-${what.replace(/\s+/g, '-')}`); } catch {}
   };
   const details0 = !process.argv.includes('--no-details');
-  const searches = loadSearches(arg('search-cache'), Date.parse(generatedAt), arg('search-extra'));
+  const searches = loadSearches(arg('search-cache'), Date.parse(generatedAt), arg('search-extra'), arg('sweep-searches'));
   // The searches the search runner is making this hour (--runner-queue: the queue it works, the
   // last build's): not paged here too (details.js runnerKeys).
   if (arg('runner-queue')) {

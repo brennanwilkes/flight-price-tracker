@@ -2,7 +2,9 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { planSweep, graphKey, allGraphs, networkPairs, staleAfterHours } = require('../scraper/src/sweep/plan');
-const { plainDates } = require('../scraper/src/sweep/plain');
+const { plainDates, plainGraph, splitPlain, sparseAgain } = require('../scraper/src/sweep/plain');
+const { flightsOf } = require('../scraper/src/trips/details');
+const { airportsOf } = require('../frontend/app/cities.js');
 
 const config = {
   origins: ['YVR'], core: ['ICN'], longCabins: ['Y'],
@@ -57,6 +59,37 @@ test('hops with `gateways`: Vietnam anchors to and from gateways only; the netwo
   const cfg = { ...config, tiers: [...config.tiers, { kind: 'hops', vietnam: true, gateways: true, maxAgeHours: 10 }] };
   const pairs = [['TYO', 'HAN'], ['HAN', 'TYO'], ['HUI', 'SGN'], ['CNX', 'HAN'], ['TYO', 'ICN'], ['HNL', 'TYO']];
   assert.deepStrictEqual([...networkPairs(cfg, pairs)].sort(), ['HAN-TYO', 'HUI-SGN', 'TYO-HAN']);
+});
+
+test('splitPlain: an empty graph rests alone, not its route, 12 h doubling to a week', () => {
+  const work = [{ routeId: 'YVR-TYO-Y', tripLen: 14 }, { routeId: 'YVR-TYO-Y', tripLen: 15 }];
+  const resting = (entry) => splitPlain(work, { 'YVR-TYO-Y|14': entry }, now).browser.map(graphKey);
+  assert.deepStrictEqual(splitPlain(work, {}, now), { plain: work, browser: [] });
+  assert.deepStrictEqual(resting({ n: 1, at: ago(11) }), ['YVR-TYO-Y|14']);
+  assert.deepStrictEqual(resting({ n: 1, at: ago(12) }), []);
+  assert.deepStrictEqual(resting({ n: 2, at: ago(23) }), ['YVR-TYO-Y|14']);
+  assert.deepStrictEqual(resting({ n: 2, at: ago(24) }), []);
+  assert.deepStrictEqual(resting({ n: 30, at: ago(24 * 7) }), [], 'capped at a week');
+  assert.deepStrictEqual(sparseAgain(undefined, ago(0)), { n: 1, at: ago(0) });
+  assert.deepStrictEqual(sparseAgain({ n: 1, at: ago(12) }, ago(0)), { n: 2, at: ago(0) });
+});
+
+test('plainGraph: its pages\' flights are kept under the keys the flight checks look up', async () => {
+  const rows = [{ price: 900, legs: [{}] }, { price: 800, legs: [{}] }];
+  const run = async (tripLen) => {
+    const searches = [];
+    const search = async (q) => (q.out === '2027-09-06' ? [] : rows);
+    const r = await plainGraph({ from: airportsOf('YVR'), to: airportsOf('TYO'), cabin: 'J', tripLen }, ['2027-09-01', '2027-09-06'], { concurrency: 1, stop: () => false, searches, search });
+    assert.strictEqual(r.empty, 1);
+    assert.strictEqual(r.cells[0].price, 800);
+    assert.strictEqual(searches.length, 1, 'an empty page is not kept');
+    assert.deepStrictEqual(searches[0][2], rows);
+    return searches[0][0];
+  };
+  const keyOf = (ticket) => JSON.stringify(flightsOf({ order: [[0, 'out']], tickets: [ticket] })[0].query);
+  const ticket = { from: 'YVR', to: 'TYO', cabin: 'J', date: '2027-09-01' };
+  assert.strictEqual(await run(14), keyOf({ ...ticket, kind: 'rt', ret: '2027-09-15' }));
+  assert.strictEqual(await run(null), keyOf({ ...ticket, kind: 'ow' }));
 });
 
 test('plainDates: the offsets of a stride cover every day once', () => {

@@ -33,7 +33,7 @@ const { bgrTally, isBlock, Blocked, openBrowser, priceGraph, shoppingResults, ad
 const { recordCells, readJson, writeJson } = require('../src/store/routes');
 const { planSweep, networkPairs, graphKey } = require('../src/sweep/plan');
 const { countSales } = require('../src/sweep/sales');
-const { plainGraph, plainDates } = require('../src/sweep/plain');
+const { plainGraph, plainDates, splitPlain, sparseAgain } = require('../src/sweep/plain');
 const { planNetwork, checkPairs, routesOf } = require('../src/network');
 const { airportsOf } = require('../../frontend/app/cities.js');
 
@@ -98,10 +98,6 @@ const PLAIN_STOP_AFTER = 2;
 const PLAIN_COOLDOWN_MS = 8 * 60000;
 const PLAIN_COOLDOWNS = 2; // cooldowns whose control page is still empty before the run's plain sweep ends
 const PLAIN_HELPERS = Number(process.env.PLAIN_HELPERS || 0); // slices after the sweep's own that helpers price
-// Days a graph whose plain pages came back empty while the control page priced goes to the browser instead
-// (YYJ business graphs: 225 of 248 pages empty, Dec 20 01:05, as the sales order put them first).
-const PLAIN_SPARSE_DAYS = 7;
-
 const PLAIN_PROBE_PAGES = 3;
 // Below PLAIN_MIN_SHARE but with the control priced, a graph with this share priced is done: that's what
 // its pages inline (benching its whole route lost OSA-DAD-Y, 110 of 150 pages priced, Dec 20-21).
@@ -109,17 +105,6 @@ const PLAIN_THIN_SHARE = 0.2;
 // Days after the control's usual date its page is also tried before a graph counts as throttled: one empty
 // or refused page used to be enough, and pauses took 357 s a run (Dec 20-21), a quarter of the scrape.
 const PLAIN_CONTROL_OFFSETS = [0, 7];
-const routeOfKey = (k) => k.slice(0, k.indexOf('|'));
-/**
- * Due graphs plain pages can price, in order, and those they couldn't lately (state/plain-sparse.json).
- * Sparse is per route: Dec 20 04:05 found DAD-SYX-Y 2d and 11d, SYX-DAD-Y 6-9d, YYJ-SHA-J 16d and 21d one by one.
- */
-function splitPlain(work, plainSparse, now) {
-  const since = new Date(now - PLAIN_SPARSE_DAYS * 864e5).toISOString();
-  const routes = new Set(Object.entries(plainSparse).filter(([, at]) => at > since).map(([k]) => routeOfKey(k)));
-  const sparse = (q) => routes.has(q.routeId);
-  return { plain: work.filter((q) => !sparse(q)), browser: work.filter(sparse) };
-}
 
 /** Days into the window a graph's plain dates start this visit. */
 const nextOffset = (plainOffset, k) => (plainOffset[k] === undefined ? 0 : (plainOffset[k] + 1) % PLAIN_STRIDE);
@@ -181,7 +166,7 @@ async function plainControl(c, start) {
  * as the browser path does) if the control pages are empty too or most of its misses were refusals; else
  * done if PLAIN_THIN_SHARE priced, sparse if not. Mostly errors: a failure (graph-fails).
  */
-async function plainSweep({ work, run, state, fails, plainSparse, plainOffset, record, observedAt, t0, budget, window: w, control }) {
+async function plainSweep({ work, run, state, fails, plainSparse, plainOffset, searches = null, record, observedAt, t0, budget, window: w, control }) {
   const allDates = plainDates(w.start, w.end, Date.now(), 1);
   const perGraph = Math.ceil(allDates.length / PLAIN_STRIDE);
   const p = (run.plain = { dates: perGraph, stride: PLAIN_STRIDE, pages: 0, empty: 0, errors: 0, refused: 0 });
@@ -225,10 +210,10 @@ async function plainSweep({ work, run, state, fails, plainSparse, plainOffset, r
     const g = { ...q, from: airportsOf(q.from), to: airportsOf(q.to) };
     // A few spread dates first: an empty probe with the control priced is sparse, without the graph's other pages.
     const probeDates = Array.from({ length: Math.min(PLAIN_PROBE_PAGES, dates.length) }, (_, i) => dates[Math.floor((dates.length * (i + 0.5)) / PLAIN_PROBE_PAGES)]);
-    const r = await plainGraph(g, probeDates, { concurrency: PLAIN_CONCURRENCY, stop: over });
+    const r = await plainGraph(g, probeDates, { concurrency: PLAIN_CONCURRENCY, stop: over, searches });
     const probeSparse = !r.cells.length && !r.refused && r.empty === probeDates.length && (await controlPriced());
     if (!probeSparse) {
-      const rest = await plainGraph(g, dates.filter((d) => !probeDates.includes(d)), { concurrency: PLAIN_CONCURRENCY, stop: over });
+      const rest = await plainGraph(g, dates.filter((d) => !probeDates.includes(d)), { concurrency: PLAIN_CONCURRENCY, stop: over, searches });
       r.cells.push(...rest.cells);
       r.cells.sort((a, b) => a.out.localeCompare(b.out));
       for (const k of ['empty', 'errors', 'refused']) r[k] += rest[k];
@@ -257,14 +242,14 @@ async function plainSweep({ work, run, state, fails, plainSparse, plainOffset, r
     if (inlines && !thin) {
       // Left due, so the browser gets it this sweep or the next.
       p.sparse = (p.sparse ?? 0) + 1;
-      plainSparse[graphKey(q)] = observedAt;
+      plainSparse[graphKey(q)] = sparseAgain(plainSparse[graphKey(q)], observedAt);
       pausesInARow = 0;
-      console.log(`${label}: sparse (a control page priced, so not throttled), left to the browser for ${PLAIN_SPARSE_DAYS} d: ${note}`);
+      console.log(`${label}: sparse (a control page priced, so not throttled), rests from plain pages (${plainSparse[graphKey(q)].n} in a row): ${note}`);
     } else if (enough || thin) {
       state[graphKey(q)] = observedAt;
       plainOffset[graphKey(q)] = offset;
       delete fails[graphKey(q)];
-      for (const k of Object.keys(plainSparse)) if (routeOfKey(k) === q.routeId) delete plainSparse[k];
+      delete plainSparse[graphKey(q)];
       run.ok++;
       pausesInARow = 0;
       console.log(`${label}: ${thin ? 'thin (a control page priced, so not throttled), done: ' : ''}${note}`);
@@ -301,7 +286,8 @@ async function main() {
   const salesFile = path.join(dataDir, 'state', 'sales.json');
   const sales = readJson(salesFile, null);
   const plainSparseFile = path.join(dataDir, 'state', 'plain-sparse.json');
-  const plainSparse = readJson(plainSparseFile, {});
+  // Entries from before Dec 25 2026 (a bare time, benching the whole route for 7 days) are dropped.
+  const plainSparse = Object.fromEntries(Object.entries(readJson(plainSparseFile, {})).filter(([, e]) => typeof e !== 'string'));
   const plainOffsetFile = path.join(dataDir, 'state', 'plain-offset.json');
   const plainOffset = readJson(plainOffsetFile, {});
   const observedAt = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
@@ -327,6 +313,7 @@ async function main() {
     return;
   }
 
+  const searches = []; // the plain pages' flights, for the build's flight checks (--searches-out)
   const budget = budgetFrom(t0);
   if (budget < BUDGET_MS) console.log(`started late: scrape budget ${Math.max(0, Math.round(budget / 60_000))} of ${config.budgetMinutes} min`);
 
@@ -375,10 +362,10 @@ async function main() {
         const helpers = !only && !focus.length ? PLAIN_HELPERS : 0;
         const { plain, browser } = splitPlain(work, plainSparse, Date.now());
         if (helpers) console.log(`plain helpers: plain graphs ${n + 1}-${n * (helpers + 1)} of ${plain.length} left to them`);
-        console.log(`plain-sparse: ${browser.length} due graphs left to the browser (plain pages empty within ${PLAIN_SPARSE_DAYS} d)`);
-        // A third more graphs than the page cap covers: sparse ones take 4-5 pages, not a graph's worth, and
-        // runs ended out of graphs (408 of 450 pages, Dec 21 17:05). Helpers' slices start at n, so none with them.
-        const take = helpers ? n : Math.ceil(n * 4 / 3);
+        console.log(`plain-sparse: ${browser.length} due graphs left to the browser (plain pages empty last time, resting)`);
+        // Twice the graphs the page cap covers: sparse ones take 4-5 pages, not a graph's worth, and come
+        // first (never done, they stay the most overdue). Helpers' slices start at n, so none with them.
+        const take = helpers ? n : 2 * n;
         forPlain = plain.slice(0, take);
         work = [...forPlain, ...browser, ...plain.slice(helpers ? n * (helpers + 1) : take)];
       }
@@ -439,14 +426,14 @@ async function main() {
       if (SOURCE === 'graph') await pool(work, run.pages, (q) => graph(q, false));
       else {
         const record = (q, cells) => recordCells(dataDir, q.routeId, q.tripLen ?? 0, cells, { observedAt, egress });
-        if (SOURCE === 'plain') await plainSweep({ work, run, state, fails, plainSparse, plainOffset, record, observedAt, t0, budget, window: config.window, control: config.control });
+        if (SOURCE === 'plain') await plainSweep({ work, run, state, fails, plainSparse, plainOffset, searches, record, observedAt, t0, budget, window: config.window, control: config.control });
         else {
           // Both at once on their own graphs: the plain pages are paced, so the browser waiting for them
           // left it ~1 graph a run (Dec 19), and graph RPCs don't use up the IP's plain budget.
           const n = forPlain.length;
           console.log(`both: plain pages take graphs 1-${n}, the browser ${n + 1}-${work.length} beside them`);
           await Promise.all([
-            plainSweep({ work: forPlain, run, state, fails, plainSparse, plainOffset, record, observedAt, t0, budget, window: config.window, control: config.control }),
+            plainSweep({ work: forPlain, run, state, fails, plainSparse, plainOffset, searches, record, observedAt, t0, budget, window: config.window, control: config.control }),
             pool(work.slice(n), run.pages, (q) => graph(q, false)),
           ]);
         }
@@ -461,6 +448,10 @@ async function main() {
     await browser.close();
   }
 
+  if (arg('searches-out')) {
+    fs.writeFileSync(arg('searches-out'), zlib.gzipSync(searches.map((r) => `${JSON.stringify(r)}\n`).join('')));
+    console.log(`plain pages' flights: ${searches.length} searches kept for the build`);
+  }
   writeJson(stateFile, Object.fromEntries(Object.entries(state).sort()));
   writeJson(failsFile, Object.fromEntries(Object.entries(fails).sort()));
   writeJson(plainSparseFile, Object.fromEntries(Object.entries(plainSparse).sort()));

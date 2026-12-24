@@ -193,7 +193,8 @@ rc=0
 
 if [[ $step == all || $step == scrape ]]; then
 set +e
-node scraper/bin/sweep.js --data "$DATA_DIR" --egress "${EGRESS:-direct}" "$@"
+rm -f "$REPO_ROOT/.sweep-searches.json.gz" # an earlier local run's
+node scraper/bin/sweep.js --data "$DATA_DIR" --egress "${EGRESS:-direct}" --searches-out "$REPO_ROOT/.sweep-searches.json.gz" "$@"
 rc=$?
 set -e
 # The scrape is committed before the build, so a build that overruns the job can't lose it.
@@ -212,7 +213,7 @@ set +e
 # OOM kill of its own cgroup (exit 137, logged below) instead of starving the runner agent, which
 # then "lost communication" (Dec 3-4, four sweeps, logs lost). Probed first: no systemd, no cap.
 mem_cap "${BUILD_MEM_MAX:-}" "$DATA_DIR" build
-"${cap[@]}" node scraper/bin/build-trips.js --data "$DATA_DIR" ${BUILD_DEADLINE:+--deadline "$BUILD_DEADLINE"} --search-cache "$REPO_ROOT/.search-cache.json.gz" --search-extra "$REPO_ROOT/.search-extra.json.gz" --runner-queue "$REPO_ROOT/.search-queue-runner.json" --search-queue "$REPO_ROOT/.search-queue.json" --booking-cache "$REPO_ROOT/.booking-cache.json" --booking-queue "$REPO_ROOT/.booking-queue.json" --booking-extra "$REPO_ROOT/.booking-extra.json,$REPO_ROOT/.booking-extra-2.json" --booking-checked "$REPO_ROOT/.booking-checked.json" --booking-ties "$REPO_ROOT/.booking-ties.json"
+"${cap[@]}" node scraper/bin/build-trips.js --data "$DATA_DIR" ${BUILD_DEADLINE:+--deadline "$BUILD_DEADLINE"} --search-cache "$REPO_ROOT/.search-cache.json.gz" --sweep-searches "$REPO_ROOT/.sweep-searches.json.gz" --search-extra "$REPO_ROOT/.search-extra.json.gz" --runner-queue "$REPO_ROOT/.search-queue-runner.json" --search-queue "$REPO_ROOT/.search-queue.json" --booking-cache "$REPO_ROOT/.booking-cache.json" --booking-queue "$REPO_ROOT/.booking-queue.json" --booking-extra "$REPO_ROOT/.booking-extra.json,$REPO_ROOT/.booking-extra-2.json" --booking-checked "$REPO_ROOT/.booking-checked.json" --booking-ties "$REPO_ROOT/.booking-ties.json"
 brc=$?
 if [[ $brc != 0 ]]; then
 	rc=1
