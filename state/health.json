@@ -1,7 +1,49 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-24T07:06:04Z",
+ "lastSuccess": "2026-12-24T08:06:19Z",
  "runs": [
+  {
+   "at": "2026-12-24T08:06:19Z",
+   "egress": "vpn",
+   "control": 6,
+   "ok": 32,
+   "failed": 0,
+   "cells": 547,
+   "priced": 414,
+   "changes": 232,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 333,
+   "pages": 6,
+   "plain": {
+    "dates": 10,
+    "stride": 5,
+    "pages": 315,
+    "empty": 49,
+    "errors": 5,
+    "refused": 5,
+    "cooldowns": 1,
+    "stopped": null
+   },
+   "tries": 65,
+   "blocks": {
+    "graph": 31,
+    "page": 0,
+    "firstAfterS": 32,
+    "firstAfterTries": 6
+   },
+   "pauses": 7,
+   "pausedMs": 1800000,
+   "deferred": 2,
+   "skipped": 299,
+   "seconds": 1536,
+   "success": true
+  },
   {
    "at": "2026-12-24T07:06:04Z",
    "egress": "vpn",
@@ -982,50 +1024,6 @@
    "deferred": 3,
    "skipped": 278,
    "seconds": 1500,
-   "success": true
-  },
-  {
-   "at": "2026-12-23T08:06:27Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 42,
-   "failed": 1,
-   "cells": 439,
-   "priced": 343,
-   "changes": 200,
-   "errors": [
-    "YVR-BKK-Y 18d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in"
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1315
-   },
-   "due": 328,
-   "pages": 6,
-   "plain": {
-    "dates": 10,
-    "stride": 5,
-    "pages": 450,
-    "empty": 92,
-    "errors": 4,
-    "refused": 3,
-    "sparse": 3,
-    "stopped": "page cap 450"
-   },
-   "tries": 80,
-   "blocks": {
-    "graph": 33,
-    "page": 0,
-    "firstAfterS": 23,
-    "firstAfterTries": 6
-   },
-   "pauses": 6,
-   "pausedMs": 1920000,
-   "deferred": 8,
-   "skipped": 274,
-   "seconds": 1963,
    "success": true
   }
  ]
