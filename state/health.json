@@ -1,7 +1,50 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-24T01:06:18Z",
+ "lastSuccess": "2026-12-24T02:06:06Z",
  "runs": [
+  {
+   "at": "2026-12-24T02:06:06Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 39,
+   "failed": 0,
+   "cells": 413,
+   "priced": 313,
+   "changes": 239,
+   "errors": [],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1315
+   },
+   "due": 316,
+   "pages": 6,
+   "plain": {
+    "dates": 10,
+    "stride": 5,
+    "pages": 425,
+    "empty": 90,
+    "errors": 10,
+    "refused": 10,
+    "sparse": 1,
+    "cooldowns": 1,
+    "stopped": null
+   },
+   "tries": 68,
+   "blocks": {
+    "graph": 26,
+    "page": 0,
+    "firstAfterS": 26,
+    "firstAfterTries": 6
+   },
+   "pauses": 6,
+   "pausedMs": 1680000,
+   "deferred": 2,
+   "skipped": 274,
+   "seconds": 1500,
+   "success": true
+  },
   {
    "at": "2026-12-24T01:06:18Z",
    "egress": "vpn",
@@ -982,49 +1025,6 @@
    },
    "pauses": 8,
    "pausedMs": 1680000,
-   "deferred": 2,
-   "skipped": 307,
-   "seconds": 1500,
-   "success": true
-  },
-  {
-   "at": "2026-12-23T02:06:11Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 41,
-   "failed": 0,
-   "cells": 580,
-   "priced": 501,
-   "changes": 312,
-   "errors": [],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1315
-   },
-   "due": 351,
-   "pages": 6,
-   "plain": {
-    "dates": 10,
-    "stride": 5,
-    "pages": 415,
-    "empty": 76,
-    "errors": 3,
-    "refused": 2,
-    "sparse": 1,
-    "cooldowns": 1,
-    "stopped": null
-   },
-   "tries": 76,
-   "blocks": {
-    "graph": 30,
-    "page": 2,
-    "firstAfterS": 28,
-    "firstAfterTries": 6
-   },
-   "pauses": 7,
-   "pausedMs": 1560000,
    "deferred": 2,
    "skipped": 307,
    "seconds": 1500,
