@@ -618,7 +618,7 @@ test('no top flight connects: the flights leaving after the connection are searc
 
 test('past the inline horizon: one browser page per search, its full list reused when nothing connects', async () => {
   const { addDetails, flightsOf } = require('../scraper/src/trips/details');
-  const far = new Date(Date.now() + 320 * 864e5).toISOString().slice(0, 10);
+  const far = new Date(Date.now() + 340 * 864e5).toISOString().slice(0, 10);
   const next = new Date(Date.parse(far) + 2 * 864e5).toISOString().slice(0, 10);
   const ymd = (s) => s.split('-').map(Number);
   // One GetShoppingResults payload row, laid out like the page's (flights.js parseResults).
@@ -650,7 +650,7 @@ test('past the inline horizon: one browser page per search, its full list reused
 
 test('a search at the head of the search runner\'s queue is left to it: not paged, kept wanted', async () => {
   const { addDetails, flightsOf } = require('../scraper/src/trips/details');
-  const far = new Date(Date.now() + 320 * 864e5).toISOString().slice(0, 10);
+  const far = new Date(Date.now() + 340 * 864e5).toISOString().slice(0, 10);
   const trip = { order: [[0, 'out']], tickets: [{ kind: 'ow', cabin: 'Y', from: 'BKK', to: 'HAN', date: far, price: 200 }] };
   const key = JSON.stringify(flightsOf(trip)[0].query);
   let pages = 0;

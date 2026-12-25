@@ -42,6 +42,9 @@ function parseResults(ds1) {
 // Search pages inline their results only this many days out; past it the page loads them in the
 // browser (probed 2026-11-02: HAN-DAD rows to 300 days out, none at 302).
 const INLINE_DAYS = 300;
+// The flight checks' limit: by Dec 25 pages inlined rows to 328 days out (none at 330). The sweep's plain
+// graphs stay at INLINE_DAYS: every date more slows the round of all of them.
+const SEARCH_DAYS = 328;
 
 const dedupe = (opts) => [...new Map(opts.map((o) => [`${o.price} ${o.legs.map((l) => `${l.code} ${l.depDate}`)}`, o])).values()];
 
@@ -75,4 +78,4 @@ async function search(query, { browser = null, tries = 2 } = {}) {
   return dedupe((await browser(query)).flatMap(parseResults));
 }
 
-module.exports = { parseOptions, parseResults, search, searchPlain, searchQuery, dedupe, INLINE_DAYS };
+module.exports = { parseOptions, parseResults, search, searchPlain, searchQuery, dedupe, INLINE_DAYS, SEARCH_DAYS };

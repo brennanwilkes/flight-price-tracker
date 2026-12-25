@@ -10,7 +10,7 @@
  * option: { price, min, airlines, legs: [{ code, airline, from, to, dep, arr, depDate, arrDate,
  * min, plane }], stops: [{ at, min }], likely? }.
  */
-const { parseResults, searchQuery, dedupe, INLINE_DAYS } = require('../gflights/flights');
+const { parseResults, searchQuery, dedupe, SEARCH_DAYS } = require('../gflights/flights');
 // In a thread of its own, off the checks' event loop (gflights/plain-thread.js).
 const { searchPlain } = require('../gflights/plain-thread');
 const { airportsOf, isLong } = require('../../../frontend/app/cities.js');
@@ -78,7 +78,7 @@ const connPen = (f, o) => {
   const over = (o.stops ?? []).reduce((sum, s) => sum + Math.max(0, s.min - SHORT_CONNECT), 0);
   return over && samePrice(f.ticket.cabin) * (f.dir === 'out' ? o.price : f.ticket.price) * Math.min(1, over / LONG_CONNECT);
 };
-const far = (q) => (Date.parse(q.out) - Date.now()) / 864e5 > INLINE_DAYS;
+const far = (q) => (Date.parse(q.out) - Date.now()) / 864e5 > SEARCH_DAYS;
 /**
  * The hour on `date` from which a flight can follow the earliest of `before` (the previous
  * flight's options), for a search of only those flights; null when every flight that day would
@@ -232,7 +232,13 @@ async function addDetails(trips, cache = new Map(), browser = null, listed = nul
     r.then(done, done);
     return r;
   };
+  // `cache.plainMax` ({ checks, returns }, build-trips.js): plain fetches a build may make of each kind,
+  // most wanted first; past it a search goes to a browser page, as one with none inlined does.
+  const plainMade = (cache.plainMade ??= { checks: 0, returns: 0 });
   const fetchPlain = (p, q, tries) => plain(p, deadline, async () => {
+    const kind = q.selected ? 'returns' : 'checks';
+    if (cache.plainMax && plainMade[kind] >= cache.plainMax[kind]) return [];
+    plainMade[kind]++;
     for (let w; (w = (cache.blockedUntil ?? 0) - Date.now()) > 0;) await sleep(w);
     const t0 = Date.now();
     try {
@@ -283,7 +289,7 @@ async function addDetails(trips, cache = new Map(), browser = null, listed = nul
   };
   // Plain first; a page with none inlined, in a browser. (Asked again plain 20 s on, 0 of 291 had
   // them: 06:05 sweep, 2026-11-02.)
-  // Past INLINE_DAYS no page inlines anything: straight to a browser. A browser page loads the full
+  // Past SEARCH_DAYS no page inlines anything: straight to a browser. A browser page loads the full
   // list ("View more flights" included), kept as the search's full list too.
   const plainThenPage = async (q, p, key) => {
     if (!(page && far(q))) {
@@ -294,6 +300,15 @@ async function addDetails(trips, cache = new Map(), browser = null, listed = nul
     const all = await inPage(p, q, { timeout: SLOW_PAGE_MS }, key && [key, `full ${key}`]);
     if (key) cache.set(`full ${key}`, Promise.resolve(all));
     return all;
+  };
+  // A round trip's returns: a plain page inlines them too (Dec 25: 3 of 4, the other refused), where a
+  // browser page mostly waits out its 60 s. None, refused or late: the browser's (inPage keeps it wanted).
+  const returnPage = async (p, q, key) => {
+    if (cache.plainMax && !far(q)) {
+      const rows = await fetchPlain(p, q, 1).catch(() => []);
+      if (rows.length) { tally.returnPlain = (tally.returnPlain ?? 0) + 1; return rows; }
+    }
+    return inPage(p, q, { timeout: SLOW_PAGE_MS }, [key]);
   };
   // A stale result serves now; a fresh one replaces it once searched, after every check's search.
   const refresh = (key, run) => {
@@ -359,7 +374,7 @@ async function addDetails(trips, cache = new Map(), browser = null, listed = nul
   cache.searchReturn = (q, p = RETURN_PRIO + prio) => {
     const key = JSON.stringify(q);
     if (!cache.has(key) && !stale.has(key) && Date.now() > deadline) tally.returnLate++;
-    return once(key, (pp) => { tally.returns++; return inPage(pp, q, { timeout: SLOW_PAGE_MS }, [key]); }, p, { q, keys: [key] });
+    return once(key, (pp) => { tally.returns++; return returnPage(pp, q, key); }, p, { q, keys: [key] });
   };
   // A window (q.after) is a plain search only: not the runner's.
   const searchOnce = (q, key = JSON.stringify(q), p = prio) => once(key, (pp) => plainThenPage(q, pp, key), p, q.after ? null : { q, keys: [key, `full ${key}`] });
@@ -508,7 +523,7 @@ async function addDetails(trips, cache = new Map(), browser = null, listed = nul
       const run = (p = RETURN_PRIO + prio) => {
         whyNew();
         if (!cache.has(key) && !stale.has(key) && Date.now() > deadline) tally.returnLate++;
-        return once(key, (pp) => { tally.returns++; return inPage(pp, q, { timeout: SLOW_PAGE_MS }, [key]); }, p, { q, keys: [key] }).then((list) => {
+        return once(key, (pp) => { tally.returns++; return returnPage(pp, q, key); }, p, { q, keys: [key] }).then((list) => {
           // Telemetry: how each kept trip's return search ended (a trip left `likely` is hidden as
           // "return not searched" whatever the reason).
           const ended = (w) => { (tally.returnEnd ??= {})[w] = (tally.returnEnd[w] ?? 0) + 1; };

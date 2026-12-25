@@ -65,7 +65,7 @@ const { CITIES, airportsOf, isPacific } = require('../../frontend/app/cities.js'
 const { recordHistory, valuesAt, keyOf, writeHistoryDays } = require('../src/trips/history');
 const { viewOf, addDetails, prefetch, returnsDone, returnsFor, returnsReady, searched, capped, longestOf, listedOnly, unlistedWhy, useBookings, useHeld } = require('../src/trips/details');
 const { loadBookings, saveBookings, applyBookings, stripBookings, bookingCandidates, bookingPass, passLine, listedOf, keyOf: bookingKey, legsKey, boardHold, BOOKING_HOURS } = require('../src/trips/bookings');
-const { inCabin, bookingUrl, canary } = require('../src/gflights/booking');
+const { inCabin, bookingUrl, canary, canaryOk } = require('../src/gflights/booking');
 const { openBrowserThread } = require('../src/gflights/browser-thread');
 const { monitorEventLoopDelay } = require('node:perf_hooks');
 const alertConfig = require('../config/alerts.json');
@@ -151,7 +151,12 @@ const SEARCH_QUEUE_MAX = 8000; // the search runner's queue: more than a run of 
 // How far into its queue the search runner gets in a run (630-905, 12:05-11:05 am Vancouver Nov 14),
 // with room: the builds leave these to it. Doubled Nov 16: the runner skips what its last run
 // searched (the queue's head, written beside that run) and works the ~800 behind them.
-const RUNNER_REACH = 2000;
+// With the runner off (SEARCH_PAGES=off) nothing is left to it: Dec 19-25 its 2,000 most wanted were, and
+// nobody made them.
+const RUNNER_REACH = process.env.SEARCH_PAGES === 'off' ? 0 : 2000;
+// Plain fetches a build makes (details.js plainMax): about what it made before (~450-600), since the
+// sweep's price pages share the IP's allowance.
+const PLAIN_MAX = { checks: 350, returns: 150 };
 
 /**
  * Search results from earlier builds, under SEARCH_HOURS old: { cache: key → result, at: key → ISO
@@ -772,6 +777,7 @@ async function main() {
   };
   const details0 = !process.argv.includes('--no-details');
   const searches = loadSearches(arg('search-cache'), Date.parse(generatedAt), arg('search-extra'), arg('sweep-searches'));
+  searches.cache.plainMax = PLAIN_MAX;
   // The searches the search runner is making this hour (--runner-queue: the queue it works, the
   // last build's): not paged here too (details.js runnerKeys).
   if (arg('runner-queue')) {
@@ -843,7 +849,7 @@ async function main() {
       console.log(`booking pages beside the scrape: exit IP ${egress}; canary ${view}`);
       // This IP also carries the scrape and the checks: short from the start at 10:05 pm (2026-11-12).
       // What it checks on the short list is kept SHORT_HOURS (bookings.js), then asked again.
-      const s = await bookingPass(itins, (t) => b.bookingSellers(t), bookings, { until: Date.now() + BOOKING_WARM_MS, pages: BOOKING_PAGES.warm, inCabin, short: () => !view.startsWith('full'), primary: homes[0] });
+      const s = await bookingPass(itins, (t) => b.bookingSellers(t), bookings, { until: Date.now() + BOOKING_WARM_MS, pages: BOOKING_PAGES.warm, inCabin, short: () => !canaryOk(view), primary: homes[0] });
       console.log(`booking pages beside the scrape: canary after ${await canary((t) => b.bookingSellers(t))}`);
       console.log(`booking pages beside the scrape: ${s.checked} of ${itins.length} checked, ${s.cheaper} cheaper than listed, ${s.none} with no seller in its cabin, ${s.failed} failed, ${s.left} left; ${Math.round(s.ms / 1000)} s`);
       console.log(`booking pages beside the scrape: ${passLine(s)}`);
@@ -1060,6 +1066,7 @@ async function main() {
       await chrome.close();
     }
     const t = searches.cache.tally ?? {};
+    console.log(`plain searches: ${searches.cache.plainMade?.checks ?? 0} of ${PLAIN_MAX.checks} for checks, ${searches.cache.plainMade?.returns ?? 0} of ${PLAIN_MAX.returns} for returns (${t.returnPlain ?? 0} listed them)`);
     const why = `${t.far ?? 0} past the inline horizon (straight to a browser), ${t.empty ?? 0} pages with none inlined, ${t.window ?? 0} searched again after the connection (connected ${t.windowHit ?? 0} of ${t.windowTry ?? 0} trips' misses), ${t.full ?? 0} full lists, ${t.pages ?? 0} browser pages (${t.runner ?? 0} left to the search runner), ${t.refreshed ?? 0} stale searches refreshed, ${t.outdated ?? 0} under ${SEARCH_HOURS} h old outdated by a graph price change (${t.outdatedUp ?? 0} up, ${t.outdatedDown ?? 0} down),${t.returns ?? 0} round trips' returns searched with the outbound chosen, ${t.returnLate ?? 0} skipped out of time (${t.returnHit ?? 0} returns shown from one), ${t.blocked ?? 0} refused by Google`;
     const pct = (a, q) => (a.length ? `${(a.toSorted((x, y) => x - y)[Math.floor(q * (a.length - 1))] / 1000).toFixed(1)} s` : '-');
     console.log(`search mix: ${why}`);

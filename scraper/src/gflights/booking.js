@@ -101,12 +101,20 @@ const L = (code, from, to, depDate) => ({ code, from, to, depDate });
 const CANARY = { kind: 'rt', from: 'YVR', to: 'HKG', date: '2027-09-10', ret: '2027-09-25', cabin: 'J',
   flights: { out: { legs: [L('PR117', 'YVR', 'MNL', '2027-09-10'), L('PR318', 'MNL', 'HKG', '2027-09-12')] }, back: { legs: [L('PR311', 'HKG', 'MNL', '2027-09-25'), L('PR116', 'MNL', 'YVR', '2027-09-26')] } } };
 
-/** The canary's result, one line: "full|short: N sellers, $X Seller", or "failed: why". */
+/**
+ * The canary's result, one line: "full|short: N sellers, $X Seller", "gone: …" or "failed: why".
+ * Gone: the page answered with no seller at all, so its flights aren't sold any more; that says nothing
+ * of the IP (a short list had 4-8). Dec 24 PR117 was retimed, and both runners held every page.
+ */
 async function canary(sellers) {
   try {
     const got = await sellers(CANARY);
+    if (!got.length) return 'gone: 0 sellers, its flights are no longer sold (pick a new CANARY, gflights/booking.js)';
     return `${got[0]?.price < CANARY_FULL_BELOW || got.length >= CANARY_FULL_SELLERS ? 'full' : 'short'}:${got.length} sellers, $${got[0]?.price} ${got[0]?.sellerName ?? ''}`.trim();
   } catch (e) { return `failed: ${String(e.message).slice(0, 50)}`; }
 }
 
-module.exports = { bookingUrl, bookingSellers, inCabin, canary, CANARY };
+/** Whether booking pages go on after this canary line: not short, not failed. */
+const canaryOk = (line) => /^(full|gone):/.test(line);
+
+module.exports = { bookingUrl, bookingSellers, inCabin, canary, canaryOk, CANARY };

@@ -67,6 +67,7 @@ jobs:
       PLAIN_PAGES_PER_MIN: ${{ vars.PLAIN_PAGES_PER_MIN }}
       PLAIN_HELPERS: ${{ vars.PLAIN_HELPERS }}
       CLICK_PREP: ${{ vars.CLICK_PREP }}
+      SEARCH_PAGES: ${{ vars.SEARCH_PAGES }}
       # The booking runner (job `booking`) takes the queue from the front; this job's pass beside the scrape from the back.
       BOOKING_RUNNER: '1'
     steps:

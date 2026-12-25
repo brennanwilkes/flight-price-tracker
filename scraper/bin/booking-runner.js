@@ -26,7 +26,7 @@ const { loadBookings, saveBookings, bookingCandidates, bookingPass, passLine, du
 const { useBookings } = require('../src/trips/details');
 const { provenPrice, TRIED_HOURS } = require('../src/trips/ties');
 const { fareKey } = require('../src/trips/fares');
-const { inCabin, canary } = require('../src/gflights/booking');
+const { inCabin, canary, canaryOk } = require('../src/gflights/booking');
 const { openBrowserThread } = require('../src/gflights/browser-thread');
 const { Pacer, cpuMeter, pacerOpts } = require('../src/pacer');
 
@@ -93,7 +93,7 @@ const hashOf = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h
   // Vancouver, 2026-11-12: full for 15 min, rejected from 20, short by 35; full again an hour on).
   // So pages are held while the canary isn't full (asked every 2 min), what's checked meanwhile in
   // the ties' searches is marked short, and pages are paced (--gap ms between starts: is it the rate?).
-  const isFull = () => view.startsWith('full');
+  const isFull = () => canaryOk(view);
   // Google gives a session the full seller list for ~500 booking pages, then short; a new session on
   // the same IP is full again (1:05 pm Vancouver, 2026-11-13: short at 29 min in the runner's, full
   // in a new one). So a new session every --session-pages, and at once when the canary reads short.
@@ -106,15 +106,15 @@ const hashOf = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h
   const ask = () => canary((t) => b.bookingSellers(t));
   const watch = setInterval(async () => {
     let v = await ask();
-    if (!v.startsWith('full') && isFull()) {
+    if (!canaryOk(v) && isFull()) {
       await sleep(30e3); v = await ask();
       // Short twice: the same page in a new session (no cookies from this one), same IP. Full there:
       // the session's limit, so pages go on in a new one; short there too: the IP's, pages held.
-      if (!v.startsWith('full')) {
+      if (!canaryOk(v)) {
         const f = await canary((t) => b.freshSellers(t));
         console.log(`  ${Math.round((Date.now() - t0) / 60e3)} min: canary short in this session (${sessionPages} pages); in a new session on the same IP: ${f}`);
         pacer.signal('canary short');
-        if (f.startsWith('full')) { await renew('short'); v = f; }
+        if (canaryOk(f)) { await renew('short'); v = f; }
       }
     }
     if (v !== view) console.log(`  ${Math.round((Date.now() - t0) / 60e3)} min: canary ${v}`);

@@ -104,7 +104,14 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
 - The sweep's plain pages hand their flights to the build (`.sweep-searches.json.gz`: `--searches-out` →
   `--sweep-searches`), as search-cache rows keyed by `searchQuery` (`gflights/flights.js`), which the flight checks
   use too. The build's own plain fetches came back ~93% empty (Dec 22-24), so shown trips fell 10,362 → 3,448.
-  A round trip still needs its return searched in a browser page.
+  Most are for dates no shown trip uses, so shown trips kept falling (2,459 on Dec 25). Dec 25 fixes:
+  - `SEARCH_PAGES=off` also reaches the sweep job: the builds had left the 2,000 most wanted searches to the
+    switched-off search runner since Dec 19 (`RUNNER_REACH`, `build-trips.js`).
+  - Returns (with the outbound chosen) and dates to 328 days out (`SEARCH_DAYS`) are tried on plain pages first;
+    browser search pages mostly wait out 60 s. `PLAIN_MAX` caps a build's plain fetches (the IP's allowance is
+    shared with the sweep's price pages). Log line: `plain searches: …`.
+- The booking canary is a fixed itinerary: `canary gone: 0 sellers` means its flights were retimed or dropped (PR117,
+  Dec 24: both runners held every page). Pages go on, but short lists go unnoticed until a new `CANARY` is picked.
 - Trips planned is the health number (`N trips planned` in the sweep log): ~1,000,000 before Dec 16, 1,300 on
   Dec 20, ~30k on Dec 21, with every run green. Cause: cells older than 48 h were dropped (`staleAfterHours`)
   while ~45 graphs an hour of ~5,700 take 5+ days to go round. `staleMinHours` in `config/sweep.json` is 240

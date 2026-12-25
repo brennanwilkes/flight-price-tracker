@@ -228,3 +228,12 @@ test('a recheck is compared with the expired price kept 48 h (map.prev), which i
   assert.deepStrictEqual(Object.keys(back), [keyOf(timed)]);
   assert.strictEqual(back[keyOf(timed)].price, 3450);
 });
+
+test('the canary: no seller at all is its flights gone, not a short list, and pages go on', async () => {
+  const { canary, canaryOk } = require('../scraper/src/gflights/booking');
+  const sellers = (n, price) => async () => Array.from({ length: n }, () => ({ price, sellerName: 'X' }));
+  assert.match(await canary(sellers(0)), /^gone:/);
+  assert.match(await canary(sellers(5, 4612)), /^short:5/);
+  assert.match(await canary(sellers(4, 3969)), /^full:4/);
+  assert.deepStrictEqual(await Promise.all([sellers(0), sellers(5, 4612), sellers(4, 3969), async () => { throw new Error('no reply'); }].map(async (s) => canaryOk(await canary(s)))), [true, false, true, false]);
+});
