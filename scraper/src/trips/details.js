@@ -219,7 +219,7 @@ async function addDetails(trips, cache = new Map(), browser = null, listed = nul
   const LATE = { error: 'out of time', late: true }; // not cached
   const plain = slots(cache, 'plain', CONCURRENCY);
   const page = browser && slots(cache, 'pages', pages);
-  const tally = (cache.tally ??= { returns: 0, returnHit: 0, returnLate: 0, empty: 0, pages: 0, full: 0, far: 0, window: 0, windowTry: 0, windowHit: 0, refreshed: 0, blocked: 0, plain: 0, plainEmpty: 0, timeouts: 0, errors: 0, plainMs: [], netMs: [], pageMs: [] });
+  const tally = (cache.tally ??= { returns: 0, returnHit: 0, returnLate: 0, pages: 0, full: 0, far: 0, window: 0, windowTry: 0, windowHit: 0, refreshed: 0, blocked: 0, plain: 0, plainEmpty: 0, timeouts: 0, errors: 0, plainMs: [], netMs: [], pageMs: [] });
   const stale = cache.stale ?? new Map(); // key → result, from earlier builds past their fresh hours
   const stats = { searches: 0, failed: 0, late: 0, full: 0, connection: 0, none: 0, stay: 0 };
   // A result into the cache as it comes; out of time: out again, not a result.
@@ -237,7 +237,7 @@ async function addDetails(trips, cache = new Map(), browser = null, listed = nul
   const plainMade = (cache.plainMade ??= { checks: 0, returns: 0 });
   const fetchPlain = (p, q, tries) => plain(p, deadline, async () => {
     const kind = q.selected ? 'returns' : 'checks';
-    if (cache.plainMax && plainMade[kind] >= cache.plainMax[kind]) return [];
+    if (cache.plainMax && plainMade[kind] >= cache.plainMax[kind]) { tally.plainCapped = (tally.plainCapped ?? 0) + 1; return []; }
     plainMade[kind]++;
     for (let w; (w = (cache.blockedUntil ?? 0) - Date.now()) > 0;) await sleep(w);
     const t0 = Date.now();
@@ -295,7 +295,6 @@ async function addDetails(trips, cache = new Map(), browser = null, listed = nul
     if (!(page && far(q))) {
       const opts = await fetchPlain(p, q);
       if (opts.length || !page || q.after) return opts; // a window empty: the full list decides
-      tally.empty++;
     } else tally.far++;
     const all = await inPage(p, q, { timeout: SLOW_PAGE_MS }, key && [key, `full ${key}`]);
     if (key) cache.set(`full ${key}`, Promise.resolve(all));

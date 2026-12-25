@@ -154,9 +154,10 @@ const SEARCH_QUEUE_MAX = 8000; // the search runner's queue: more than a run of 
 // With the runner off (SEARCH_PAGES=off) nothing is left to it: Dec 19-25 its 2,000 most wanted were, and
 // nobody made them.
 const RUNNER_REACH = process.env.SEARCH_PAGES === 'off' ? 0 : 2000;
-// Plain fetches a build makes (details.js plainMax): about what it made before (~450-600), since the
-// sweep's price pages share the IP's allowance.
-const PLAIN_MAX = { checks: 350, returns: 150 };
+// Plain fetches a run makes (details.js plainMax). The IP's allowance goes to the sweep's price pages:
+// beside or after them nearly every other plain page comes back empty (Dec 25: 7 of a build's 359 listed
+// any flight, 0 of ~10 returns a build). A build's few show in the log whether that changes.
+const PLAIN_MAX = { warm: { checks: 0, returns: 0 }, build: { checks: 20, returns: 5 } };
 
 /**
  * Search results from earlier builds, under SEARCH_HOURS old: { cache: key → result, at: key → ISO
@@ -777,7 +778,8 @@ async function main() {
   };
   const details0 = !process.argv.includes('--no-details');
   const searches = loadSearches(arg('search-cache'), Date.parse(generatedAt), arg('search-extra'), arg('sweep-searches'));
-  searches.cache.plainMax = PLAIN_MAX;
+  const plainMax = warm ? PLAIN_MAX.warm : PLAIN_MAX.build;
+  searches.cache.plainMax = plainMax;
   // The searches the search runner is making this hour (--runner-queue: the queue it works, the
   // last build's): not paged here too (details.js runnerKeys).
   if (arg('runner-queue')) {
@@ -1066,8 +1068,8 @@ async function main() {
       await chrome.close();
     }
     const t = searches.cache.tally ?? {};
-    console.log(`plain searches: ${searches.cache.plainMade?.checks ?? 0} of ${PLAIN_MAX.checks} for checks, ${searches.cache.plainMade?.returns ?? 0} of ${PLAIN_MAX.returns} for returns (${t.returnPlain ?? 0} listed them)`);
-    const why = `${t.far ?? 0} past the inline horizon (straight to a browser), ${t.empty ?? 0} pages with none inlined, ${t.window ?? 0} searched again after the connection (connected ${t.windowHit ?? 0} of ${t.windowTry ?? 0} trips' misses), ${t.full ?? 0} full lists, ${t.pages ?? 0} browser pages (${t.runner ?? 0} left to the search runner), ${t.refreshed ?? 0} stale searches refreshed, ${t.outdated ?? 0} under ${SEARCH_HOURS} h old outdated by a graph price change (${t.outdatedUp ?? 0} up, ${t.outdatedDown ?? 0} down),${t.returns ?? 0} round trips' returns searched with the outbound chosen, ${t.returnLate ?? 0} skipped out of time (${t.returnHit ?? 0} returns shown from one), ${t.blocked ?? 0} refused by Google`;
+    console.log(`plain searches: ${searches.cache.plainMade?.checks ?? 0} of ${plainMax.checks} for checks, ${searches.cache.plainMade?.returns ?? 0} of ${plainMax.returns} for returns (${t.returnPlain ?? 0} listed them), ${t.plainCapped ?? 0} not made (over the cap)`);
+    const why = `${t.far ?? 0} past the inline horizon (straight to a browser), ${t.plainEmpty ?? 0} pages with none inlined, ${t.window ?? 0} searched again after the connection (connected ${t.windowHit ?? 0} of ${t.windowTry ?? 0} trips' misses), ${t.full ?? 0} full lists, ${t.pages ?? 0} browser pages (${t.runner ?? 0} left to the search runner), ${t.refreshed ?? 0} stale searches refreshed, ${t.outdated ?? 0} under ${SEARCH_HOURS} h old outdated by a graph price change (${t.outdatedUp ?? 0} up, ${t.outdatedDown ?? 0} down),${t.returns ?? 0} round trips' returns searched with the outbound chosen, ${t.returnLate ?? 0} skipped out of time (${t.returnHit ?? 0} returns shown from one), ${t.blocked ?? 0} refused by Google`;
     const pct = (a, q) => (a.length ? `${(a.toSorted((x, y) => x - y)[Math.floor(q * (a.length - 1))] / 1000).toFixed(1)} s` : '-');
     console.log(`search mix: ${why}`);
     console.log(`return searches for kept trips ended: ${Object.entries(t.returnEnd ?? {}).sort((a, b) => b[1] - a[1]).map(([w, n]) => `${w} ${n}`).join(', ') || 'none'}`);

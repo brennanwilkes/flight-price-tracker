@@ -71,7 +71,8 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   `sweep.js --plain-slice 1` on its IP, pricing the due graphs right after the sweep's own plain slice
   (PLAIN_MAX_PAGES' worth each). `PLAIN_DIRECT_SLICES` (variable, e.g. `[2,3,4,5]`) adds the `plain`
   matrix job: one helper per slice on the runner's own Azure IP, no VPN (public repo, free minutes);
-  PLAIN_HELPERS must count every helper slice (search's 1 + these). Each helper force-pushes its file
+  PLAIN_HELPERS must count every helper slice (search's 1 + these). A slice is skipped only while its helper
+  priced something in the last 3 h (`PLAIN_HELPER_HOURS`), so a throttled helper costs the sweep nothing. Each helper force-pushes its file
   to branch `plain-extra-<slice>` (`scripts/plain_extra.sh`); the next sweep and every helper apply all
   of them (`--plain-in a,b,…`) before planning, and the sweep skips slices 1..PLAIN_HELPERS. Applying is
   idempotent (newer state or cells win). Logs: the search job's `[plain]` lines, the `plain (k)` jobs.
@@ -107,11 +108,15 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   Most are for dates no shown trip uses, so shown trips kept falling (2,459 on Dec 25). Dec 25 fixes:
   - `SEARCH_PAGES=off` also reaches the sweep job: the builds had left the 2,000 most wanted searches to the
     switched-off search runner since Dec 19 (`RUNNER_REACH`, `build-trips.js`).
-  - Returns (with the outbound chosen) and dates to 328 days out (`SEARCH_DAYS`) are tried on plain pages first;
-    browser search pages mostly wait out 60 s. `PLAIN_MAX` caps a build's plain fetches (the IP's allowance is
-    shared with the sweep's price pages). Log line: `plain searches: …`.
+  - Plain pages for returns and for dates to 328 days out (`SEARCH_DAYS`) worked from a home IP, not on the sweep's
+    (0 of ~10 returns a build, 7 of 359 checks). `PLAIN_MAX` now allows none beside the scrape and 25 in the build,
+    leaving the IP to the price pages (~400 a run before 06:05 UTC Dec 25, ~310 after, with an 8 min cooldown nearly
+    every run; cause unknown, the builds' own plain fetches had fallen). Log line: `plain searches: …`.
+  - Before Dec 25 evening `pages with none inlined` also counted fetches never made (over the cap).
 - The booking canary is a fixed itinerary: `canary gone: 0 sellers` means its flights were retimed or dropped (PR117,
-  Dec 24: both runners held every page). Pages go on, but short lists go unnoticed until a new `CANARY` is picked.
+  Dec 24: both runners held every page). Pages go on unguarded. Not replaced on purpose: seller lists stayed as long
+  as before (mean 5-7), and counts swing 8-16 between neighbouring dates, so a canary whose short view isn't known
+  could hold every page again.
 - Trips planned is the health number (`N trips planned` in the sweep log): ~1,000,000 before Dec 16, 1,300 on
   Dec 20, ~30k on Dec 21, with every run green. Cause: cells older than 48 h were dropped (`staleAfterHours`)
   while ~45 graphs an hour of ~5,700 take 5+ days to go round. `staleMinHours` in `config/sweep.json` is 240

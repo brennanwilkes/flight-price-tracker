@@ -98,6 +98,9 @@ const PLAIN_STOP_AFTER = 2;
 const PLAIN_COOLDOWN_MS = 8 * 60000;
 const PLAIN_COOLDOWNS = 2; // cooldowns whose control page is still empty before the run's plain sweep ends
 const PLAIN_HELPERS = Number(process.env.PLAIN_HELPERS || 0); // slices after the sweep's own that helpers price
+// A helper's slice is left to it only while its last file is this fresh and priced something: on a throttled
+// IP (0 graphs in 41 runs, Dec 19-21) the most overdue graphs would go unpriced.
+const PLAIN_HELPER_HOURS = 3;
 const PLAIN_PROBE_PAGES = 3;
 // Below PLAIN_MIN_SHARE but with the control priced, a graph with this share priced is done: that's what
 // its pages inline (benching its whole route lost OSA-DAD-Y, 110 of 150 pages priced, Dec 20-21).
@@ -132,7 +135,7 @@ function applyPlainExtra(file, dataDir, state, fails, plainOffset) {
     cells += fresh.length;
   }
   console.log(`plain helper (${x.egressIp}, ${x.at}): ${graphs} of ${x.graphs.length} graphs applied, ${cells} cells`);
-  return { at: x.at, graphs, cells };
+  return { at: x.at, priced: x.graphs.length, graphs, cells };
 }
 
 async function withRetry(fn, label) {
@@ -359,7 +362,9 @@ async function main() {
       if (SOURCE !== 'graph') {
         // The sweep's plain slice first, then the graphs plain pages can't price, then what the helpers leave.
         const n = plainSliceSize(config.window);
-        const helpers = !only && !focus.length ? PLAIN_HELPERS : 0;
+        const live = (run.plainExtra ?? []).filter((x) => x.priced > 0 && Date.now() - Date.parse(x.at) < PLAIN_HELPER_HOURS * 3600e3).length;
+        const helpers = !only && !focus.length ? Math.min(PLAIN_HELPERS, live) : 0;
+        if (PLAIN_HELPERS) console.log(`plain helpers: ${live} of ${PLAIN_HELPERS} priced graphs in the last ${PLAIN_HELPER_HOURS} h`);
         const { plain, browser } = splitPlain(work, plainSparse, Date.now());
         if (helpers) console.log(`plain helpers: plain graphs ${n + 1}-${n * (helpers + 1)} of ${plain.length} left to them`);
         console.log(`plain-sparse: ${browser.length} due graphs left to the browser (plain pages empty last time, resting)`);
