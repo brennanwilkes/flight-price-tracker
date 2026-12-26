@@ -15,16 +15,27 @@
  * A page every --gap ms at most, --pages at once, a new browser session every --session-pages.
  * --gap and --pages are the start: the pace adapts (src/pacer.js, AIMD) between --gap-min (400) and
  * --gap-max (3000) ms and up to --slots-max (14) slots; --adapt 0 keeps them fixed.
+ *
+ * --plain 1 (sweep.yml job `booking2`, after its booking pages, while SEARCH_PAGES=off): plain pages instead
+ * of the browser, whose searches Google mostly refuses since Dec 16 2026, --max-pages of the queue at most.
+ * --tried <file>: the searches whose page listed nothing, asked last for a day.
  */
 const fs = require('node:fs');
 const zlib = require('node:zlib');
-const { hiddenFirst } = require('../src/trips/hidden-queue');
-const { parseResults, dedupe } = require('../src/gflights/flights');
+const { hiddenFirst, plainQueue } = require('../src/trips/hidden-queue');
+const { parseResults, searchPlain, searchQuery, dedupe, SEARCH_DAYS } = require('../src/gflights/flights');
+const { control } = require('../config/sweep.json');
 const { openBrowserThread } = require('../src/gflights/browser-thread');
 const { Pacer, cpuMeter, pacerOpts } = require('../src/pacer');
 
 const DONE_HOURS = 3; // a search of the last runs' is not made again: the queue's build hadn't merged it
 const PAGE_MS = 60_000; // as details.js SLOW_PAGE_MS: some searches (YYJ business returns) take Google > 30 s
+// Plain pages in a row that list nothing (or are refused) before a control page is asked: a throttled IP's
+// pages come back without rows. Control empty too: a cooldown, then again; the run ends after the last one.
+const PLAIN_EMPTY_ROW = 10;
+const PLAIN_COOLDOWN_MS = 8 * 60_000;
+const PLAIN_COOLDOWNS = 2;
+const PLAIN_CONTROL_DAYS = [0, 7]; // past control.daysOut
 
 const arg = (name, def) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : def; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
@@ -41,12 +52,20 @@ const pct = (a, q) => (a.length ? `${(a.toSorted((x, y) => x - y)[Math.floor(q *
   // 10-12% at a 3 s gap, 6-9% at 1.7-2.3 s (Dec 4 4:05 pm); 19% in a run of 1,364 at the old fixed pace.
   const pacer = new Pacer(arg('adapt', '1') !== '0' ? pacerOpts(arg, { gap: gapStart, slots: slotsStart, maxSlots: 14, errLimit: 0.4 }) : { gap: gapStart, minGap: gapStart, maxGap: gapStart, slots: slotsStart, maxSlots: slotsStart });
   const slots = pacer.maxSlots;
-  const sessionMax = Number(arg('session-pages', 300));
+  const plain = arg('plain') === '1';
+  const sessionMax = plain ? Infinity : Number(arg('session-pages', 300));
   const out = arg('out');
   let queue = [], seenTo = '';
   try { const file = JSON.parse(fs.readFileSync(arg('queue'), 'utf8')); queue = file.searches ?? []; seenTo = file.extraTo ?? ''; } catch (e) { console.log(`search runner: no queue (${e.message})`); }
   console.log(`search runner: ${queue.length} browser searches queued (${queue.filter((s) => s.had).length} served stale meanwhile)`);
   if (!queue.length) return;
+  const triedFile = arg('tried');
+  const tried = plain && fs.existsSync(triedFile) ? JSON.parse(fs.readFileSync(triedFile, 'utf8')) : {};
+  if (plain) {
+    const n = queue.length;
+    queue = plainQueue(queue, tried, Date.now(), new Date(Date.now() + SEARCH_DAYS * 864e5).toISOString().slice(0, 10));
+    console.log(`search runner: plain pages can make ${queue.length} of ${n}; ${Object.keys(tried).length} listed nothing lately`);
+  }
 
   // The last run's searches (--out as restored, before this run writes it): the queue was written
   // by the build that ran beside them, so its head is the searches that run just made. Skipped
@@ -68,14 +87,38 @@ const pct = (a, q) => (a.length ? `${(a.toSorted((x, y) => x - y)[Math.floor(q *
   queue = queue.filter((s) => !s.keys.every((k) => done.has(k)));
   console.log(`search runner: ${queued - queue.length} of the queue searched by the last run since its build read the runner's rows (to ${seenTo || 'none read'}), skipped; ${rows.length} rows kept`);
   // Hidden cells' searches first (the build marks them: a cell is hidden until its return search is made).
-  queue = hiddenFirst(queue);
+  if (!plain) queue = hiddenFirst(queue);
   console.log(`search runner: ${queue.filter((s) => s.hidden).length} of ${queue.length} are of hidden cells' trips, taken first`);
+  if (plain) queue = queue.slice(0, Number(arg('max-pages')));
   if (!queue.length) return;
   const save = () => {
     fs.writeFileSync(`${out}.tmp`, zlib.gzipSync(rows.map((r) => JSON.stringify(r)).join('\n')));
     fs.renameSync(`${out}.tmp`, out);
+    if (plain) fs.writeFileSync(triedFile, JSON.stringify(Object.fromEntries(Object.entries(tried).filter(([, at]) => Date.now() - Date.parse(at) < 7 * 864e5))));
   };
-  const b = await openBrowserThread({ lean: true });
+  const b = plain ? { tally: async () => null, close: async () => {} } : await openBrowserThread({ lean: true });
+  // Plain pages: `nothing` holds the searches that listed nothing since the last page with rows. They count
+  // as tried only once a page lists again (else it was the IP, not them).
+  let nothing = [], inARow = 0, holding = null, stopped = false;
+  const listsAgain = () => { for (const k of nothing) tried[k] = stamp(); nothing = []; inARow = 0; };
+  const controlLists = async () => {
+    for (const d of PLAIN_CONTROL_DAYS) {
+      const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+      const q = searchQuery({ from: [control.from], to: [control.to], out: day(control.daysOut + d), ret: day(control.daysOut + d + control.tripLen), cabin: control.cabin });
+      const rows = await searchPlain(q).catch((e) => { console.log(`  control page: ${e.message}`); return []; });
+      if (rows.length) return true;
+    }
+    return false;
+  };
+  const hold = async () => {
+    for (let n = 0; ; n++) {
+      if (await controlLists()) { console.log(`  ${inARow} plain pages in a row listed nothing, the control did: going on`); listsAgain(); return; }
+      nothing = [];
+      if (n === PLAIN_COOLDOWNS || Date.now() + PLAIN_COOLDOWN_MS + PAGE_MS >= until) { stopped = true; console.log(`  control page empty after ${n} cooldowns: throttled, no more plain pages this run`); return; }
+      console.log(`  ${inARow} plain pages in a row listed nothing, nor did the control: cooldown ${n + 1} (${PLAIN_COOLDOWN_MS / 60_000} min)`);
+      await sleep(PLAIN_COOLDOWN_MS);
+    }
+  };
   // Per 5-minute window and in all: is a session or the IP cut off (pages that list nothing where
   // flights were listed before)?
   const all = { pages: 0, rows: 0, empty: 0, emptyHad: 0, errors: 0, ms: [], why: {} };
@@ -106,7 +149,7 @@ const pct = (a, q) => (a.length ? `${(a.toSorted((x, y) => x - y)[Math.floor(q *
   const more = { pages: 0, rows: 0, added: 0, cheaper: 0, none: 0 };
   const byView = {}; // searches started, by whose they are (the build's label: build-trips.js search queue)
   const worker = async () => {
-    while (i < queue.length && Date.now() + PAGE_MS / 2 < until) {
+    while (!stopped && i < queue.length && Date.now() + PAGE_MS / 2 < until) {
       const s = queue[i++];
       byView[s.view ?? 'unlabelled'] = (byView[s.view ?? 'unlabelled'] ?? 0) + 1;
       // Paced (src/pacer.js): a free slot, then a page started every pacer.gap ms at most.
@@ -115,7 +158,8 @@ const pct = (a, q) => (a.length ? `${(a.toSorted((x, y) => x - y)[Math.floor(q *
       const tr = Date.now();
       slot.gap += tr - tw;
       // A slot waited for may come too near the deadline: the search stays for the next build's queue.
-      if (Date.now() + PAGE_MS / 2 >= until) { pacer.release(); break; }
+      if (holding) await holding;
+      if (stopped || Date.now() + PAGE_MS / 2 >= until) { pacer.release(); break; }
       if (renewing) await renewing;
       slot.renew += Date.now() - tr;
       if (++sessionPages >= sessionMax) {
@@ -124,7 +168,10 @@ const pct = (a, q) => (a.length ? `${(a.toSorted((x, y) => x - y)[Math.floor(q *
       const t1 = Date.now();
       let outcome = { ok: false, soft: false };
       try {
-        const replies = (await b.shoppingResults(s.q, { timeout: PAGE_MS })).map(parseResults);
+        // No results blob after a retry: a page with nothing to list, as one with no rows.
+        const replies = plain
+          ? [await searchPlain(s.q).catch((e) => { if (/no results blob/.test(e.message)) return []; throw e; })]
+          : (await b.shoppingResults(s.q, { timeout: PAGE_MS })).map(parseResults);
         const list = dedupe(replies.flat());
         // Telemetry: what "View more flights" (36% of page time, 4:05 am Vancouver Nov 16) adds to
         // the first list: more rows, and is any of them cheaper than the first list's cheapest?
@@ -140,16 +187,20 @@ const pct = (a, q) => (a.length ? `${(a.toSorted((x, y) => x - y)[Math.floor(q *
         if (list.length) { for (const k of s.keys) rows.push([k, when, list]); all.rows++; }
         else { all.empty++; win.empty++; if (s.had) { all.emptyHad++; win.emptyHad++; } }
         outcome = { ok: true, soft: !list.length && !!s.had };
+        if (plain && list.length) listsAgain();
+        else if (plain) { nothing.push(s.keys[0]); inARow++; }
       } catch (e) {
         all.errors++; win.errors++;
         const why = e.message.replace(/\d+/g, 'N').slice(0, 80);
         all.why[why] = (all.why[why] ?? 0) + 1;
+        if (plain) inARow++;
       } finally {
         const ms = Date.now() - t1;
         pacer.record({ ...outcome, ms });
         pacer.release();
         slot.page += ms;
         all.pages++; win.pages++; all.ms.push(ms); win.ms.push(ms);
+        if (plain && inARow >= PLAIN_EMPTY_ROW) holding ??= hold().finally(() => { holding = null; });
       }
     }
   };

@@ -23,4 +23,17 @@ function markHidden(list, sigs, fareKeys) {
 /** The queue with hidden cells' searches first, each group in its own order. */
 const hiddenFirst = (queue) => [...queue.filter((s) => s.hidden), ...queue.filter((s) => !s.hidden)];
 
-module.exports = { markHidden, hiddenFirst };
+const TRIED_HOURS = 24;
+/**
+ * The queue as plain pages can make it (search-runner.js --plain): each search under its plain key only (a
+ * plain page isn't the full list), none leaving past `lastDay` (nothing is inlined). Hidden cells' first;
+ * those a page listed nothing for under TRIED_HOURS ago (`tried`: key → ISO time) last, whoever's they
+ * are: some routes never inline, and left in place they would fill the head of every run.
+ */
+function plainQueue(queue, tried, now, lastDay) {
+  const rests = (s) => tried[s.keys[0]] !== undefined && now - Date.parse(tried[s.keys[0]]) < TRIED_HOURS * 3600e3;
+  const able = queue.map((s) => ({ ...s, keys: s.keys.filter((k) => !k.startsWith('full ')) })).filter((s) => s.keys.length && s.q.out <= lastDay);
+  return [...hiddenFirst(able.filter((s) => !rests(s))), ...able.filter(rests)];
+}
+
+module.exports = { markHidden, hiddenFirst, plainQueue };

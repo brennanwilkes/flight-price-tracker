@@ -155,7 +155,7 @@ jobs:
           restore-keys: search-queue-
       - name: Keep the search runner's queue
         run: if [ -f .search-queue.json ]; then mv .search-queue.json .search-queue-runner.json; fi
-      # The plain helpers' graphs (PLAIN_HELPERS: job `search` slice 1, job `plain` the rest), from the
+      # The plain helpers' graphs (PLAIN_HELPERS: job `booking` slice 1, job `plain` the rest), from the
       # last run (scripts/plain_extra.sh): applied before planning.
       - name: Plain helpers' graphs
         if: vars.PLAIN_HELPERS != ''
@@ -338,6 +338,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}  # derived/ from the release derived-latest (run_sweep.sh restore_derived)
         run: scripts/run_sweep.sh snapshot
 
+      # Plain helper (PLAIN_HELPERS, sweep.js --plain-slice), below: plans from the data branch's state (fetched
+      # before the VPN is up) plus the last helper file, as the sweep does.
+      - name: Plain helper's data
+        if: vars.PLAIN_HELPERS != ''
+        run: |
+          git fetch -q --depth 1 origin data
+          mkdir -p .plain-data
+          git archive origin/data state | tar -x -C .plain-data
+          echo "PLAIN_IN=$(bash scripts/plain_extra.sh fetch "$PWD/.plain-in")" >> "$GITHUB_ENV"
+
       - name: VPN up
         id: vpn
         timeout-minutes: 5
@@ -391,6 +401,7 @@ jobs:
         if: steps.vpn.outputs.vpn_ok == 'true'
         run: |
           echo "$(nproc) CPUs"
+          echo "PAGES_UNTIL=$(( $(date +%s) + 43 * 60 ))" >> "$GITHUB_ENV"
           node scraper/bin/booking-runner.js --data .worktrees/warm --queue .booking-queue.json --extra .booking-extra.json --checked .booking-checked.json --until $(( $(date +%s) + 43 * 60 )) --pages 4 --gap 1100 --gap-min 1100 --session-pages 300 --shard 0/2 --also .booking-extra-2.json &
           pid=$!
           # Load 5-9 at a 2 s booking gap, 12-18 at 1.5 s (9:05, 10:05 pm Vancouver, Nov 13): CPU by runner
@@ -401,10 +412,6 @@ jobs:
           scripts/cpu-split.sh --summary cpu.log
           awk '/load:/ { split($0, a, " "); s += a[2]; n++; if (a[2] > m) m = a[2] } END { if (n) printf "load (1 min) average %.1f, max %.1f on %d CPUs\n", s / n, m, '"$(nproc)"' }' cpu.log
 
-      - name: Network probe summary
-        if: always()
-        run: scripts/netprobe.sh summary netprobe.log
-
       - name: Save booking runner's prices
         if: always() && hashFiles('.booking-extra.json') != ''
         uses: actions/cache/save@v4
@@ -413,6 +420,30 @@ jobs:
             .booking-extra.json
             .booking-checked.json
           key: booking-extra-${{ github.run_id }}
+
+      # The rest of the 43 min: this IP's plain-page budget prices slice 1 of the due graphs, applied by the
+      # next sweep. Since Dec 26 here, not on the search job's IP: that one stayed throttled a week (0 graphs
+      # in every run), while plain pages on this one listed flights (netprobe 0-2 of 14 without results), and
+      # its booking pages are done 10-25 min in (~200 itineraries due a run since the board shrank).
+      - name: Plain helper
+        continue-on-error: true # the booking prices are saved; its own log says why
+        if: vars.PLAIN_HELPERS != '' && steps.vpn.outputs.vpn_ok == 'true'
+        env:
+          EGRESS_IP: ${{ steps.vpn.outputs.vpn_egress_ip }}
+          PLAIN_CONCURRENCY: ${{ vars.PLAIN_CONCURRENCY }}
+          PLAIN_STRIDE: ${{ vars.PLAIN_STRIDE }}
+          PLAIN_MAX_PAGES: ${{ vars.PLAIN_MAX_PAGES }}
+          PLAIN_PAGES_PER_MIN: ${{ vars.PLAIN_PAGES_PER_MIN }}
+        run: |
+          in=(); [[ -n "$PLAIN_IN" ]] && in=(--plain-in "$PLAIN_IN")
+          node scraper/bin/sweep.js --data .plain-data --egress vpn "${in[@]}" --plain-slice 1 --plain-out "$PWD/.plain-extra-new.json.gz" --until "$PAGES_UNTIL" 2>&1 | sed -u 's/^/[plain] /'
+      - name: Save plain helper's graphs
+        if: always() && hashFiles('.plain-extra-new.json.gz') != ''
+        run: bash scripts/plain_extra.sh push 1 .plain-extra-new.json.gz
+
+      - name: Network probe summary
+        if: always()
+        run: scripts/netprobe.sh summary netprobe.log
 
   # A second booking runner on its own IP (ProtonVPN CA#623, Nov 18; Brennan: "Here is another proton
   # vpn but no more"): one IP tops out at ~1,560-1,660 pages a run at the 1.5 s gap, and the filters
@@ -468,6 +499,28 @@ jobs:
           path: .booking-extra-2.json
           key: booking-extra2-${{ github.run_id }}
           restore-keys: booking-extra2-
+      # The searches the last build left out of time and the last run's results, for `Plain searches` below.
+      - name: Restore search queue
+        if: vars.SEARCH_PAGES == 'off'
+        uses: actions/cache/restore@v4
+        with:
+          path: .search-queue.json
+          key: search-queue-${{ github.run_id }}
+          restore-keys: search-queue-
+      - name: Restore the last run's searches
+        if: vars.SEARCH_PAGES == 'off'
+        uses: actions/cache/restore@v4
+        with:
+          path: .search-extra.json.gz
+          key: search-extra-${{ github.run_id }}
+          restore-keys: search-extra-
+      - name: Restore the searches that listed nothing
+        if: vars.SEARCH_PAGES == 'off'
+        uses: actions/cache/restore@v4
+        with:
+          path: .search-tried.json
+          key: search-tried-${{ github.run_id }}
+          restore-keys: search-tried-
       - name: Data snapshot
         env:
           GH_TOKEN: ${{ github.token }}  # derived/ from the release derived-latest (run_sweep.sh restore_derived)
@@ -485,6 +538,7 @@ jobs:
         if: steps.vpn.outputs.vpn_ok == 'true'
         run: |
           echo "$(nproc) CPUs"
+          echo "PAGES_UNTIL=$(( $(date +%s) + 43 * 60 ))" >> "$GITHUB_ENV"
           node scraper/bin/booking-runner.js --data .worktrees/warm --queue .booking-queue.json --extra .booking-extra-2.json --until $(( $(date +%s) + 43 * 60 )) --pages 4 --gap 1100 --gap-min 1100 --session-pages 300 --shard 1/2 --also .booking-extra.json
 
       - name: Save this runner's prices
@@ -494,21 +548,43 @@ jobs:
           path: .booking-extra-2.json
           key: booking-extra2-${{ github.run_id }}
 
+      # The rest of the 43 min, while the search runner is off (SEARCH_PAGES=off, job `search`): its queue from
+      # plain pages, ~0.5 s each where the build's browser pages mostly wait out their 60 s (Dec 25: ~30 good
+      # searches a build, 5,868 waiting, 22,651 cells hidden with no flights checked). The next build merges them.
+      - name: Plain searches
+        continue-on-error: true # the booking prices are saved; its own log says why
+        if: vars.SEARCH_PAGES == 'off' && steps.vpn.outputs.vpn_ok == 'true'
+        env:
+          EGRESS_IP: ${{ steps.vpn.outputs.vpn_egress_ip }}
+          PLAIN_MAX_PAGES: ${{ vars.PLAIN_MAX_PAGES }}
+        run: node scraper/bin/search-runner.js --plain 1 --queue .search-queue.json --out .search-extra.json.gz --tried .search-tried.json --max-pages "${PLAIN_MAX_PAGES:-450}" --until "$PAGES_UNTIL" --pages 2 --gap 3000 --adapt 0 2>&1 | sed -u 's/^/[search] /'
+      - name: Save the searches
+        if: always() && vars.SEARCH_PAGES == 'off' && hashFiles('.search-extra.json.gz') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .search-extra.json.gz
+          key: search-extra-${{ github.run_id }}
+      - name: Save the searches that listed nothing
+        if: always() && vars.SEARCH_PAGES == 'off' && hashFiles('.search-tried.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .search-tried.json
+          key: search-tried-${{ github.run_id }}
+
   # The sweep build's browser searches left out of time (bin/search-runner.js) on a runner and
   # ProtonVPN config of their own (CA#123, Nov 17; the third: Brennan, "sounds like we need a third
   # one"). Beside booking pages on one 4-vCPU machine it made ~670 a run with 5 slots 97% busy, and 7
   # slots pinned that machine (load ~16, Nov 14). Alone here: 7 slots, CPU logged to judge more.
+  # SEARCH_PAGES=off skips the whole job (its IP, throttled since Dec 19, then rests; the probe alone kept
+  # loading a search page every 20 s): job `booking2` makes the searches from plain pages.
   search:
+    if: vars.SEARCH_PAGES != 'off'
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     env:
       PW_CHANNEL: chrome
       HEADED: ${{ vars.HEADED }}
       CLICK_PREP: ${{ vars.CLICK_PREP }}
-      PLAIN_CONCURRENCY: ${{ vars.PLAIN_CONCURRENCY }}
-      PLAIN_STRIDE: ${{ vars.PLAIN_STRIDE }}
-      PLAIN_MAX_PAGES: ${{ vars.PLAIN_MAX_PAGES }}
-      PLAIN_PAGES_PER_MIN: ${{ vars.PLAIN_PAGES_PER_MIN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -529,17 +605,6 @@ jobs:
             Xvfb :99 -screen 0 1920x1080x24 -nolisten tcp > /dev/null 2>&1 &
             echo DISPLAY=:99 >> "$GITHUB_ENV"
           fi
-
-      # Plain helper (PLAIN_HELPERS, sweep.js --plain-slice): this IP's own plain-page budget prices slice 1
-      # of the due graphs; the next sweep applies them. Plans from the data branch's state (fetched before
-      # the VPN is up) plus the last helper file, as the sweep does.
-      - name: Plain helper's data
-        if: vars.PLAIN_HELPERS != ''
-        run: |
-          git fetch -q --depth 1 origin data
-          mkdir -p .plain-data
-          git archive origin/data state | tar -x -C .plain-data
-          echo "PLAIN_IN=$(bash scripts/plain_extra.sh fetch "$PWD/.plain-in")" >> "$GITHUB_ENV"
 
       - name: Restore search queue
         uses: actions/cache/restore@v4
@@ -567,14 +632,6 @@ jobs:
       - name: Network probe
         run: nohup scripts/netprobe.sh run netprobe.log > /dev/null 2>&1 &
 
-      - name: Plain helper
-        if: vars.PLAIN_HELPERS != '' && steps.vpn.outputs.vpn_ok == 'true'
-        env:
-          EGRESS_IP: ${{ steps.vpn.outputs.vpn_egress_ip }}
-        run: |
-          in=(); [[ -n "$PLAIN_IN" ]] && in=(--plain-in "$PLAIN_IN")
-          nohup node scraper/bin/sweep.js --data .plain-data --egress vpn "${in[@]}" --plain-slice 1 --plain-out "$PWD/.plain-extra-new.json.gz" --until $(( $(date +%s) + 40 * 60 )) > plain.log 2>&1 &
-
       # Done ~47 min into the run, before the sweep job (~50), which merges its rows next run.
       # Dec 4: 7 slots 90% in pages at a 1.5 s gap held 9%, CPU averaging 1.95 of 4 cores (load 5.0,
       # peaks 10), page 10.5 s median, mostly Google's reply wait (5.5 s) rather than CPU: 9 slots at
@@ -586,7 +643,7 @@ jobs:
       # where flights were listed before, also backs off. Judge by `search runner, pace summary:`, the
       # `pace:` line, pages a second and rejected/ok in `more flights`: faster must mean more ok, not more rejected.
       - name: Search pages
-        if: steps.vpn.outputs.vpn_ok == 'true' && vars.SEARCH_PAGES != 'off'
+        if: steps.vpn.outputs.vpn_ok == 'true'
         env:
           EGRESS_IP: ${{ steps.vpn.outputs.vpn_egress_ip }}
         run: |
@@ -606,15 +663,6 @@ jobs:
         if: always()
         run: scripts/netprobe.sh summary netprobe.log
 
-      - name: Plain helper's log
-        if: always() && hashFiles('plain.log') != ''
-        run: |
-          while pgrep -f -- --plain-slice > /dev/null; do sleep 10; done
-          sed 's/^/[plain] /' plain.log
-      - name: Save plain helper's graphs
-        if: always() && hashFiles('.plain-extra-new.json.gz') != ''
-        run: bash scripts/plain_extra.sh push 1 .plain-extra-new.json.gz
-
       - name: Save search runner's searches
         if: always() && hashFiles('.search-extra.json.gz') != ''
         uses: actions/cache/save@v4
@@ -624,7 +672,7 @@ jobs:
 
   # Plain helpers on the runners' own IPs, no VPN (the repo is public, so the minutes are free): each job
   # is a fresh Azure IP with its own plain-page budget. PLAIN_DIRECT_SLICES (variable, e.g. [2,3,4]) names
-  # their slices; PLAIN_HELPERS counts them plus the search job's slice 1.
+  # their slices; PLAIN_HELPERS counts them plus the booking job's slice 1.
   plain:
     if: vars.PLAIN_DIRECT_SLICES != ''
     runs-on: ubuntu-24.04

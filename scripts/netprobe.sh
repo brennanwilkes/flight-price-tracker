@@ -4,7 +4,7 @@
 # plain searches had 200+ "fetch failed (ETIMEDOUT)" a build and ~450 skipped out of time a round,
 # with the event loop delayed 1-7 s.)
 #
-#   scripts/netprobe.sh run <log> &     # every 20 s, until killed
+#   scripts/netprobe.sh run <log> &     # every 20 s (the search page every 2 min), until killed
 #   scripts/netprobe.sh summary <log>   # per 5-min window
 #
 # Each round times, through whatever route the job has (the tunnel when it's up):
@@ -13,7 +13,11 @@
 #   search  one Google Flights search page (a fixed query, as the plain searches fetch them):
 #           slow, refused (non-200) or empty only here means Google limiting the search endpoint.
 # with the 1-min load average and the tunnel's received/sent bytes.
+# The search page every SEARCH_EVERY rounds only: at each round it took ~140 pages an hour of the ~300-450
+# plain pages Google lets an IP load, which the price sweep and the plain searches need (Dec 25 2026).
 set -uo pipefail
+
+SEARCH_EVERY=6
 
 SEARCH='https://www.google.com/travel/flights?tfs=CBwQAhoeEgoyMDI3LTA5LTEwagcIARIDWVZScgcIARIDSEtHGh4SCjIwMjctMDktMjVqBwgBEgNIS0dyBwgBEgNZVlJAAUgDcAGYAQE&hl=en&gl=CA&curr=CAD'
 UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
@@ -35,13 +39,15 @@ run)
 	log=$2
 	BODY=$(mktemp)
 	trap 'rm -f "$BODY"; exit' EXIT TERM INT
-	while :; do
+	for ((round = 0; ; round++)); do
 		t=$(date +%s)
 		load=$(cut -d' ' -f1 /proc/loadavg)
 		# The tunnel's counters need root: on a CI runner only (never sudo on a machine of ours).
 		wg='- -'
 		[[ "${GITHUB_ACTIONS:-}" == true ]] && wg=$(sudo -n wg show wg0 transfer 2>/dev/null | awk '{rx+=$2; tx+=$3} END {print (NR ? rx" "tx : "- -")}')
-		for p in "cf https://www.cloudflare.com/cdn-cgi/trace" "g204 https://www.google.com/generate_204" "search $SEARCH"; do
+		probes=("cf https://www.cloudflare.com/cdn-cgi/trace" "g204 https://www.google.com/generate_204")
+		((round % SEARCH_EVERY == 0)) && probes+=("search $SEARCH")
+		for p in "${probes[@]}"; do
 			echo "$t $(probe $p) $load $wg" >> "$log"
 		done
 		sleep 20
