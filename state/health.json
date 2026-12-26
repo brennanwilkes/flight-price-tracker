@@ -1,7 +1,82 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-26T10:06:05Z",
+ "lastSuccess": "2026-12-26T11:06:07Z",
  "runs": [
+  {
+   "at": "2026-12-26T11:06:07Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 17,
+   "failed": 0,
+   "cells": 228,
+   "priced": 156,
+   "changes": 77,
+   "errors": [],
+   "plainExtra": [
+    {
+     "at": "2026-12-19T22:05:25Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:24Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-26T10:31:39Z",
+     "priced": 33,
+     "graphs": 33,
+     "cells": 336
+    },
+    {
+     "at": "2026-12-19T22:05:27Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:33Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    }
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1314
+   },
+   "due": 219,
+   "pages": 6,
+   "plain": {
+    "dates": 11,
+    "stride": 5,
+    "pages": 244,
+    "empty": 65,
+    "errors": 7,
+    "refused": 2,
+    "cooldowns": 1,
+    "sparse": 1,
+    "stopped": null
+   },
+   "tries": 48,
+   "blocks": {
+    "graph": 25,
+    "page": 1,
+    "firstAfterS": 25,
+    "firstAfterTries": 6
+   },
+   "pauses": 8,
+   "pausedMs": 1920000,
+   "deferred": 4,
+   "skipped": 197,
+   "seconds": 1500,
+   "success": true
+  },
   {
    "at": "2026-12-26T10:06:05Z",
    "egress": "vpn",
@@ -1372,48 +1447,6 @@
    "pausedMs": 1920000,
    "deferred": 4,
    "skipped": 330,
-   "seconds": 1500,
-   "success": true
-  },
-  {
-   "at": "2026-12-25T11:06:07Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 29,
-   "failed": 0,
-   "cells": 310,
-   "priced": 240,
-   "changes": 182,
-   "errors": [],
-   "network": {
-    "checked": 10,
-    "kept": 10,
-    "failed": 0,
-    "routes": 1315
-   },
-   "due": 358,
-   "pages": 6,
-   "plain": {
-    "dates": 11,
-    "stride": 5,
-    "pages": 317,
-    "empty": 53,
-    "errors": 17,
-    "refused": 10,
-    "cooldowns": 1,
-    "stopped": null
-   },
-   "tries": 57,
-   "blocks": {
-    "graph": 25,
-    "page": 0,
-    "firstAfterS": 70,
-    "firstAfterTries": 6
-   },
-   "pauses": 6,
-   "pausedMs": 1680000,
-   "deferred": 2,
-   "skipped": 327,
    "seconds": 1500,
    "success": true
   }
