@@ -1,7 +1,83 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-26T19:06:22Z",
+ "lastSuccess": "2026-12-26T20:06:26Z",
  "runs": [
+  {
+   "at": "2026-12-26T20:06:26Z",
+   "egress": "vpn",
+   "control": 4,
+   "ok": 34,
+   "failed": 1,
+   "cells": 372,
+   "priced": 229,
+   "changes": 105,
+   "errors": [
+    "SIN-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights One way 1 Economy Search Flexible? Discover the best flight deals with AI Describe"
+   ],
+   "plainExtra": [
+    {
+     "at": "2026-12-19T22:05:25Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:24Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-26T19:33:31Z",
+     "priced": 29,
+     "graphs": 29,
+     "cells": 298
+    },
+    {
+     "at": "2026-12-19T22:05:27Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:33Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    }
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1314
+   },
+   "due": 222,
+   "pages": 6,
+   "plain": {
+    "dates": 11,
+    "stride": 5,
+    "pages": 386,
+    "empty": 131,
+    "errors": 12,
+    "refused": 10,
+    "sparse": 6,
+    "stopped": null
+   },
+   "tries": 74,
+   "blocks": {
+    "graph": 32,
+    "page": 1,
+    "firstAfterS": 28,
+    "firstAfterTries": 7
+   },
+   "pauses": 5,
+   "pausedMs": 1800000,
+   "skipped": 174,
+   "deferred": 7,
+   "seconds": 1907,
+   "success": true
+  },
   {
    "at": "2026-12-26T19:06:22Z",
    "egress": "vpn",
@@ -1663,48 +1739,6 @@
    "deferred": 3,
    "skipped": 352,
    "seconds": 1590,
-   "success": true
-  },
-  {
-   "at": "2026-12-25T20:06:10Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 46,
-   "failed": 0,
-   "cells": 1490,
-   "priced": 1340,
-   "changes": 615,
-   "errors": [],
-   "network": {
-    "checked": 10,
-    "kept": 7,
-    "failed": 0,
-    "routes": 1316
-   },
-   "due": 388,
-   "pages": 6,
-   "plain": {
-    "dates": 11,
-    "stride": 5,
-    "pages": 311,
-    "empty": 57,
-    "errors": 13,
-    "refused": 6,
-    "cooldowns": 1,
-    "stopped": null
-   },
-   "tries": 101,
-   "blocks": {
-    "graph": 48,
-    "page": 0,
-    "firstAfterS": 144,
-    "firstAfterTries": 6
-   },
-   "pauses": 9,
-   "pausedMs": 1200000,
-   "deferred": 2,
-   "skipped": 340,
-   "seconds": 1500,
    "success": true
   }
  ]
