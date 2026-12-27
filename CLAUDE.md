@@ -86,6 +86,10 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   listed nothing go last for a day (`.search-tried.json`, Actions cache): some routes never inline, and they would
   fill the head of every run. 10 empty pages in a row ask a control page, as the sweep does.
   More shown trips mean more booking pages due, so less of the hour left for both: check when each starts.
+- The build's browser pages mostly time out (median 60 s, Dec 27: ~90-110 a run), and it tries the most wanted
+  searches there first, hidden cells' returns among them. Until Dec 27 a failed one never reached the queue (only
+  out-of-time ones did), so it failed again every build and 520-640 cells stayed `return not searched`. Now queued for
+  `booking2`, whose plain pages do list returns (3 of 4 from home). Log: `search queue: N of M failed in a browser page`.
 - `netprobe.sh` loads its search page every 2 min, not every 20 s: that was ~140 pages an hour off the IP's budget.
 - `SWEEP_ORDER=sales` (variable, on since Dec 20): the sweep writes `state/sales.json` (CAD of price
   drops per graph over 30 days, `src/sweep/sales.js`) and every job orders due graphs by hours since

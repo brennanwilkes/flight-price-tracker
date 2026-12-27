@@ -1121,7 +1121,11 @@ async function main() {
     await saveSearches(arg('search-cache'), searches, generatedAt);
     // The browser searches left out of time, most wanted first, for the search runner (bin/search-runner.js).
     if (!warm && arg('search-queue')) {
-      const wanted = [...(searches.cache.wanted?.values() ?? [])].filter((w) => !w.keys.every((k) => searches.cache.has(k)));
+      // A failed search is in the cache as its error, not a list: still wanted.
+      const listed = new Set();
+      for (const [k, p] of searches.cache) if (Array.isArray(await p)) listed.add(k);
+      const wanted = [...(searches.cache.wanted?.values() ?? [])].filter((w) => !w.keys.every((k) => listed.has(k)));
+      console.log(`search queue: ${wanted.filter((w) => w.why === 'failed in a browser page').length} of ${wanted.length} failed in a browser page here (${wanted.filter((w) => w.q.selected).length} returns in all)`);
       // `view`: whose search it is, for the runner's tally (which views a run's pages reach).
       const VIEWS = ['board', 'via', 'long-haul cap'];
       const label = (w) => `${VIEWS[viewOf(w.prio)]} ${w.had ? (searchHours(w.keys[0]) > SEARCH_HOURS ? 'refresh (YYJ, hops)' : 'refresh') : 'never searched'}`;
@@ -1145,7 +1149,7 @@ async function main() {
       // since, by the runner's share of its queue head or not; no longer looked up), what stayed (in
       // the runner's head and not made: rejected, failed or not reached; past its head), and what
       // joined (a search fresh last build that aged out, by its hours; a lookup new this build).
-      try { if (searches.last?.all) console.log(backlogFlow(searches.last, wanted, { used: searches.cache.used ?? new Map(), at: searches.at, has: (k) => searches.cache.has(k), now: Date.parse(generatedAt) })); } catch (e) { console.log(`search backlog flow: not worked out (${e.message})`); }
+      try { if (searches.last?.all) console.log(backlogFlow(searches.last, wanted, { used: searches.cache.used ?? new Map(), at: searches.at, has: (k) => listed.has(k), now: Date.parse(generatedAt) })); } catch (e) { console.log(`search backlog flow: not worked out (${e.message})`); }
       // used: this build's lookups, for the next build's churn line (searchChurn).
       fs.writeFileSync(arg('search-queue'), JSON.stringify({ at: generatedAt, extraTo: searches.extraTo || null, searches: list, used: [...(searches.cache.used?.keys() ?? [])] }));
       console.log(`search queue: ${list.length} browser searches for the search runner (${wanted.length} left out of time, ${wanted.filter((w) => w.had).length} of them served stale; never searched: ${wanted.filter((w) => !w.had && w.prio < 5 * TRIES).length} for board cells, ${wanted.filter((w) => !w.had && w.prio >= 5 * TRIES && w.prio < FAST_PRIO).length} for via cells, ${wanted.filter((w) => !w.had && w.prio >= FAST_PRIO).length} for long-haul caps)`);

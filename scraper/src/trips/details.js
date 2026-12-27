@@ -282,7 +282,9 @@ async function addDetails(trips, cache = new Map(), browser = null, listed = nul
       const t0 = Date.now();
       try { return await browser(q, opts); } finally { tally.pageMs.push(Date.now() - t0); }
     })).catch((e) => {
-      if (e instanceof Late && keys) (cache.wanted ??= new Map()).set(keys[0], { q, keys, prio: p, had: keys.some((k) => stale.has(k)), why: skip ? 'left to the runner' : 'no page free before the deadline' });
+      // Failed ones too: browser pages mostly time out since Dec 2026, and these are the most wanted.
+      const why = !(e instanceof Late) ? 'failed in a browser page' : skip ? 'left to the runner' : 'no page free before the deadline';
+      if (keys) (cache.wanted ??= new Map()).set(keys[0], { q, keys, prio: p, had: keys.some((k) => stale.has(k)), why });
       throw e;
     });
     return dedupe(r.flatMap(parseResults));

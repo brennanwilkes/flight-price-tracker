@@ -697,6 +697,8 @@ test("a round trip's return is from the search with its outbound chosen, not the
   await returnsDone(cache);
   assert.deepStrictEqual(again.tickets[0].flights.back.legs.map((l) => l.code), ['CI163', 'CI32']);
   assert.ok(again.tickets[0].flights.back.likely);
+  // Still wanted: the search runner's plain pages list what the browser's time out on.
+  assert.deepStrictEqual([cache.wanted.get(key).why, cache.wanted.get(key).q.selected.length], ['failed in a browser page', 2]);
 });
 
 test("a kept trip's return is searched when its cell keeps it, before the deadline; after it, counted as skipped", async () => {
