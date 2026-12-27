@@ -1,7 +1,82 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-27T15:06:07Z",
+ "lastSuccess": "2026-12-27T16:06:30Z",
  "runs": [
+  {
+   "at": "2026-12-27T16:06:30Z",
+   "egress": "vpn",
+   "control": 6,
+   "ok": 26,
+   "failed": 0,
+   "cells": 327,
+   "priced": 227,
+   "changes": 33,
+   "errors": [],
+   "plainExtra": [
+    {
+     "at": "2026-12-19T22:05:25Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:24Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-27T15:27:59Z",
+     "priced": 40,
+     "graphs": 40,
+     "cells": 407
+    },
+    {
+     "at": "2026-12-19T22:05:27Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:33Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    }
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1314
+   },
+   "due": 217,
+   "pages": 6,
+   "plain": {
+    "dates": 11,
+    "stride": 5,
+    "pages": 343,
+    "empty": 88,
+    "errors": 12,
+    "refused": 8,
+    "sparse": 2,
+    "cooldowns": 1,
+    "stopped": null
+   },
+   "tries": 58,
+   "blocks": {
+    "graph": 25,
+    "page": 0,
+    "firstAfterS": 30,
+    "firstAfterTries": 7
+   },
+   "pauses": 8,
+   "pausedMs": 1920000,
+   "deferred": 4,
+   "skipped": 185,
+   "seconds": 1500,
+   "success": true
+  },
   {
    "at": "2026-12-27T15:06:07Z",
    "egress": "vpn",
@@ -1725,81 +1800,6 @@
    "pausedMs": 1920000,
    "deferred": 4,
    "skipped": 160,
-   "seconds": 1500,
-   "success": true
-  },
-  {
-   "at": "2026-12-26T16:06:06Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 28,
-   "failed": 0,
-   "cells": 328,
-   "priced": 217,
-   "changes": 119,
-   "errors": [],
-   "plainExtra": [
-    {
-     "at": "2026-12-19T22:05:25Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:24Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-26T15:28:22Z",
-     "priced": 40,
-     "graphs": 40,
-     "cells": 405
-    },
-    {
-     "at": "2026-12-19T22:05:27Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:33Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    }
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1314
-   },
-   "due": 232,
-   "pages": 6,
-   "plain": {
-    "dates": 11,
-    "stride": 5,
-    "pages": 349,
-    "empty": 101,
-    "errors": 10,
-    "refused": 8,
-    "sparse": 2,
-    "cooldowns": 1,
-    "stopped": null
-   },
-   "tries": 58,
-   "blocks": {
-    "graph": 26,
-    "page": 0,
-    "firstAfterS": 26,
-    "firstAfterTries": 6
-   },
-   "pauses": 6,
-   "pausedMs": 1680000,
-   "deferred": 2,
-   "skipped": 200,
    "seconds": 1500,
    "success": true
   }
