@@ -1,7 +1,82 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-27T04:06:06Z",
+ "lastSuccess": "2026-12-27T05:06:31Z",
  "runs": [
+  {
+   "at": "2026-12-27T05:06:31Z",
+   "egress": "vpn",
+   "control": 6,
+   "ok": 27,
+   "failed": 0,
+   "cells": 321,
+   "priced": 255,
+   "changes": 101,
+   "errors": [],
+   "plainExtra": [
+    {
+     "at": "2026-12-19T22:05:33Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:27Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:25Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:24Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-27T04:35:13Z",
+     "priced": 26,
+     "graphs": 26,
+     "cells": 266
+    }
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1314
+   },
+   "due": 190,
+   "pages": 3,
+   "plain": {
+    "dates": 11,
+    "stride": 5,
+    "pages": 331,
+    "empty": 58,
+    "errors": 8,
+    "refused": 7,
+    "sparse": 1,
+    "cooldowns": 1,
+    "stopped": null
+   },
+   "tries": 45,
+   "blocks": {
+    "graph": 14,
+    "page": 0,
+    "firstAfterS": 26,
+    "firstAfterTries": 3
+   },
+   "pauses": 7,
+   "pausedMs": 1800000,
+   "deferred": 3,
+   "skipped": 159,
+   "seconds": 1500,
+   "success": true
+  },
   {
    "at": "2026-12-27T04:06:06Z",
    "egress": "vpn",
@@ -1724,87 +1799,6 @@
    "deferred": 3,
    "skipped": 224,
    "seconds": 1500,
-   "success": true
-  },
-  {
-   "at": "2026-12-26T05:06:07Z",
-   "egress": "vpn",
-   "control": 5,
-   "ok": 34,
-   "failed": 6,
-   "cells": 383,
-   "priced": 269,
-   "changes": 119,
-   "errors": [
-    "YVR-SHA-Y 14d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights Round trip 1 Economy Search Flexible? Discover the best flight deals with AI Descr",
-    "KUL-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights One way 1 Economy Search Flexible? Discover the best flight deals with AI Describe",
-    "SGN-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights One way 1 Economy Search Flexible? Discover the best flight deals with AI Describe",
-    "HAN-SGN-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights One way 1 Economy Search Flexible? Discover the best flight deals with AI Describe",
-    "YVR-OSA-Y 21d: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in",
-    "HUI-KUL-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights One way 1 Economy Search Flexible? Discover the best flight deals with AI Describe"
-   ],
-   "plainExtra": [
-    {
-     "at": "2026-12-19T22:05:25Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:24Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-26T04:25:50Z",
-     "priced": 38,
-     "graphs": 38,
-     "cells": 388
-    },
-    {
-     "at": "2026-12-19T22:05:27Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:33Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    }
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1314
-   },
-   "due": 289,
-   "pages": 6,
-   "plain": {
-    "dates": 11,
-    "stride": 5,
-    "pages": 403,
-    "empty": 104,
-    "errors": 10,
-    "refused": 8,
-    "sparse": 4,
-    "stopped": null
-   },
-   "tries": 72,
-   "blocks": {
-    "graph": 26,
-    "page": 0,
-    "firstAfterS": 26,
-    "firstAfterTries": 6
-   },
-   "pauses": 7,
-   "pausedMs": 2040000,
-   "deferred": 2,
-   "skipped": 243,
-   "seconds": 1555,
    "success": true
   }
  ]
