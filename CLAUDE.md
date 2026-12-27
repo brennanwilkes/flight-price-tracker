@@ -120,6 +120,11 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
     leaving the IP to the price pages (~400 a run before 06:05 UTC Dec 25, ~310 after, with an 8 min cooldown nearly
     every run; cause unknown, the builds' own plain fetches had fallen). Log line: `plain searches: …`.
   - Before Dec 25 evening `pages with none inlined` also counted fetches never made (over the cap).
+- The search cache (`searches-<run id>`) wasn't saved from 05:05 UTC Dec 23 to Dec 27, every run green: the guard
+  wanted half the size of the largest recent one, and the coverage cut had shrunk it for good. Each build restarted
+  from `searches-51243579755` plus one hour's new searches, so shown trips fell, then swung 1,500-7,900. Part of what
+  the Dec 24-25 entries here blame on empty plain pages was this. The guard now asks whether the run restored a cache.
+  Check: `Cache restored from key: searches-…` names the run before, and `search cache: N under 24 h old` grows.
 - The booking canary is a fixed itinerary: `canary gone: 0 sellers` means its flights were retimed or dropped (PR117,
   Dec 24: both runners held every page). Pages go on unguarded. Not replaced on purpose: seller lists stayed as long
   as before (mean 5-7), and counts swing 8-16 between neighbouring dates, so a canary whose short view isn't known
@@ -138,7 +143,8 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   tier kinds still work in `plan.js`; the page's home toggle is gone (`HOMES` in `main.js`).
 - Plain dates rotate: each visit starts a day later (`state/plain-offset.json`), so 5 visits cover every date.
   Fixed every-5th dates never saw a sale on the other four. A full round of all dates must stay well under
-  `staleMinHours`; at the measured ~34 graphs (~340 pages) a run it is ~59 h, up to 4x that by May as dates open up.
+  `staleMinHours`; long hauls were revisited every 6.4 h (median, 7.9 h p90) on Dec 26-27, so ~32 h for all dates (~59 h
+  before booking's helper), up to 4x that by May as dates open up.
 - Replay of Nov 25-Dec 15 YVR sales at ~300 long-haul pages/h (graph price seen, not yet shown; every page loads):
   71% of all caught, 84% / 89% / 92% of those lasting 12 / 24 / 48 h+. With YVR-DAD-J, YVR-SGN-J, YVR-SGN-J-OW,
   YVR-SGN-Y-OW, YVR-MNL-J, YVR-SIN-J-OW and YVR-BKK-Y priced too: 78%, 91% / 96% / ~100%. The browser priced only

@@ -241,19 +241,23 @@ jobs:
         if: always()
         run: scripts/netprobe.sh summary netprobe.log | tee -a sweep.log
 
-      # A cache much smaller than one already saved isn't saved over it: a run that started without
-      # the searches (a failed download, or a thin cache restored) would otherwise hand its few
-      # hundred to every run after (2026-11-11 22:05 to 01:05: four thin boards in a row).
+      # A run that started without the saved searches (a failed download) doesn't save its own: it would
+      # hand its few hundred to every run after (2026-11-11 22:05 to 01:05: four thin boards in a row).
+      # Not judged by size: a cache that shrank for good (the Dec 22 coverage cut) was refused by every
+      # run from 2026-12-23 05:05 to Dec 27, each starting over from the same old one.
       - name: Search cache worth saving
         id: worth
         if: always() && hashFiles('.search-cache.json.gz') != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          RESTORED: ${{ steps.searches.outputs.cache-matched-key || steps.searches2.outputs.cache-matched-key }}
         run: |
-          mine=$(stat -c %s .search-cache.json.gz)
-          best=$(gh cache list --key searches- --limit 20 --json sizeInBytes --jq '[.[].sizeInBytes] | max // 0') || best=0
-          echo "this run's cache: $mine B, the largest saved: $best B"
-          echo "ok=$([[ $mine -ge $(( best / 2 )) ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "this run's cache: $(stat -c %s .search-cache.json.gz) B, started from: ${RESTORED:-none}"
+          if [[ -n $RESTORED || $(gh cache list --key searches- --limit 1 --json id --jq length) == 0 ]]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::search cache not saved: this run started without the saved one"
+          fi
       - name: Save search cache
         if: always() && steps.worth.outputs.ok == 'true'
         uses: actions/cache/save@v4
