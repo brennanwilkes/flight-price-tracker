@@ -1,7 +1,84 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-29T13:06:10Z",
+ "lastSuccess": "2026-12-29T14:06:07Z",
  "runs": [
+  {
+   "at": "2026-12-29T14:06:07Z",
+   "egress": "vpn",
+   "control": 1,
+   "ok": 14,
+   "failed": 1,
+   "cells": 259,
+   "priced": 138,
+   "changes": 75,
+   "errors": [
+    "CEB-DAD-Y-OW: plain 5/11 priced, min 132, 1 changed, 2 empty, 4 errors (0 refused; last no results blob)"
+   ],
+   "plainExtra": [
+    {
+     "at": "2026-12-19T22:05:25Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:24Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-29T13:34:10Z",
+     "priced": 26,
+     "graphs": 26,
+     "cells": 220
+    },
+    {
+     "at": "2026-12-19T22:05:27Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:33Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    }
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1314
+   },
+   "due": 257,
+   "pages": 6,
+   "plain": {
+    "dates": 11,
+    "stride": 5,
+    "pages": 284,
+    "empty": 86,
+    "errors": 35,
+    "refused": 12,
+    "sparse": 5,
+    "cooldowns": 1,
+    "stopped": null
+   },
+   "tries": 51,
+   "blocks": {
+    "graph": 24,
+    "page": 0,
+    "firstAfterS": 24,
+    "firstAfterTries": 6
+   },
+   "pauses": 9,
+   "pausedMs": 2040000,
+   "deferred": 5,
+   "skipped": 232,
+   "seconds": 1500,
+   "success": true
+  },
   {
    "at": "2026-12-29T13:06:10Z",
    "egress": "vpn",
@@ -1719,83 +1796,6 @@
    "pausedMs": 1680000,
    "deferred": 3,
    "skipped": 307,
-   "seconds": 1500,
-   "success": true
-  },
-  {
-   "at": "2026-12-28T14:06:14Z",
-   "egress": "vpn",
-   "control": 1,
-   "ok": 16,
-   "failed": 1,
-   "cells": 232,
-   "priced": 121,
-   "changes": 32,
-   "errors": [
-    "YVR-TYO-Y 20d: plain 3/10 priced, min 930, 3 changed, 2 empty, 5 errors (1 refused; last HTTP 302)"
-   ],
-   "plainExtra": [
-    {
-     "at": "2026-12-19T22:05:25Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:24Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-28T13:42:37Z",
-     "priced": 10,
-     "graphs": 10,
-     "cells": 70
-    },
-    {
-     "at": "2026-12-19T22:05:27Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:33Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    }
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1314
-   },
-   "due": 260,
-   "pages": 6,
-   "plain": {
-    "dates": 11,
-    "stride": 5,
-    "pages": 250,
-    "empty": 87,
-    "errors": 24,
-    "refused": 6,
-    "sparse": 1,
-    "cooldowns": 1,
-    "stopped": null
-   },
-   "tries": 48,
-   "blocks": {
-    "graph": 24,
-    "page": 1,
-    "firstAfterS": 26,
-    "firstAfterTries": 7
-   },
-   "pauses": 8,
-   "pausedMs": 1920000,
-   "deferred": 4,
-   "skipped": 238,
    "seconds": 1500,
    "success": true
   }
