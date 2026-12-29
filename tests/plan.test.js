@@ -24,6 +24,15 @@ test('planSweep: a failing graph waits its max age, doubling per failure, not th
   assert.ok(plan({ [graphKey(g)]: { n: 20, at: ago(24 * 7) } }), 'capped at a week');
 });
 
+test('planSweep: a graph that failed once moves up the queue as it waits, ahead of ones less overdue', () => {
+  const cfg = { origins: ['YVR'], core: ['TYO', 'ICN'], longCabins: ['J'], tiers: [{ kind: 'long', homes: ['YVR'], cities: 'core', lengths: [14], oneWay: false, maxAgeHours: 4 }] };
+  const state = { 'YVR-TYO-J|14': ago(240), 'YVR-ICN-J|14': ago(8) };
+  const order = (failedAgo) => planSweep(cfg, state, { pairs: {} }, now, null, { 'YVR-TYO-J|14': { n: 1, at: ago(failedAgo) } }).map((x) => x.routeId);
+  assert.deepStrictEqual(order(3), ['YVR-ICN-J'], 'still waiting');
+  assert.deepStrictEqual(order(5), ['YVR-ICN-J', 'YVR-TYO-J'], 'just due again: behind');
+  assert.deepStrictEqual(order(200), ['YVR-TYO-J', 'YVR-ICN-J'], 'waited long: first');
+});
+
 test('planSweep: a focus city\'s long hauls first (its country\'s other gateways too), due or not, not ones scraped within the hour', () => {
   const cfg = { origins: ['YVR'], core: ['TYO', 'OSA', 'ICN'], longCabins: ['J'], tiers: [{ kind: 'long', homes: ['YVR'], cities: 'core', lengths: [14], oneWay: true, maxAgeHours: 12 }] };
   const all = allGraphs(cfg, { pairs: {} });

@@ -102,7 +102,8 @@ const failWait = (g, fail) => Math.min(FAIL_WAIT_MAX_HOURS, g.maxAgeHours * 2 **
 /**
  * Graphs due this sweep, most overdue first (age / max age; never scraped counts as 1.5 so it
  * doesn't starve the hourly routes), then by tier. `only`: route prefixes (e.g. 'YVR-ICN').
- * A graph that failed last time is due once its wait is over, as overdue as a stale one (1).
+ * A graph that failed last time is due once its wait is over, from 1 up as it goes on waiting. It stayed at 1
+ * until Dec 28 2026: with more due than a sweep gets through, a single failure meant never tried again.
  * `focus`: gateway cities (an opened deal alert): every long-haul graph to or from them or their
  * country's other gateways, both homes and cabins, first (marked `focus`), due or not, unless it's
  * waiting out failures or was scraped within the hour.
@@ -115,7 +116,10 @@ function planSweep(config, state, network, now, only = null, fails = {}, focus =
     const last = state[key(g)];
     const fail = fails[key(g)];
     let overdue = last ? (now - Date.parse(last)) / (g.maxAgeHours * 3600e3) : 1.5;
-    if (fail) overdue = now - Date.parse(fail.at) >= failWait(g, fail) * 3600e3 ? Math.min(overdue, 1) : 0;
+    if (fail) {
+      const waited = (now - Date.parse(fail.at)) / 3600e3 - failWait(g, fail);
+      overdue = waited >= 0 ? Math.min(overdue, 1 + waited / g.maxAgeHours) : 0;
+    }
     const hot = near.size && config.tiers[g.tier].kind === 'long' && (near.has(g.from) || near.has(g.to)) && overdue > 0 && !(last && now - Date.parse(last) < 3600e3);
     // With sales (sales.js): hours since scraped × √(CAD of sales + 50), so graphs are redone about
     // as often as √ of what their sales save; the tiers' max age still decides what is due.

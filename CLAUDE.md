@@ -133,6 +133,9 @@ or edit `~/.wrangler/` / `~/.config/.wrangler/`.
   Dec 24: both runners held every page). Pages go on unguarded. Not replaced on purpose: seller lists stayed as long
   as before (mean 5-7), and counts swing 8-16 between neighbouring dates, so a canary whose short view isn't known
   could hold every page again.
+- A failed graph's place in the queue (`planSweep`) was capped at "just due" until Dec 28, so behind a queue that never
+  empties one failure benched it for good: all 25 long-haul graphs over 48 h old had failed once (15 were past
+  `staleMinHours`, off the board). Now it moves up as it waits. Check: `state/graphs.json` ages against `graph-fails.json`.
 - Trips planned is the health number (`N trips planned` in the sweep log): ~1,000,000 before Dec 16, 1,300 on
   Dec 20, ~30k on Dec 21, with every run green. Cause: cells older than 48 h were dropped (`staleAfterHours`)
   while ~45 graphs an hour of ~5,700 take 5+ days to go round. `staleMinHours` in `config/sweep.json` is 240
