@@ -1,7 +1,84 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-30T15:06:04Z",
+ "lastSuccess": "2026-12-30T16:06:33Z",
  "runs": [
+  {
+   "at": "2026-12-30T16:06:33Z",
+   "egress": "vpn",
+   "control": 2,
+   "ok": 24,
+   "failed": 1,
+   "cells": 333,
+   "priced": 194,
+   "changes": 82,
+   "errors": [
+    "YVR-BKK-J 16d: plain 5/12 priced, min 4878, 5 changed, 2 empty, 5 errors (1 refused; last no results blob)"
+   ],
+   "plainExtra": [
+    {
+     "at": "2026-12-19T22:05:33Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:27Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:25Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:24Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-30T15:49:28Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    }
+   ],
+   "controlTries": 2,
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1314
+   },
+   "due": 358,
+   "pages": 6,
+   "plain": {
+    "dates": 12,
+    "stride": 5,
+    "pages": 351,
+    "empty": 100,
+    "errors": 39,
+    "refused": 15,
+    "sparse": 2,
+    "stopped": null
+   },
+   "tries": 57,
+   "blocks": {
+    "graph": 24,
+    "page": 1,
+    "firstAfterS": 92,
+    "firstAfterTries": 6
+   },
+   "deferred": 4,
+   "pauses": 8,
+   "pausedMs": 1800000,
+   "skipped": 327,
+   "seconds": 1500,
+   "success": true
+  },
   {
    "at": "2026-12-30T15:06:04Z",
    "egress": "vpn",
@@ -1724,82 +1801,6 @@
    "deferred": 3,
    "skipped": 239,
    "seconds": 1500,
-   "success": true
-  },
-  {
-   "at": "2026-12-29T16:06:08Z",
-   "egress": "vpn",
-   "control": 1,
-   "ok": 34,
-   "failed": 1,
-   "cells": 429,
-   "priced": 298,
-   "changes": 98,
-   "errors": [
-    "HUI-DAD-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights One way 1 Economy Search Flexible? Discover the best flight deals with AI Describe"
-   ],
-   "plainExtra": [
-    {
-     "at": "2026-12-19T22:05:25Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:24Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-29T15:41:08Z",
-     "priced": 14,
-     "graphs": 14,
-     "cells": 140
-    },
-    {
-     "at": "2026-12-19T22:05:27Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:33Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    }
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1314
-   },
-   "due": 281,
-   "pages": 6,
-   "plain": {
-    "dates": 11,
-    "stride": 5,
-    "pages": 442,
-    "empty": 104,
-    "errors": 27,
-    "refused": 10,
-    "sparse": 4,
-    "stopped": "page cap 450"
-   },
-   "tries": 73,
-   "blocks": {
-    "graph": 32,
-    "page": 1,
-    "firstAfterS": 23,
-    "firstAfterTries": 6
-   },
-   "pauses": 6,
-   "pausedMs": 1920000,
-   "deferred": 8,
-   "skipped": 234,
-   "seconds": 1930,
    "success": true
   }
  ]
