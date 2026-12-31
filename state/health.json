@@ -1,7 +1,82 @@
 {
  "consecutiveFailures": 0,
- "lastSuccess": "2026-12-31T11:06:00Z",
+ "lastSuccess": "2026-12-31T12:06:30Z",
  "runs": [
+  {
+   "at": "2026-12-31T12:06:30Z",
+   "egress": "vpn",
+   "control": 7,
+   "ok": 25,
+   "failed": 0,
+   "cells": 330,
+   "priced": 206,
+   "changes": 83,
+   "errors": [],
+   "plainExtra": [
+    {
+     "at": "2026-12-19T22:05:33Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:27Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:25Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-19T22:05:24Z",
+     "priced": 0,
+     "graphs": 0,
+     "cells": 0
+    },
+    {
+     "at": "2026-12-31T11:43:03Z",
+     "priced": 11,
+     "graphs": 11,
+     "cells": 113
+    }
+   ],
+   "network": {
+    "checked": 0,
+    "kept": 0,
+    "failed": 0,
+    "routes": 1314
+   },
+   "due": 266,
+   "pages": 6,
+   "plain": {
+    "dates": 12,
+    "stride": 5,
+    "pages": 343,
+    "empty": 112,
+    "errors": 12,
+    "refused": 6,
+    "sparse": 3,
+    "cooldowns": 1,
+    "stopped": null
+   },
+   "tries": 56,
+   "blocks": {
+    "graph": 24,
+    "page": 1,
+    "firstAfterS": 20,
+    "firstAfterTries": 6
+   },
+   "pauses": 6,
+   "pausedMs": 1680000,
+   "deferred": 2,
+   "skipped": 236,
+   "seconds": 1500,
+   "success": true
+  },
   {
    "at": "2026-12-31T11:06:00Z",
    "egress": "vpn",
@@ -1722,85 +1797,6 @@
    "deferred": 3,
    "skipped": 250,
    "seconds": 1500,
-   "success": true
-  },
-  {
-   "at": "2026-12-30T12:06:10Z",
-   "egress": "vpn",
-   "control": 7,
-   "ok": 29,
-   "failed": 4,
-   "cells": 384,
-   "priced": 291,
-   "changes": 126,
-   "errors": [
-    "HUI-BKK-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in",
-    "HKG-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights One way 1 Economy Search Flexible? Discover the best flight deals with AI Describe",
-    "DAD-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights One way 1 Economy Search Flexible? Discover the best flight deals with AI Describe",
-    "CAN-HUI-Y-OW: no Price graph button after 3 loads; page says: Skip to main content Accessibility feedback Explore Flights Hotels Vacation rentals Change appearance Sign in Flights One way 1 Economy Search Flexible? Discover the best flight deals with AI Describe"
-   ],
-   "plainExtra": [
-    {
-     "at": "2026-12-19T22:05:25Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:24Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-30T11:46:27Z",
-     "priced": 5,
-     "graphs": 5,
-     "cells": 53
-    },
-    {
-     "at": "2026-12-19T22:05:27Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    },
-    {
-     "at": "2026-12-19T22:05:33Z",
-     "priced": 0,
-     "graphs": 0,
-     "cells": 0
-    }
-   ],
-   "network": {
-    "checked": 0,
-    "kept": 0,
-    "failed": 0,
-    "routes": 1314
-   },
-   "due": 283,
-   "pages": 6,
-   "plain": {
-    "dates": 12,
-    "stride": 5,
-    "pages": 409,
-    "empty": 87,
-    "errors": 6,
-    "refused": 5,
-    "sparse": 5,
-    "stopped": null
-   },
-   "tries": 69,
-   "blocks": {
-    "graph": 27,
-    "page": 1,
-    "firstAfterS": 18,
-    "firstAfterTries": 6
-   },
-   "pauses": 8,
-   "pausedMs": 2280000,
-   "deferred": 5,
-   "skipped": 240,
-   "seconds": 1559,
    "success": true
   }
  ]
