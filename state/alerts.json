@@ -329,6 +329,11 @@
    "total": 888,
    "tier": "great",
    "at": "2026-12-29T08:31:12Z"
+  },
+  "YVR,hybrid,TPE,TYO": {
+   "total": 3934,
+   "tier": "good",
+   "at": "2027-01-02T02:31:09Z"
   }
  }
 }
